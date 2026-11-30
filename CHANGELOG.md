@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/Troupster/Twitchster/compare/v1.0.0...v1.1.0) (2026-11-30)
+
+### ✨ New Features
+
+* Add use full width in landscape patch for Twitch ([7d577a5](https://github.com/Troupster/Twitchster/commit/7d577a5927c3f669804241ba8c70f282c72b6db4))
+
 ## 1.0.0 (2026-11-30)
 
 ### ✨ New Features
