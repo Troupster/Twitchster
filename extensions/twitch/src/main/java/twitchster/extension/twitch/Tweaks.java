@@ -25,6 +25,7 @@ public final class Tweaks {
     static volatile boolean hideChatModePopup;
     static volatile boolean homeLandscape;
     static volatile boolean drawUnderCutout;
+    static volatile boolean hideContentWarnings;
 
     private static boolean installed;
     private static final WeakHashMap<Activity, Watcher> WATCHERS = new WeakHashMap<>();
@@ -51,6 +52,11 @@ public final class Tweaks {
     /** Injection point. */
     public static void enableDrawUnderCutout() {
         drawUnderCutout = true;
+    }
+
+    /** Injection point. */
+    public static void enableHideContentWarnings() {
+        hideContentWarnings = true;
     }
 
     /** Injection point: start of TwitchApplication.onCreate. */
@@ -80,7 +86,7 @@ public final class Tweaks {
             if (!activity.getClass().getName().startsWith("tv.twitch")) return;
             if (homeLandscape) HomeOrientation.release(activity);
             if (drawUnderCutout) Cutout.apply(activity);
-            if (!blackSideBars && !hideChatModePopup) return;
+            if (!blackSideBars && !hideChatModePopup && !hideContentWarnings) return;
             if (WATCHERS.containsKey(activity) || activity.getWindow() == null) return;
             View decor = activity.getWindow().getDecorView();
             Watcher watcher = new Watcher(activity, decor);
@@ -96,21 +102,21 @@ public final class Tweaks {
         private final Activity activity;
         private final View decor;
         private final SideBars sideBars;
-        private final ChatModePopup popup;
+        private final ViewPass views;
         private boolean failed;
 
         Watcher(Activity activity, View decor) {
             this.activity = activity;
             this.decor = decor;
             sideBars = blackSideBars ? new SideBars(activity, decor) : null;
-            popup = hideChatModePopup ? new ChatModePopup(activity, decor) : null;
+            views = hideChatModePopup || hideContentWarnings ? new ViewPass(activity, decor) : null;
         }
 
         @Override
         public void onGlobalLayout() {
             if (failed) return;
             try {
-                if (popup != null) popup.pass();
+                if (views != null) views.pass();
                 if (sideBars != null) sideBars.update();
             } catch (Throwable t) {
                 failed = true;

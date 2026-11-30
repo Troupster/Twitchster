@@ -23,7 +23,7 @@ provided that such references:
 Third-party work
 ================
 
-The "Hide chat mode popup", "Home screen in landscape" and "Use full width in landscape" patches, and the analysis of the
+The "Hide chat mode popup", "Hide content warnings", "Home screen in landscape" and "Use full width in landscape" patches, and the analysis of the
 landscape cutout strip behind "Black fullscreen side bars", derive from ReTwitch,
 https://github.com/reyohoho/ReTwitch-src, Copyright (c) 2026 ReYohoho and contributors,
 licensed under GPLv3 (kitchen/mod/src/tv/retwitch/mod/UiHider.java, HomeOrientation.java,

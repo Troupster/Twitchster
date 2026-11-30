@@ -22,6 +22,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Black fullscreen side bars | In landscape, the strip between the screen edge and the player (beside the camera cutout) is painted black instead of gray. |
 | Use full width in landscape | The landscape player and chat use that strip instead of leaving it empty. The camera then sits over the edge of the picture. With this on, the black side bars patch has nothing left to paint. |
 | Hide chat mode popup | Hides the "Changed to Column Chat / Next Mode" popup that appears when you switch the landscape chat mode. |
+| Hide content warnings | Hides the "intended for certain audiences" label over the player and taps through the warning screen before such a stream. Age verification prompts are left alone. |
 | Home screen in landscape | The home screen is no longer locked to portrait: it follows the system's auto-rotate, so it stays in landscape when you minimise a landscape stream. |
 
 None of the patches touch Twitch's obfuscated code. They hook the app's `Application` class and
