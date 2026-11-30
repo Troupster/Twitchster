@@ -1,15 +1,15 @@
 package twitchster.patches.twitch
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import twitchster.patches.twitch.Constants.APPLICATION
 import twitchster.patches.twitch.Constants.EXTENSION
 import twitchster.patches.twitch.Constants.TWEAKS
 
-internal fun BytecodePatchContext.applicationOnCreate(): MutableMethod =
+internal fun applicationOnCreate(): MutableMethod =
     (mutableClassDefByOrNull(APPLICATION) ?: throw PatchException("Twitch application class not found"))
         .methods.singleOrNull { it.name == "onCreate" && it.parameterTypes.isEmpty() && it.returnType == "V" }
         ?: throw PatchException("Twitch application onCreate not found")
@@ -31,5 +31,5 @@ internal val applicationHookPatch = patch {
 }
 
 /** Switches one feature of the extension on. */
-internal fun BytecodePatchContext.enableFeature(method: String) =
+internal fun enableFeature(method: String) =
     applicationOnCreate().addInstructions(0, "invoke-static {}, $TWEAKS->$method()V")
