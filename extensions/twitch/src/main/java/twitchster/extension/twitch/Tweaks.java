@@ -24,6 +24,7 @@ public final class Tweaks {
     static volatile boolean blackSideBars;
     static volatile boolean hideChatModePopup;
     static volatile boolean homeLandscape;
+    static volatile boolean drawUnderCutout;
 
     private static boolean installed;
     private static final WeakHashMap<Activity, Watcher> WATCHERS = new WeakHashMap<>();
@@ -45,6 +46,11 @@ public final class Tweaks {
     /** Injection point. */
     public static void enableHomeLandscape() {
         homeLandscape = true;
+    }
+
+    /** Injection point. */
+    public static void enableDrawUnderCutout() {
+        drawUnderCutout = true;
     }
 
     /** Injection point: start of TwitchApplication.onCreate. */
@@ -73,6 +79,7 @@ public final class Tweaks {
         try {
             if (!activity.getClass().getName().startsWith("tv.twitch")) return;
             if (homeLandscape) HomeOrientation.release(activity);
+            if (drawUnderCutout) Cutout.apply(activity);
             if (!blackSideBars && !hideChatModePopup) return;
             if (WATCHERS.containsKey(activity) || activity.getWindow() == null) return;
             View decor = activity.getWindow().getDecorView();
