@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/Troupster/Twitchster/compare/v1.1.0...v1.2.0) (2026-11-30)
+
+### ✨ New Features
+
+* Add hide content warnings patch for Twitch ([61b1c14](https://github.com/Troupster/Twitchster/commit/61b1c14e78244bbbb5116f8893f4314de0ee730c))
+
 ## [1.1.0](https://github.com/Troupster/Twitchster/compare/v1.0.0...v1.1.0) (2026-11-30)
 
 ### ✨ New Features
