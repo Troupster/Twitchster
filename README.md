@@ -50,11 +50,11 @@ and a diagnostic report can be copied from the same screen.
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.9.0](https://github.com/Troupster/Twitchster/releases/tag/v1.9.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**12 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.10.0](https://github.com/Troupster/Twitchster/releases/tag/v1.10.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**13 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Twitch**](PATCHES.md#twitch-tvtwitchandroidapp) | 12 | `32.5.0`, `32.4.0`, `32.0.0`, `31.9.0`, `30.7.2` | [`tv.twitch.android.app`](https://play.google.com/store/apps/details?id=tv.twitch.android.app) |
+| 1 | [**Twitch**](PATCHES.md#twitch-tvtwitchandroidapp) | 13 | `32.5.0`, `32.4.0`, `32.0.0`, `31.9.0`, `30.7.2` | [`tv.twitch.android.app`](https://play.google.com/store/apps/details?id=tv.twitch.android.app) |
 <!-- PATCHES_END -->
 
 ## Building

@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/Troupster/Twitchster/compare/v1.9.0...v1.10.0) (2026-12-20)
+
+### ✨ New Features
+
+* Sort Following by viewers; load six rows of live channels at once; fix last column spacing ([6a1193e](https://github.com/Troupster/Twitchster/commit/6a1193efc7c60be371753a3383f76c1fe4d034bc))
+
 ## [1.9.0](https://github.com/Troupster/Twitchster/compare/v1.8.0...v1.9.0) (2026-12-20)
 
 ### ✨ New Features
