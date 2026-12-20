@@ -1,3 +1,9 @@
+## [1.10.1](https://github.com/Troupster/Twitchster/compare/v1.10.0...v1.10.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* Sort Following by viewers failed to patch ([9474000](https://github.com/Troupster/Twitchster/commit/94740005fbe4c4a956ed9bb3cd174effbb27b801))
+
 ## [1.10.0](https://github.com/Troupster/Twitchster/compare/v1.9.0...v1.10.0) (2026-12-20)
 
 ### ✨ New Features
