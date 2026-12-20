@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/Troupster/Twitchster/compare/v1.4.0...v1.5.0) (2026-12-20)
+
+### ✨ New Features
+
+* Fix live channel columns, add large live channel cards and top edge swipe guard ([e79a3e5](https://github.com/Troupster/Twitchster/commit/e79a3e530d30b83eec835c8296d4dd920d3bf729))
+
 ## [1.4.0](https://github.com/Troupster/Twitchster/compare/v1.3.0...v1.4.0) (2026-12-20)
 
 ### ✨ New Features

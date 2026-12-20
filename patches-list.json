@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "patches": [
     {
       "name": "Black fullscreen side bars",
@@ -190,7 +190,7 @@
     },
     {
       "name": "Hide following sidebar",
-      "description": "Removes the permanent \"Live Following Channels\" panel beside the home screen on wide screens and in landscape. The same list still opens as a drawer from the button at the top left.",
+      "description": "Removes the permanent \"Live Following Channels\" panel beside the home screen on wide screens and in landscape. Twitch then uses its narrow-screen layout: the navigation moves from the left edge to the bottom.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -285,8 +285,104 @@
       "options": []
     },
     {
+      "name": "Keep top edge swipes for the system",
+      "description": "In landscape, swiping down from the top edge to open the notifications no longer also changes the volume or brightness when a swipe gesture patch is in use.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "tv.twitch.android.app",
+          "name": "Twitch",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "32.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": "32.4.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": "32.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Confirmed on a Pixel with Android 17."
+            },
+            {
+              "version": "31.9.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": "30.7.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Large live channel cards",
+      "description": "On the Following tab, shows each live channel as a large card with the picture on top instead of a compact row. With \"Live channels in columns\" this gives a grid of cards in landscape.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "tv.twitch.android.app",
+          "name": "Twitch",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "32.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Checked against the app's code. Other versions may fail to patch."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Live channels in columns",
-      "description": "On the Following tab, shows live channels two or three to a row on wide screens and in landscape, as Twitch already does for offline channels, instead of one per row.",
+      "description": "On the Following tab, shows live channels three to a row in landscape and on wide screens (two on medium widths) instead of one per row.",
       "default": true,
       "category": null,
       "compatiblePackages": [
