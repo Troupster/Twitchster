@@ -1,3 +1,9 @@
+## [1.11.2](https://github.com/Troupster/Twitchster/compare/v1.11.1...v1.11.2) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* An error in one feature no longer switches the others off; report feature errors ([0e531e9](https://github.com/Troupster/Twitchster/commit/0e531e95a28c63b44786d25bcfef6e55f9b888b6))
+
 ## [1.11.1](https://github.com/Troupster/Twitchster/compare/v1.11.0...v1.11.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
