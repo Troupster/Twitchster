@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/Troupster/Twitchster/compare/v1.3.0...v1.4.0) (2026-12-20)
+
+### ✨ New Features
+
+* Add hide following sidebar and live channels in columns patches for Twitch ([d70ee8e](https://github.com/Troupster/Twitchster/commit/d70ee8eb86500cbc2157bc9e155d66b66da60012))
+
 ## [1.3.0](https://github.com/Troupster/Twitchster/compare/v1.2.0...v1.3.0) (2026-12-20)
 
 ### ✨ New Features
