@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/Troupster/Twitchster/compare/v1.10.3...v1.11.0) (2026-12-20)
+
+### ✨ New Features
+
+* Include the app's last crash in the diagnostic report ([7a66d0f](https://github.com/Troupster/Twitchster/commit/7a66d0fabfa1caeb63dac140d53bf6d7168ae928))
+
 ## [1.10.3](https://github.com/Troupster/Twitchster/compare/v1.10.2...v1.10.3) (2026-12-20)
 
 ### 🐛 Bug Fixes
