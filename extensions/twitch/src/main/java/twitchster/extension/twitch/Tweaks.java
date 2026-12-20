@@ -146,19 +146,22 @@ public final class Tweaks {
             Watcher watcher = new Watcher(activity, decor);
             WATCHERS.put(activity, watcher);
             decor.getViewTreeObserver().addOnGlobalLayoutListener(watcher);
+            decor.getViewTreeObserver().addOnPreDrawListener(watcher);
             decor.addOnAttachStateChangeListener(watcher);
         } catch (Throwable t) {
             Log.w(TAG, "watch failed", t);
         }
     }
 
-    private static final class Watcher implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
+    private static final class Watcher implements ViewTreeObserver.OnGlobalLayoutListener,
+            ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
         private final Activity activity;
         private final View decor;
         private final SideBars sideBars;
         private final ViewPass views;
         private final HomeChrome chrome;
         private boolean failed;
+        private int redone;
 
         Watcher(Activity activity, View decor) {
             this.activity = activity;
@@ -175,11 +178,28 @@ public final class Tweaks {
             try {
                 if (views != null) views.pass();
                 if (sideBars != null) sideBars.update();
-                if (chrome != null) chrome.pass();
             } catch (Throwable t) {
                 failed = true;
                 Log.w(TAG, "layout pass failed, features off for this screen", t);
             }
+        }
+
+        /**
+         * Before each frame: the compact home takes away what Twitch has shown again. If it had to,
+         * this frame is not drawn and the window is laid out once more, so the change is never seen.
+         * A frame is always drawn after a few in a row, in case something else keeps undoing it.
+         */
+        @Override
+        public boolean onPreDraw() {
+            if (failed || chrome == null) return true;
+            try {
+                if (chrome.pass() && ++redone <= 4) return false;
+            } catch (Throwable t) {
+                failed = true;
+                Log.w(TAG, "home pass failed, features off for this screen", t);
+            }
+            redone = 0;
+            return true;
         }
 
         /** A view's observer is merged into the window's when it attaches; listen again to be sure. */
@@ -188,6 +208,8 @@ public final class Tweaks {
             ViewTreeObserver observer = decor.getViewTreeObserver();
             observer.removeOnGlobalLayoutListener(this);
             observer.addOnGlobalLayoutListener(this);
+            observer.removeOnPreDrawListener(this);
+            observer.addOnPreDrawListener(this);
         }
 
         @Override

@@ -5,7 +5,6 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.View;
@@ -24,9 +23,13 @@ import java.util.WeakHashMap;
  * bottom bar (viewer_landing_bottom_navigation_group) are taken away, and a small button at
  * the top right opens the bottom bar's places as a menu. Portrait is left as Twitch made it,
  * and everything taken away is put back when the phone is turned or a switch is turned off.
+ *
+ * Twitch shows these parts again on its own (the tab row when the list is scrolled up, new
+ * title rows whenever the list is refilled), so this runs before every frame is drawn and
+ * says when it changed something: that frame is then laid out again instead of being shown,
+ * and the parts never appear even for a moment.
  */
 final class HomeChrome {
-    private static final long SEARCH_INTERVAL_MS = 300;
     private static final String[] PLACES = {"Home", "Browse", "Activity", "Profile"};
     private static final String[] PLACE_IDS = {
             "viewer_bottom_nav_home", "viewer_bottom_nav_explore", "viewer_bottom_nav_activity", "viewer_bottom_nav_profile"};
@@ -36,37 +39,47 @@ final class HomeChrome {
     /** Views this class hid, with the visibility or height they had. */
     private final WeakHashMap<View, Integer> hidden = new WeakHashMap<>();
     private final WeakHashMap<View, Integer> flattened = new WeakHashMap<>();
+    /** List rows already looked at: whether each is a title row. A row keeps its kind when reused. */
+    private final WeakHashMap<View, Boolean> titleRows = new WeakHashMap<>();
     private TextView button;
-    private long searchedAt;
+    private View appBar, spacer, list, bar;
+    private boolean changed;
 
     HomeChrome(Activity activity, View decor) {
         this.activity = activity;
         this.decor = decor;
     }
 
-    void pass() {
-        long now = SystemClock.uptimeMillis();
-        if (now - searchedAt < SEARCH_INTERVAL_MS) return;
-        searchedAt = now;
+    /** True if anything was changed, so the frame about to be drawn is out of date. */
+    boolean pass() {
+        changed = false;
 
         boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
                 && !(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInPictureInPictureMode());
         boolean headers = landscape && Settings.on(Settings.HIDE_HEADERS);
         boolean nav = landscape && Settings.on(Settings.HIDE_NAV);
 
-        hide(find("viewer_landing_appbar"), headers);
-        hide(find("appbar_guideline"), headers);
-        View list = find("following_list_recycler_view");
+        hide(appBar = cached(appBar, "viewer_landing_appbar"), headers);
+        hide(spacer = cached(spacer, "appbar_guideline"), headers);
+        list = cached(list, "following_list_recycler_view");
         int title = Tweaks.id(activity, "following_tab_section_header");
         if (list instanceof ViewGroup && title != 0) {
             ViewGroup rows = (ViewGroup) list;
             for (int i = 0; i < rows.getChildCount(); i++) {
                 View row = rows.getChildAt(i);
-                if (row.findViewById(title) != null) flatten(row, headers);
+                Boolean isTitle = titleRows.get(row);
+                if (isTitle == null) titleRows.put(row, isTitle = row.findViewById(title) != null);
+                if (isTitle) flatten(row, headers);
             }
         }
-        hide(find("viewer_landing_bottom_navigation_group"), nav);
+        hide(bar = cached(bar, "viewer_landing_bottom_navigation_group"), nav);
         button(nav);
+        return changed;
+    }
+
+    /** A view found once is kept for as long as it stays in the window; searching the whole window every frame would cost. */
+    private View cached(View view, String name) {
+        return view != null && view.isAttachedToWindow() ? view : find(name);
     }
 
     private View find(String name) {
@@ -80,10 +93,14 @@ final class HomeChrome {
             if (view.getVisibility() != View.GONE) {
                 if (!hidden.containsKey(view)) hidden.put(view, view.getVisibility());
                 view.setVisibility(View.GONE);
+                changed = true;
             }
         } else {
             Integer was = hidden.remove(view);
-            if (was != null) view.setVisibility(was);
+            if (was != null) {
+                view.setVisibility(was);
+                changed = true;
+            }
         }
     }
 
@@ -96,12 +113,14 @@ final class HomeChrome {
                 if (!flattened.containsKey(row)) flattened.put(row, params.height);
                 params.height = 0;
                 row.setLayoutParams(params);
+                changed = true;
             }
         } else {
             Integer was = flattened.remove(row);
             if (was != null) {
                 params.height = was;
                 row.setLayoutParams(params);
+                changed = true;
             }
         }
     }
