@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/Troupster/Twitchster/compare/v1.2.0...v1.3.0) (2026-12-20)
+
+### ✨ New Features
+
+* Support Twitch 32.5.0 and 32.4.0 ([29ed38e](https://github.com/Troupster/Twitchster/commit/29ed38ee9695d07b822a672e360d9c2d173e66fd))
+
 ## [1.2.0](https://github.com/Troupster/Twitchster/compare/v1.1.0...v1.2.0) (2026-11-30)
 
 ### ✨ New Features

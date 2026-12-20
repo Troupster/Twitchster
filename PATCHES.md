@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0** (`main`) · **5 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0** (`main`) · **5 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Twitch (tv.twitch.android.app)
 
-**Supported versions:** `32.0.0` `31.9.0` `30.7.2`
+**Supported versions:** `32.5.0` `32.4.0` `32.0.0` `31.9.0` `30.7.2`
 
 | Patch | Details |
 |---|---|
