@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T08:02:28",
-  "description": "## [1.8.0](https://github.com/Troupster/Twitchster/compare/v1.7.0...v1.8.0) (2026-12-20)\n\n### ✨ New Features\n\n* Add classic home screen patch so the Following and Live tab patches take effect ([f535bf3](https://github.com/Troupster/Twitchster/commit/f535bf388cdb44ee2ef7577a3a55ff0e8fa16b8e))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.8.0/patches-1.8.0.mpp",
+  "created_at": "2026-12-20T08:14:51",
+  "description": "## [1.9.0](https://github.com/Troupster/Twitchster/compare/v1.8.0...v1.9.0) (2026-12-20)\n\n### ✨ New Features\n\n* Add in-app settings, compact landscape home and six-column Following; fix side strip after rotation ([450ad4c](https://github.com/Troupster/Twitchster/commit/450ad4cf85fb40817c8c0b3c3d29c17b8983f072))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.9.0/patches-1.9.0.mpp",
   "signature_download_url": "",
-  "version": "1.8.0"
+  "version": "1.9.0"
 }
