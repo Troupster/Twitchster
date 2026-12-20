@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T07:16:15",
-  "description": "## [1.4.0](https://github.com/Troupster/Twitchster/compare/v1.3.0...v1.4.0) (2026-12-20)\n\n### ✨ New Features\n\n* Add hide following sidebar and live channels in columns patches for Twitch ([d70ee8e](https://github.com/Troupster/Twitchster/commit/d70ee8eb86500cbc2157bc9e155d66b66da60012))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.4.0/patches-1.4.0.mpp",
+  "created_at": "2026-12-20T07:30:19",
+  "description": "## [1.5.0](https://github.com/Troupster/Twitchster/compare/v1.4.0...v1.5.0) (2026-12-20)\n\n### ✨ New Features\n\n* Fix live channel columns, add large live channel cards and top edge swipe guard ([e79a3e5](https://github.com/Troupster/Twitchster/commit/e79a3e530d30b83eec835c8296d4dd920d3bf729))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.5.0/patches-1.5.0.mpp",
   "signature_download_url": "",
-  "version": "1.4.0"
+  "version": "1.5.0"
 }
