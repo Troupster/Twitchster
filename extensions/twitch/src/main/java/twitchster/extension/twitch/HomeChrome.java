@@ -42,7 +42,7 @@ final class HomeChrome {
     /** List rows already looked at: whether each is a title row. A row keeps its kind when reused. */
     private final WeakHashMap<View, Boolean> titleRows = new WeakHashMap<>();
     private TextView button;
-    private View appBar, spacer, list, bar;
+    private View appBar, spacer, list, bar, calmed;
     private boolean changed;
 
     HomeChrome(Activity activity, View decor) {
@@ -56,12 +56,13 @@ final class HomeChrome {
 
         boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
                 && !(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInPictureInPictureMode());
-        boolean headers = landscape && Settings.on(Settings.HIDE_HEADERS);
-        boolean nav = landscape && Settings.on(Settings.HIDE_NAV);
+        boolean headers = landscape && Tweaks.compactHome && Settings.on(Settings.HIDE_HEADERS);
+        boolean nav = landscape && Tweaks.compactHome && Settings.on(Settings.HIDE_NAV);
 
         hide(appBar = cached(appBar, "viewer_landing_appbar"), headers);
         hide(spacer = cached(spacer, "appbar_guideline"), headers);
         list = cached(list, "following_list_recycler_view");
+        calm(list);
         int title = Tweaks.id(activity, "following_tab_section_header");
         if (list instanceof ViewGroup && title != 0) {
             ViewGroup rows = (ViewGroup) list;
@@ -75,6 +76,27 @@ final class HomeChrome {
         hide(bar = cached(bar, "viewer_landing_bottom_navigation_group"), nav);
         button(nav);
         return changed;
+    }
+
+    /**
+     * The classic Following list tells its rows they changed whenever the list is moved (it
+     * keeps track of which cards are in view), and the list's standard animation for a changed
+     * row is a cross-fade: every card blinks at the first pixel of a drag. Without an item
+     * animator the rows are simply redrawn. The setter keeps its name; its parameter type does not.
+     */
+    private void calm(View list) {
+        if (list == null || list == calmed) return;
+        calmed = list;
+        try {
+            for (java.lang.reflect.Method method : list.getClass().getMethods()) {
+                if (method.getName().equals("setItemAnimator") && method.getParameterTypes().length == 1) {
+                    method.invoke(list, (Object) null);
+                    break;
+                }
+            }
+        } catch (Throwable t) {
+            android.util.Log.w(Tweaks.TAG, "item animator not removed", t);
+        }
     }
 
     /** A view found once is kept for as long as it stays in the window; searching the whole window every frame would cost. */

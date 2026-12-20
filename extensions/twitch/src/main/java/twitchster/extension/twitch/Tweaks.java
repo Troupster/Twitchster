@@ -140,7 +140,7 @@ public final class Tweaks {
             if (homeLandscape) HomeOrientation.release(activity);
             TopSwipeGuard.install(activity);
             if (drawUnderCutout) Cutout.apply(activity);
-            if (!blackSideBars && !hideChatModePopup && !hideContentWarnings && !compactHome) return;
+            if (!blackSideBars && !hideChatModePopup && !hideContentWarnings && !compactHome && !classicHome) return;
             if (WATCHERS.containsKey(activity) || activity.getWindow() == null) return;
             View decor = activity.getWindow().getDecorView();
             Watcher watcher = new Watcher(activity, decor);
@@ -168,7 +168,7 @@ public final class Tweaks {
             this.decor = decor;
             sideBars = blackSideBars ? new SideBars(activity, decor) : null;
             views = hideChatModePopup || hideContentWarnings ? new ViewPass(activity, decor) : null;
-            chrome = compactHome && activity.getClass().getName().endsWith("LandingActivity")
+            chrome = (compactHome || classicHome) && activity.getClass().getName().endsWith("LandingActivity")
                     ? new HomeChrome(activity, decor) : null;
         }
 
