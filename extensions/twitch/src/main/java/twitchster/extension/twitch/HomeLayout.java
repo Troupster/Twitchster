@@ -19,7 +19,10 @@ public final class HomeLayout {
     public static boolean getBoolean(Resources resources, int id) {
         boolean value = resources.getBoolean(id);
         try {
-            if (value && "following_drawer_use_sidebar".equals(resources.getResourceEntryName(id))) return false;
+            if (value && "following_drawer_use_sidebar".equals(resources.getResourceEntryName(id))) {
+                Diagnostics.sidebarAnswers.incrementAndGet();
+                return false;
+            }
         } catch (Throwable ignored) {
         }
         return value;
@@ -35,9 +38,18 @@ public final class HomeLayout {
             Activity activity = Tweaks.current.get();
             Resources resources = activity != null ? activity.getResources() : Resources.getSystem();
             int width = resources.getConfiguration().screenWidthDp;
-            return width >= 840 ? 2 : width >= 600 ? 3 : 6;
+            int span = width >= 840 ? 2 : width >= 600 ? 3 : 6;
+            Diagnostics.liveSpans.incrementAndGet();
+            Diagnostics.lastSpan = span;
+            return span;
         } catch (Throwable t) {
             return 6;
         }
+    }
+
+    /** Injection point: whether the Following list is built from large cards. */
+    public static boolean largeCards() {
+        Diagnostics.largeCards.incrementAndGet();
+        return true;
     }
 }

@@ -30,6 +30,8 @@ public final class HomeTabs {
             for (Object page : pages) {
                 if (!isLive(page, false)) kept.add(page);
             }
+            Diagnostics.tabLists.incrementAndGet();
+            Diagnostics.lastTabs = pages.size() + " to " + kept.size();
             return kept.isEmpty() || kept.size() == pages.size() ? pages : kept;
         } catch (Throwable t) {
             Log.w(Tweaks.TAG, "home tabs failed", t);
@@ -40,6 +42,8 @@ public final class HomeTabs {
     /** Injection point: the page Home opens on. Twitch's default, Live, becomes Following. */
     public static Object opening(Object page) {
         try {
+            Diagnostics.openings.incrementAndGet();
+            Diagnostics.lastOpening = page == null ? "null" : page.getClass().getSimpleName() + (isLive(page, true) ? " live" : "");
             if (isLive(page, true)) {
                 Object following = Class.forName(FOLLOWING_PAGE).getField("INSTANCE").get(null);
                 if (following != null) return following;

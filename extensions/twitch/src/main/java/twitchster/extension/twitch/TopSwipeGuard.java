@@ -51,6 +51,10 @@ final class TopSwipeGuard implements Window.Callback {
     public boolean dispatchTouchEvent(MotionEvent event) {
         try {
             int action = event.getActionMasked();
+            if (Tweaks.diagnostics && action == MotionEvent.ACTION_POINTER_DOWN && event.getPointerCount() == 3) {
+                Diagnostics.copy(activity);
+            }
+            if (!Tweaks.topSwipeGuard) return inner.dispatchTouchEvent(event);
             if (action == MotionEvent.ACTION_DOWN) {
                 taken = false;
                 downY = event.getY();

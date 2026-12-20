@@ -5,6 +5,8 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.AccessFlags
+import twitchster.patches.twitch.Constants.EXTENSION
+import twitchster.patches.twitch.Constants.HOME_LAYOUT
 import twitchster.patches.twitch.Constants.TWITCH_CHECKED
 
 /**
@@ -21,6 +23,8 @@ val largeLiveCardsPatch = patch(
 ) {
     compatibleWith(TWITCH_CHECKED)
 
+    extendWith(EXTENSION)
+
     execute {
         val page = findFollowingPage()
         val (type, name) = page.listBuilder
@@ -32,6 +36,12 @@ val largeLiveCardsPatch = patch(
         if (parameters.any { it == "J" || it == "D" }) throw PatchException("List builder changed: wide parameters")
         val self = if (AccessFlags.STATIC.isSet(method.accessFlags)) 0 else 1
         val flag = self + parameters.indexOf("Z")
-        method.addInstructions(0, "const/16 p$flag, 0x1")
+        method.addInstructions(
+            0,
+            """
+                invoke-static {}, $HOME_LAYOUT->largeCards()Z
+                move-result p$flag
+            """,
+        )
     }
 }

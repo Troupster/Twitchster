@@ -28,6 +28,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Remove Live tab | Removes the Live tab from the top of Home and opens Home on Following. |
 | Large live channel cards | On the Following tab, each live channel is a large card with the picture on top instead of a compact row. Off by default. |
 | Keep top edge swipes for the system | In landscape, swiping down from the top edge to open the notifications no longer also changes volume or brightness when a swipe gesture patch is in use. |
+| Twitchster diagnostics | For troubleshooting: a three-finger tap copies a report of what the patches did and what is on screen. Off by default. |
 | Home screen in landscape | The home screen is no longer locked to portrait: it follows the system's auto-rotate, so it stays in landscape when you minimise a landscape stream. |
 
 Most patches do not touch Twitch's obfuscated code: they hook the app's `Application` class and
