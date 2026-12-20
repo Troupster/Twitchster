@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T12:43:19",
-  "description": "## [1.11.1](https://github.com/Troupster/Twitchster/compare/v1.11.0...v1.11.1) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* Menu button places crashed or did nothing ([2f44308](https://github.com/Troupster/Twitchster/commit/2f44308a07ece2e0dcde9f3d630c9dff2f6336e3))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.11.1/patches-1.11.1.mpp",
+  "created_at": "2026-12-20T12:53:00",
+  "description": "## [1.11.2](https://github.com/Troupster/Twitchster/compare/v1.11.1...v1.11.2) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* An error in one feature no longer switches the others off; report feature errors ([0e531e9](https://github.com/Troupster/Twitchster/commit/0e531e95a28c63b44786d25bcfef6e55f9b888b6))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.11.2/patches-1.11.2.mpp",
   "signature_download_url": "",
-  "version": "1.11.1"
+  "version": "1.11.2"
 }
