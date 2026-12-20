@@ -77,6 +77,8 @@ val removeLiveTabPatch = patch(
 
     extendWith(EXTENSION)
 
+    dependsOn(classicHomePatch)
+
     execute {
         val tabLists = mutableListOf<String>()
         val openers = mutableListOf<String>()

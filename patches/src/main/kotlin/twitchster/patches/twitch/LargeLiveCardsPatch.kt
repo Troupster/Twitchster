@@ -25,6 +25,8 @@ val largeLiveCardsPatch = patch(
 
     extendWith(EXTENSION)
 
+    dependsOn(classicHomePatch)
+
     execute {
         val page = findFollowingPage()
         val (type, name) = page.listBuilder

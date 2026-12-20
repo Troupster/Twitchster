@@ -30,7 +30,7 @@ val liveChannelColumnsPatch = patch(
 ) {
     compatibleWith(TWITCH_CHECKED)
 
-    dependsOn(applicationHookPatch)
+    dependsOn(applicationHookPatch, classicHomePatch)
 
     execute {
         val page = findFollowingPage()

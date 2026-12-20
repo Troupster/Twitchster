@@ -23,6 +23,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Use full width in landscape | The landscape player and chat use that strip instead of leaving it empty. The camera then sits over the edge of the picture. With this on, the black side bars patch has nothing left to paint. |
 | Hide chat mode popup | Hides the "Changed to Column Chat / Next Mode" popup that appears when you switch the landscape chat mode. |
 | Hide content warnings | Hides the "intended for certain audiences" label over the player and taps through the warning screen before such a stream. Age verification prompts are left alone. |
+| Classic home screen | Uses Twitch's older home, browse and player screens (the ones tablets get) instead of the newer React Native ones phones get. The Following tab and Live tab patches below need it and switch it on. |
 | Hide following sidebar | Removes the permanent "Live Following Channels" panel beside the home screen on wide screens and in landscape. Twitch then uses its narrow-screen layout, with the navigation at the bottom. |
 | Live channels in columns | On the Following tab, live channels are shown three to a row in landscape and on wide screens (two on medium widths) instead of one per row. |
 | Remove Live tab | Removes the Live tab from the top of Home and opens Home on Following. |
@@ -33,7 +34,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 
 Most patches do not touch Twitch's obfuscated code: they hook the app's `Application` class and
 find views by resource name, so they should keep working across Twitch updates. "Hide following
-sidebar", "Live channels in columns", "Large live channel cards" and "Remove Live tab" change Twitch's own home screen code and were checked
+sidebar", "Classic home screen", "Live channels in columns", "Large live channel cards" and "Remove Live tab" change Twitch's own home screen code and were checked
 against Twitch 32.5.0; on another version they may fail to patch.
 
 Known trade-off of "Home screen in landscape": with auto-rotate on, the player's exit-fullscreen
