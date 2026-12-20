@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T12:32:12",
-  "description": "## [1.10.3](https://github.com/Troupster/Twitchster/compare/v1.10.2...v1.10.3) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* Stop cards blinking when the classic Following list is scrolled ([a15882e](https://github.com/Troupster/Twitchster/commit/a15882e019409dfaf6052977be844bc1101a238a))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.10.3/patches-1.10.3.mpp",
+  "created_at": "2026-12-20T12:39:15",
+  "description": "## [1.11.0](https://github.com/Troupster/Twitchster/compare/v1.10.3...v1.11.0) (2026-12-20)\n\n### ✨ New Features\n\n* Include the app's last crash in the diagnostic report ([7a66d0f](https://github.com/Troupster/Twitchster/commit/7a66d0fabfa1caeb63dac140d53bf6d7168ae928))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.11.0/patches-1.11.0.mpp",
   "signature_download_url": "",
-  "version": "1.10.3"
+  "version": "1.11.0"
 }
