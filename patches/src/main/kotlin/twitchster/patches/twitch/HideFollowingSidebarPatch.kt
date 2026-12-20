@@ -32,7 +32,8 @@ private fun Instruction.isGetBoolean(): Boolean {
 val hideFollowingSidebarPatch = patch(
     name = "Hide following sidebar",
     description = "Removes the permanent \"Live Following Channels\" panel beside the home screen on wide " +
-        "screens and in landscape. The same list still opens as a drawer from the button at the top left.",
+        "screens and in landscape. Twitch then uses its narrow-screen layout: the navigation moves from the " +
+        "left edge to the bottom.",
 ) {
     compatibleWith(TWITCH_CHECKED)
 

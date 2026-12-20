@@ -1,5 +1,6 @@
 package twitchster.extension.twitch;
 
+import android.app.Activity;
 import android.content.res.Resources;
 
 /**
@@ -22,5 +23,21 @@ public final class HomeLayout {
         } catch (Throwable ignored) {
         }
         return value;
+    }
+
+    /**
+     * Injection point: grid units (of 6) one live channel takes on the Following page, from
+     * the width of the window as it is now: three to a row from 840dp, two from 600dp.
+     * Twitch's own rule reads a window size it does not always refresh after a rotation.
+     */
+    public static int liveSpan() {
+        try {
+            Activity activity = Tweaks.current.get();
+            Resources resources = activity != null ? activity.getResources() : Resources.getSystem();
+            int width = resources.getConfiguration().screenWidthDp;
+            return width >= 840 ? 2 : width >= 600 ? 3 : 6;
+        } catch (Throwable t) {
+            return 6;
+        }
     }
 }

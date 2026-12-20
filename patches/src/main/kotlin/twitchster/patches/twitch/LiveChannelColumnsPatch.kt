@@ -1,84 +1,70 @@
 package twitchster.patches.twitch
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
+import twitchster.patches.twitch.Constants.HOME_LAYOUT
 import twitchster.patches.twitch.Constants.TWITCH_CHECKED
 
-private const val FOLLOWING_PAGE =
-    "Ltv/twitch/android/feature/discovery/feed/following/DiscoveryFeedFollowingPageFragment;"
-private const val LIVE_STREAM_MODEL = "Ltv/twitch/android/models/streams/StreamModelWithGuestStarInfoModel;"
-
 /**
- * The Following page is a grid of 6 units. Its span rule gives offline channels and videos
- * 6, 3 or 2 units (1, 2 or 3 per row, by window width: under 600dp, under 840dp, wider) and
- * every other item, live channels included, the full row.
+ * The Following page is a grid of 6 units. Twitch's span rule gives offline channels, videos
+ * and large live cards 6, 3 or 2 units by a stored window size, and everything else, the
+ * compact live channel rows included, the full row.
  *
- * The rule starts with "is this an offline channel" (instance-of) and loads the constant 6
- * right after. A second instance-of for the live channel item is OR-ed into that first
- * answer, using the constant's register, which is not yet in use at that point.
- *
- * Both classes have obfuscated names, so they are found by shape: the rule is the only class
- * whose single field is the Following page fragment and that has an (int)int method; the
- * live channel item is the only class constructed from (Context, live stream model, ...).
+ * The rule looks the item up and then starts a chain of instance-of checks. Ahead of that
+ * chain, a live channel (compact row or large card) now returns the units the extension
+ * works out from the window's present width; other items go on to Twitch's rule.
  */
 @Suppress("unused")
 val liveChannelColumnsPatch = patch(
     name = "Live channels in columns",
-    description = "On the Following tab, shows live channels two or three to a row on wide screens and in " +
-        "landscape, as Twitch already does for offline channels, instead of one per row.",
+    description = "On the Following tab, shows live channels three to a row in landscape and on wide " +
+        "screens (two on medium widths) instead of one per row.",
 ) {
     compatibleWith(TWITCH_CHECKED)
 
-    execute {
-        val rules = mutableListOf<String>()
-        val items = mutableListOf<String>()
-        classDefForEach { classDef ->
-            val fields = classDef.fields.filter { !AccessFlags.STATIC.isSet(it.accessFlags) }
-            if (fields.size == 1 && fields[0].type == FOLLOWING_PAGE &&
-                classDef.methods.any { it.returnType == "I" && it.parameterTypes.map { p -> p.toString() } == listOf("I") }
-            ) {
-                rules += classDef.type
-            }
-            if (classDef.methods.any { method ->
-                    val parameters = method.parameterTypes.map { it.toString() }
-                    method.name == "<init>" && parameters.size >= 2 &&
-                        parameters[0] == "Landroid/content/Context;" && parameters[1] == LIVE_STREAM_MODEL
-                }
-            ) {
-                items += classDef.type
-            }
-        }
-        val rule = rules.singleOrNull() ?: throw PatchException("Following page span rule: ${rules.size} candidates")
-        val item = items.singleOrNull() ?: throw PatchException("Live channel item: ${items.size} candidates")
+    dependsOn(applicationHookPatch)
 
-        val method = mutableClassDefBy(rule).methods.single {
-            it.returnType == "I" && it.parameterTypes.map { p -> p.toString() } == listOf("I")
-        }
+    execute {
+        val page = findFollowingPage()
+        val method = mutableClassDefBy(page.spanRule).methods.single { it.isSpanRule() }
         val code = method.implementation?.instructions?.toList() ?: throw PatchException("Span rule has no code")
+        val checks = code.filter { it.opcode == Opcode.INSTANCE_OF }
         val first = code.indexOfFirst { it.opcode == Opcode.INSTANCE_OF }
-        if (first < 0 || first + 1 >= code.size) throw PatchException("Span rule has no item type check")
+        if (first < 0) throw PatchException("Span rule has no item type check")
         val check = code[first] as TwoRegisterInstruction
-        val next = code[first + 1]
-        if (next.opcode != Opcode.CONST_4 && next.opcode != Opcode.CONST_16 && next.opcode != Opcode.CONST) {
-            throw PatchException("Span rule changed: no constant after the item type check")
-        }
-        val spare = (next as OneRegisterInstruction).registerA
-        if (spare == check.registerA || spare == check.registerB || spare > 15) {
-            throw PatchException("Span rule changed: no spare register")
-        }
-        method.addInstructions(
-            first + 1,
+        val result = check.registerA
+        val item = check.registerB
+        if (result > 15 || item > 15 || result == item) throw PatchException("Span rule changed: registers")
+
+        // The large live card, if this version's rule knows it.
+        val card = checks.map { ((it as ReferenceInstruction).reference as TypeReference).type }
+            .firstOrNull { it in page.activityBuilt && it != page.compactItem }
+        val cardCheck = if (card == null) "" else """
+            instance-of v$result, v$item, $card
+            if-nez v$result, :twitchster_columns
+        """
+
+        method.addInstructionsWithLabels(
+            first,
             """
-                instance-of v$spare, v${check.registerB}, $item
-                or-int/2addr v${check.registerA}, v$spare
+                instance-of v$result, v$item, ${page.compactItem}
+                if-nez v$result, :twitchster_columns
+                $cardCheck
+                goto :twitchster_original
+                :twitchster_columns
+                invoke-static {}, $HOME_LAYOUT->liveSpan()I
+                move-result v$result
+                return v$result
             """,
+            ExternalLabel("twitchster_original", method.getInstruction(first)),
         )
     }
 }

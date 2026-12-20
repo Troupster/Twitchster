@@ -26,6 +26,10 @@ public final class Tweaks {
     static volatile boolean homeLandscape;
     static volatile boolean drawUnderCutout;
     static volatile boolean hideContentWarnings;
+    static volatile boolean topSwipeGuard;
+
+    /** The Twitch activity on screen, for code that is called without one. */
+    static volatile java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
 
     private static boolean installed;
     private static final WeakHashMap<Activity, Watcher> WATCHERS = new WeakHashMap<>();
@@ -59,6 +63,11 @@ public final class Tweaks {
         hideContentWarnings = true;
     }
 
+    /** Injection point. */
+    public static void enableTopSwipeGuard() {
+        topSwipeGuard = true;
+    }
+
     /** Injection point: start of TwitchApplication.onCreate. */
     public static void install(Application application) {
         try {
@@ -84,7 +93,9 @@ public final class Tweaks {
     private static void watch(Activity activity) {
         try {
             if (!activity.getClass().getName().startsWith("tv.twitch")) return;
+            current = new java.lang.ref.WeakReference<>(activity);
             if (homeLandscape) HomeOrientation.release(activity);
+            if (topSwipeGuard) TopSwipeGuard.install(activity);
             if (drawUnderCutout) Cutout.apply(activity);
             if (!blackSideBars && !hideChatModePopup && !hideContentWarnings) return;
             if (WATCHERS.containsKey(activity) || activity.getWindow() == null) return;
