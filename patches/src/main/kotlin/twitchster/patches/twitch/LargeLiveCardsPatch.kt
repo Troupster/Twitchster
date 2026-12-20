@@ -19,13 +19,12 @@ val largeLiveCardsPatch = patch(
     name = "Large live channel cards",
     description = "On the Following tab, shows each live channel as a large card with the picture on top " +
         "instead of a compact row. With \"Live channels in columns\" this gives a grid of cards in landscape.",
-    default = false,
 ) {
     compatibleWith(TWITCH_CHECKED)
 
     extendWith(EXTENSION)
 
-    dependsOn(classicHomePatch)
+    dependsOn(applicationHookPatch, classicHomePatch)
 
     execute {
         val page = findFollowingPage()
@@ -41,9 +40,10 @@ val largeLiveCardsPatch = patch(
         method.addInstructions(
             0,
             """
-                invoke-static {}, $HOME_LAYOUT->largeCards()Z
+                invoke-static/range {p$flag .. p$flag}, $HOME_LAYOUT->largeCards(Z)Z
                 move-result p$flag
             """,
         )
+        enableFeature("enableLargeCards")
     }
 }

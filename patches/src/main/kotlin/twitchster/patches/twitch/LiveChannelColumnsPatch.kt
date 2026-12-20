@@ -25,8 +25,8 @@ import twitchster.patches.twitch.Constants.TWITCH_CHECKED
 @Suppress("unused")
 val liveChannelColumnsPatch = patch(
     name = "Live channels in columns",
-    description = "On the Following tab, shows live channels three to a row in landscape and on wide " +
-        "screens (two on medium widths) instead of one per row.",
+    description = "On the Following tab, shows live channels several to a row in landscape and on wide screens " +
+        "instead of one per row. The number, six to start with, is chosen in Twitchster's settings.",
 ) {
     compatibleWith(TWITCH_CHECKED)
 
@@ -66,5 +66,6 @@ val liveChannelColumnsPatch = patch(
             """,
             ExternalLabel("twitchster_original", method.getInstruction(first)),
         )
+        enableFeature("enableLiveColumns")
     }
 }

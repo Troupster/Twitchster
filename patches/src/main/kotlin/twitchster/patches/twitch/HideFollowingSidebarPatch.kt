@@ -10,7 +10,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import twitchster.patches.twitch.Constants.EXTENSION
 import twitchster.patches.twitch.Constants.HOME_LAYOUT
 import twitchster.patches.twitch.Constants.TWITCH_CHECKED
 
@@ -37,7 +36,7 @@ val hideFollowingSidebarPatch = patch(
 ) {
     compatibleWith(TWITCH_CHECKED)
 
-    extendWith(EXTENSION)
+    dependsOn(applicationHookPatch)
 
     execute {
         val home = mutableClassDefByOrNull(HOME_ACTIVITY) ?: throw PatchException("Home activity not found")
@@ -59,5 +58,6 @@ val hideFollowingSidebarPatch = patch(
             }
         }
         if (hooked == 0) throw PatchException("The home activity no longer reads the sidebar setting")
+        enableFeature("enableHideSidebar")
     }
 }

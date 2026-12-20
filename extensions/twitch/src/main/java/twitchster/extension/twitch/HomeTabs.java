@@ -25,7 +25,7 @@ public final class HomeTabs {
     /** Injection point: the list of Home's tabs, without the Live pages. */
     public static List<?> pages(List<?> pages) {
         try {
-            if (pages == null) return null;
+            if (pages == null || !Settings.on(Settings.REMOVE_LIVE)) return pages;
             List<Object> kept = new ArrayList<>();
             for (Object page : pages) {
                 if (!isLive(page, false)) kept.add(page);
@@ -44,7 +44,7 @@ public final class HomeTabs {
         try {
             Diagnostics.openings.incrementAndGet();
             Diagnostics.lastOpening = page == null ? "null" : page.getClass().getSimpleName() + (isLive(page, true) ? " live" : "");
-            if (isLive(page, true)) {
+            if (Settings.on(Settings.REMOVE_LIVE) && isLive(page, true)) {
                 Object following = Class.forName(FOLLOWING_PAGE).getField("INSTANCE").get(null);
                 if (following != null) return following;
             }

@@ -25,11 +25,11 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Hide content warnings | Hides the "intended for certain audiences" label over the player and taps through the warning screen before such a stream. Age verification prompts are left alone. |
 | Classic home screen | Uses Twitch's older home, browse and player screens (the ones tablets get) instead of the newer React Native ones phones get. The Following tab and Live tab patches below need it and switch it on. |
 | Hide following sidebar | Removes the permanent "Live Following Channels" panel beside the home screen on wide screens and in landscape. Twitch then uses its narrow-screen layout, with the navigation at the bottom. |
-| Live channels in columns | On the Following tab, live channels are shown three to a row in landscape and on wide screens (two on medium widths) instead of one per row. |
+| Live channels in columns | On the Following tab, live channels are shown several to a row in landscape and on wide screens instead of one per row. Six to start with; the number is a setting. |
 | Remove Live tab | Removes the Live tab from the top of Home and opens Home on Following. |
-| Large live channel cards | On the Following tab, each live channel is a large card with the picture on top instead of a compact row. Off by default. |
+| Large live channel cards | On the Following tab, each live channel is a large card with the picture on top instead of a compact row. |
+| Compact landscape home | In landscape, hides the Following / Clips row, the Following tab's section titles and the bottom bar, and adds a small menu button at the top right. |
 | Keep top edge swipes for the system | In landscape, swiping down from the top edge to open the notifications no longer also changes volume or brightness when a swipe gesture patch is in use. |
-| Twitchster diagnostics | For troubleshooting: a three-finger tap copies a report of what the patches did and what is on screen. Off by default. |
 | Home screen in landscape | The home screen is no longer locked to portrait: it follows the system's auto-rotate, so it stays in landscape when you minimise a landscape stream. |
 
 Most patches do not touch Twitch's obfuscated code: they hook the app's `Application` class and
@@ -39,6 +39,12 @@ against Twitch 32.5.0; on another version they may fail to patch.
 
 Known trade-off of "Home screen in landscape": with auto-rotate on, the player's exit-fullscreen
 button no longer forces portrait while the phone is held sideways. Turn the phone instead.
+
+## Settings
+
+Tap the screen with three fingers anywhere in the patched app, or use the menu button of the
+compact landscape home, to open Twitchster's settings. Every applied patch has a switch there,
+and a diagnostic report can be copied from the same screen.
 
 ## 🩹 Patches list
 

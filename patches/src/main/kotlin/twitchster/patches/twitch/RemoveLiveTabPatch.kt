@@ -77,7 +77,7 @@ val removeLiveTabPatch = patch(
 
     extendWith(EXTENSION)
 
-    dependsOn(classicHomePatch)
+    dependsOn(applicationHookPatch, classicHomePatch)
 
     execute {
         val tabLists = mutableListOf<String>()
@@ -106,5 +106,6 @@ val removeLiveTabPatch = patch(
 
         mutableClassDefBy(opener).methods.single { it.isOpeningPage() }
             .wrapObjectReturns("$HOME_TABS->opening(Ljava/lang/Object;)Ljava/lang/Object;", FEED_PAGE)
+        enableFeature("enableRemoveLiveTab")
     }
 }

@@ -12,8 +12,8 @@ import android.widget.Toast;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * A text report of what the patches did and what is on screen, copied to the clipboard by a
- * three-finger tap. For finding out why a patch has no effect on a device.
+ * A text report of what the patches did and what is on screen, copied to the clipboard from
+ * the settings screen. For finding out why a patch has no effect on a device.
  */
 final class Diagnostics {
     static final AtomicInteger tabLists = new AtomicInteger();
@@ -50,7 +50,10 @@ final class Diagnostics {
         out.append("on: sideBars=").append(Tweaks.blackSideBars).append(" popup=").append(Tweaks.hideChatModePopup)
                 .append(" homeLandscape=").append(Tweaks.homeLandscape).append(" cutout=").append(Tweaks.drawUnderCutout)
                 .append(" warnings=").append(Tweaks.hideContentWarnings).append(" topSwipe=").append(Tweaks.topSwipeGuard)
-                .append('\n');
+                .append(" classic=").append(Tweaks.classicHome).append(" liveTab=").append(Tweaks.removeLiveTab)
+                .append(" sidebar=").append(Tweaks.hideSidebar).append(" cards=").append(Tweaks.largeCards)
+                .append(" columns=").append(Tweaks.liveColumns).append('/').append(Settings.columns())
+                .append(" compact=").append(Tweaks.compactHome).append('\n');
         out.append("calls: tabLists=").append(tabLists).append(" (").append(lastTabs).append(") openings=")
                 .append(openings).append(" (").append(lastOpening).append(") liveSpans=").append(liveSpans)
                 .append(" (last ").append(lastSpan).append(") largeCards=").append(largeCards)

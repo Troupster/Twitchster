@@ -23,6 +23,8 @@ import java.util.List;
  * down the status bar and the notifications). Twitch gets the same touches, so a swipe
  * gesture added to the player by a patch (volume, brightness) reacts to them as well.
  *
+ * A tap with three fingers, anywhere in the app, opens Twitchster's settings.
+ *
  * The window's callback is wrapped: a touch that goes down in the top strip is passed on as
  * usual, so taps still work, but once it moves down a little the app is sent a cancel and the
  * rest of that gesture is kept from it.
@@ -51,10 +53,10 @@ final class TopSwipeGuard implements Window.Callback {
     public boolean dispatchTouchEvent(MotionEvent event) {
         try {
             int action = event.getActionMasked();
-            if (Tweaks.diagnostics && action == MotionEvent.ACTION_POINTER_DOWN && event.getPointerCount() == 3) {
-                Diagnostics.copy(activity);
+            if (action == MotionEvent.ACTION_POINTER_DOWN && event.getPointerCount() == 3) {
+                SettingsDialog.show(activity);
             }
-            if (!Tweaks.topSwipeGuard) return inner.dispatchTouchEvent(event);
+            if (!Tweaks.topSwipeGuard || !Settings.on(Settings.TOP_SWIPE)) return inner.dispatchTouchEvent(event);
             if (action == MotionEvent.ACTION_DOWN) {
                 taken = false;
                 downY = event.getY();

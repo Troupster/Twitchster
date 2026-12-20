@@ -27,7 +27,12 @@ public final class Tweaks {
     static volatile boolean drawUnderCutout;
     static volatile boolean hideContentWarnings;
     static volatile boolean topSwipeGuard;
-    static volatile boolean diagnostics;
+    static volatile boolean classicHome;
+    static volatile boolean removeLiveTab;
+    static volatile boolean hideSidebar;
+    static volatile boolean largeCards;
+    static volatile boolean liveColumns;
+    static volatile boolean compactHome;
 
     /** The Twitch activity on screen, for code that is called without one. */
     static volatile java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
@@ -70,8 +75,33 @@ public final class Tweaks {
     }
 
     /** Injection point. */
-    public static void enableDiagnostics() {
-        diagnostics = true;
+    public static void enableClassicHome() {
+        classicHome = true;
+    }
+
+    /** Injection point. */
+    public static void enableRemoveLiveTab() {
+        removeLiveTab = true;
+    }
+
+    /** Injection point. */
+    public static void enableHideSidebar() {
+        hideSidebar = true;
+    }
+
+    /** Injection point. */
+    public static void enableLargeCards() {
+        largeCards = true;
+    }
+
+    /** Injection point. */
+    public static void enableLiveColumns() {
+        liveColumns = true;
+    }
+
+    /** Injection point. */
+    public static void enableCompactHome() {
+        compactHome = true;
     }
 
     /** Injection point: start of TwitchApplication.onCreate. */
@@ -79,6 +109,7 @@ public final class Tweaks {
         try {
             if (installed || application == null) return;
             installed = true;
+            Settings.load(application);
             application.registerActivityLifecycleCallbacks(new Callbacks());
         } catch (Throwable t) {
             Log.w(TAG, "install failed", t);
@@ -101,9 +132,9 @@ public final class Tweaks {
             if (!activity.getClass().getName().startsWith("tv.twitch")) return;
             current = new java.lang.ref.WeakReference<>(activity);
             if (homeLandscape) HomeOrientation.release(activity);
-            if (topSwipeGuard || diagnostics) TopSwipeGuard.install(activity);
+            TopSwipeGuard.install(activity);
             if (drawUnderCutout) Cutout.apply(activity);
-            if (!blackSideBars && !hideChatModePopup && !hideContentWarnings) return;
+            if (!blackSideBars && !hideChatModePopup && !hideContentWarnings && !compactHome) return;
             if (WATCHERS.containsKey(activity) || activity.getWindow() == null) return;
             View decor = activity.getWindow().getDecorView();
             Watcher watcher = new Watcher(activity, decor);
@@ -120,6 +151,7 @@ public final class Tweaks {
         private final View decor;
         private final SideBars sideBars;
         private final ViewPass views;
+        private final HomeChrome chrome;
         private boolean failed;
 
         Watcher(Activity activity, View decor) {
@@ -127,6 +159,8 @@ public final class Tweaks {
             this.decor = decor;
             sideBars = blackSideBars ? new SideBars(activity, decor) : null;
             views = hideChatModePopup || hideContentWarnings ? new ViewPass(activity, decor) : null;
+            chrome = compactHome && activity.getClass().getName().endsWith("LandingActivity")
+                    ? new HomeChrome(activity, decor) : null;
         }
 
         @Override
@@ -135,6 +169,7 @@ public final class Tweaks {
             try {
                 if (views != null) views.pass();
                 if (sideBars != null) sideBars.update();
+                if (chrome != null) chrome.pass();
             } catch (Throwable t) {
                 failed = true;
                 Log.w(TAG, "layout pass failed, features off for this screen", t);
