@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T12:39:15",
-  "description": "## [1.11.0](https://github.com/Troupster/Twitchster/compare/v1.10.3...v1.11.0) (2026-12-20)\n\n### ✨ New Features\n\n* Include the app's last crash in the diagnostic report ([7a66d0f](https://github.com/Troupster/Twitchster/commit/7a66d0fabfa1caeb63dac140d53bf6d7168ae928))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.11.0/patches-1.11.0.mpp",
+  "created_at": "2026-12-20T12:43:19",
+  "description": "## [1.11.1](https://github.com/Troupster/Twitchster/compare/v1.11.0...v1.11.1) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* Menu button places crashed or did nothing ([2f44308](https://github.com/Troupster/Twitchster/commit/2f44308a07ece2e0dcde9f3d630c9dff2f6336e3))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.11.1/patches-1.11.1.mpp",
   "signature_download_url": "",
-  "version": "1.11.0"
+  "version": "1.11.1"
 }
