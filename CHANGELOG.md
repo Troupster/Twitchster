@@ -1,3 +1,9 @@
+## [1.10.3](https://github.com/Troupster/Twitchster/compare/v1.10.2...v1.10.3) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* Stop cards blinking when the classic Following list is scrolled ([a15882e](https://github.com/Troupster/Twitchster/commit/a15882e019409dfaf6052977be844bc1101a238a))
+
 ## [1.10.2](https://github.com/Troupster/Twitchster/compare/v1.10.1...v1.10.2) (2026-12-20)
 
 ### 🐛 Bug Fixes
