@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "patches": [
     {
       "name": "Black fullscreen side bars",
@@ -51,6 +51,40 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Classic home screen",
+      "description": "Uses Twitch's older home, browse and player screens (the ones tablets get) instead of the newer ones phones get. Needed by the Twitchster patches that change the Following tab and the Live tab.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "tv.twitch.android.app",
+          "name": "Twitch",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "32.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Checked against the app's code. Other versions may fail to patch."
             },
             {
               "version": null,

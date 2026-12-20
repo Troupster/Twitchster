@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/Troupster/Twitchster/compare/v1.7.0...v1.8.0) (2026-12-20)
+
+### ✨ New Features
+
+* Add classic home screen patch so the Following and Live tab patches take effect ([f535bf3](https://github.com/Troupster/Twitchster/commit/f535bf388cdb44ee2ef7577a3a55ff0e8fa16b8e))
+
 ## [1.7.0](https://github.com/Troupster/Twitchster/compare/v1.6.0...v1.7.0) (2026-12-20)
 
 ### ✨ New Features
