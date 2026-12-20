@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/Troupster/Twitchster/compare/v1.8.0...v1.9.0) (2026-12-20)
+
+### ✨ New Features
+
+* Add in-app settings, compact landscape home and six-column Following; fix side strip after rotation ([450ad4c](https://github.com/Troupster/Twitchster/commit/450ad4cf85fb40817c8c0b3c3d29c17b8983f072))
+
 ## [1.8.0](https://github.com/Troupster/Twitchster/compare/v1.7.0...v1.8.0) (2026-12-20)
 
 ### ✨ New Features
