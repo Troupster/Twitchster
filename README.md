@@ -27,6 +27,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Hide following sidebar | Removes the permanent "Live Following Channels" panel beside the home screen on wide screens and in landscape. Twitch then uses its narrow-screen layout, with the navigation at the bottom. |
 | Live channels in columns | On the Following tab, live channels are shown several to a row in landscape and on wide screens instead of one per row. Six to start with; the number is a setting. |
 | Remove Live tab | Removes the Live tab from the top of Home and opens Home on Following. |
+| Sort Following by viewers | The Following tab lists live channels with the most viewers first every time Twitch starts. |
 | Large live channel cards | On the Following tab, each live channel is a large card with the picture on top instead of a compact row. |
 | Compact landscape home | In landscape, hides the Following / Clips row, the Following tab's section titles and the bottom bar, and adds a small menu button at the top right. |
 | Keep top edge swipes for the system | In landscape, swiping down from the top edge to open the notifications no longer also changes volume or brightness when a swipe gesture patch is in use. |

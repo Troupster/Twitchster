@@ -33,6 +33,7 @@ public final class Tweaks {
     static volatile boolean largeCards;
     static volatile boolean liveColumns;
     static volatile boolean compactHome;
+    static volatile boolean sortViewers;
 
     /** The Twitch activity on screen, for code that is called without one. */
     static volatile java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
@@ -97,6 +98,11 @@ public final class Tweaks {
     /** Injection point. */
     public static void enableLiveColumns() {
         liveColumns = true;
+    }
+
+    /** Injection point. */
+    public static void enableSortViewers() {
+        sortViewers = true;
     }
 
     /** Injection point. */

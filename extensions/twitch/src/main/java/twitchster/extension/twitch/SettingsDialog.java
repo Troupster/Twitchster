@@ -47,7 +47,9 @@ final class SettingsDialog {
         row(activity, list, Tweaks.compactHome, Settings.HIDE_NAV, "Menu button instead of bottom bar",
                 "In landscape, hides the Home / Browse / Activity / Profile bar. A button at the top right opens it as a menu.", dp);
 
-        if (Tweaks.liveColumns || Tweaks.largeCards) header(activity, list, "Following tab", dp);
+        if (Tweaks.liveColumns || Tweaks.largeCards || Tweaks.sortViewers) header(activity, list, "Following tab", dp);
+        row(activity, list, Tweaks.sortViewers, Settings.SORT_VIEWERS, "Sort live channels by viewers",
+                "Most viewers first, every time Twitch starts. Off: the order last chosen in Twitch's own sort menu.", dp);
         row(activity, list, Tweaks.largeCards, Settings.LARGE_CARDS, "Large live channel cards",
                 "Each live channel is a card with the picture on top instead of a compact row.", dp);
         if (Tweaks.liveColumns) columns(activity, list, dp);
