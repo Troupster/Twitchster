@@ -116,6 +116,7 @@ public final class Tweaks {
             if (installed || application == null) return;
             installed = true;
             Settings.load(application);
+            Diagnostics.recordCrashes(application);
             application.registerActivityLifecycleCallbacks(new Callbacks());
         } catch (Throwable t) {
             Log.w(TAG, "install failed", t);

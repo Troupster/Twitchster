@@ -26,6 +26,47 @@ final class Diagnostics {
     static volatile int lastSpan = -1;
 
     private static final int MAX_LINES = 260;
+    private static final String CRASH_FILE = "twitchster_last_crash.txt";
+
+    /**
+     * Keeps the last crash of the app for the report: the error and where it happened are
+     * written to a file in the app's own storage, then the crash goes on as it would have.
+     */
+    static void recordCrashes(Context context) {
+        try {
+            java.io.File file = new java.io.File(context.getFilesDir(), CRASH_FILE);
+            Thread.UncaughtExceptionHandler next = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
+                try {
+                    java.io.StringWriter text = new java.io.StringWriter();
+                    text.write(new java.util.Date() + " thread " + thread.getName() + "\n");
+                    error.printStackTrace(new java.io.PrintWriter(text));
+                    String trace = text.toString();
+                    if (trace.length() > 6000) trace = trace.substring(0, 6000);
+                    try (java.io.FileWriter out = new java.io.FileWriter(file)) {
+                        out.write(trace);
+                    }
+                } catch (Throwable ignored) {
+                }
+                if (next != null) next.uncaughtException(thread, error);
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static String lastCrash(Context context) {
+        try {
+            java.io.File file = new java.io.File(context.getFilesDir(), CRASH_FILE);
+            if (!file.exists()) return "none recorded";
+            byte[] bytes = new byte[(int) Math.min(file.length(), 6000)];
+            try (java.io.FileInputStream in = new java.io.FileInputStream(file)) {
+                int read = in.read(bytes);
+                return new String(bytes, 0, Math.max(read, 0), java.nio.charset.StandardCharsets.UTF_8);
+            }
+        } catch (Throwable t) {
+            return "unreadable: " + t;
+        }
+    }
 
     private Diagnostics() {
     }
@@ -58,6 +99,7 @@ final class Diagnostics {
                 .append(openings).append(" (").append(lastOpening).append(") liveSpans=").append(liveSpans)
                 .append(" (last ").append(lastSpan).append(") largeCards=").append(largeCards)
                 .append(" sidebarAnswers=").append(sidebarAnswers).append('\n');
+        out.append("last crash: ").append(lastCrash(activity)).append('\n');
         int[] lines = {0};
         dump(activity, activity.getWindow().getDecorView(), 0, out, lines, false);
         return out.toString();
