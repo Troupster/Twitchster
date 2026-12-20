@@ -161,7 +161,8 @@ public final class Tweaks {
         private final SideBars sideBars;
         private final ViewPass views;
         private final HomeChrome chrome;
-        private boolean failed;
+        // Each feature fails on its own: an error in one must not switch the others off.
+        private boolean viewsFailed, sideBarsFailed, chromeFailed;
         private int redone;
 
         Watcher(Activity activity, View decor) {
@@ -175,13 +176,21 @@ public final class Tweaks {
 
         @Override
         public void onGlobalLayout() {
-            if (failed) return;
-            try {
-                if (views != null) views.pass();
-                if (sideBars != null) sideBars.update();
-            } catch (Throwable t) {
-                failed = true;
-                Log.w(TAG, "layout pass failed, features off for this screen", t);
+            if (views != null && !viewsFailed) {
+                try {
+                    views.pass();
+                } catch (Throwable t) {
+                    viewsFailed = true;
+                    Diagnostics.error("hiding views", t);
+                }
+            }
+            if (sideBars != null && !sideBarsFailed) {
+                try {
+                    sideBars.update();
+                } catch (Throwable t) {
+                    sideBarsFailed = true;
+                    Diagnostics.error("side bars", t);
+                }
             }
         }
 
@@ -192,12 +201,12 @@ public final class Tweaks {
          */
         @Override
         public boolean onPreDraw() {
-            if (failed || chrome == null) return true;
+            if (chromeFailed || chrome == null) return true;
             try {
                 if (chrome.pass() && ++redone <= 4) return false;
             } catch (Throwable t) {
-                failed = true;
-                Log.w(TAG, "home pass failed, features off for this screen", t);
+                chromeFailed = true;
+                Diagnostics.error("compact home", t);
             }
             redone = 0;
             return true;

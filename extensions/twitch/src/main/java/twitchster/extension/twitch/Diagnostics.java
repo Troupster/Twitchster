@@ -26,6 +26,21 @@ final class Diagnostics {
     static volatile int lastSpan = -1;
 
     private static final int MAX_LINES = 260;
+    private static final StringBuilder ERRORS = new StringBuilder();
+
+    /** A feature that stopped after an error, for the report. */
+    static synchronized void error(String feature, Throwable error) {
+        android.util.Log.w(Tweaks.TAG, feature + " failed", error);
+        if (ERRORS.length() > 3000) return;
+        ERRORS.append(feature).append(": ").append(error);
+        StackTraceElement[] trace = error.getStackTrace();
+        for (int i = 0; i < Math.min(trace.length, 6); i++) ERRORS.append("\n    at ").append(trace[i]);
+        ERRORS.append('\n');
+    }
+
+    private static synchronized String errors() {
+        return ERRORS.length() == 0 ? "none\n" : "\n" + ERRORS;
+    }
     private static final String CRASH_FILE = "twitchster_last_crash.txt";
 
     /**
@@ -99,6 +114,7 @@ final class Diagnostics {
                 .append(openings).append(" (").append(lastOpening).append(") liveSpans=").append(liveSpans)
                 .append(" (last ").append(lastSpan).append(") largeCards=").append(largeCards)
                 .append(" sidebarAnswers=").append(sidebarAnswers).append('\n');
+        out.append("feature errors: ").append(errors());
         out.append("last crash: ").append(lastCrash(activity)).append('\n');
         int[] lines = {0};
         dump(activity, activity.getWindow().getDecorView(), 0, out, lines, false);
