@@ -23,10 +23,14 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Use full width in landscape | The landscape player and chat use that strip instead of leaving it empty. The camera then sits over the edge of the picture. With this on, the black side bars patch has nothing left to paint. |
 | Hide chat mode popup | Hides the "Changed to Column Chat / Next Mode" popup that appears when you switch the landscape chat mode. |
 | Hide content warnings | Hides the "intended for certain audiences" label over the player and taps through the warning screen before such a stream. Age verification prompts are left alone. |
+| Hide following sidebar | Removes the permanent "Live Following Channels" panel beside the home screen on wide screens and in landscape. The list still opens as a drawer from the top-left button. |
+| Live channels in columns | On the Following tab, live channels are shown two or three to a row on wide screens and in landscape instead of one per row. |
 | Home screen in landscape | The home screen is no longer locked to portrait: it follows the system's auto-rotate, so it stays in landscape when you minimise a landscape stream. |
 
-None of the patches touch Twitch's obfuscated code. They hook the app's `Application` class and
-find views by resource name, so they should keep working across Twitch updates.
+Most patches do not touch Twitch's obfuscated code: they hook the app's `Application` class and
+find views by resource name, so they should keep working across Twitch updates. "Hide following
+sidebar" and "Live channels in columns" change Twitch's own home screen code and were checked
+against Twitch 32.5.0; on another version they may fail to patch.
 
 Known trade-off of "Home screen in landscape": with auto-rotate on, the player's exit-fullscreen
 button no longer forces portrait while the phone is held sideways. Turn the phone instead.
