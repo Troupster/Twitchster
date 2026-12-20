@@ -42,11 +42,11 @@ button no longer forces portrait while the phone is held sideways. Turn the phon
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.6.0](https://github.com/Troupster/Twitchster/releases/tag/v1.6.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**10 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.7.0](https://github.com/Troupster/Twitchster/releases/tag/v1.7.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**11 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Twitch**](PATCHES.md#twitch-tvtwitchandroidapp) | 10 | `32.5.0`, `32.4.0`, `32.0.0`, `31.9.0`, `30.7.2` | [`tv.twitch.android.app`](https://play.google.com/store/apps/details?id=tv.twitch.android.app) |
+| 1 | [**Twitch**](PATCHES.md#twitch-tvtwitchandroidapp) | 11 | `32.5.0`, `32.4.0`, `32.0.0`, `31.9.0`, `30.7.2` | [`tv.twitch.android.app`](https://play.google.com/store/apps/details?id=tv.twitch.android.app) |
 <!-- PATCHES_END -->
 
 ## Building

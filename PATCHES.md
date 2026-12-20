@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0** (`main`) · **10 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.7.0** (`main`) · **11 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -19,6 +19,7 @@
 | **Large live channel cards** | On the Following tab, shows each live channel as a large card with the picture on top instead of a compact row. With "Live channels in columns" this gives a grid of cards in landscape. |
 | **Live channels in columns** | On the Following tab, shows live channels three to a row in landscape and on wide screens (two on medium widths) instead of one per row. |
 | **Remove Live tab** | Removes the Live tab from the top of Home and opens Home on Following instead. If another patch bundle has its own Live tab option, use only one of the two. |
+| **Twitchster diagnostics** | For troubleshooting: tapping the screen with three fingers copies a report of what the Twitchster patches did and what is on screen to the clipboard. |
 | **Use full width in landscape** | Lets the landscape player and chat use the empty strip beside the camera cutout, so no space is wasted. The camera then sits over the edge of the picture. Android 11 and newer. |
 
 ---

@@ -1,3 +1,9 @@
+## [1.7.0](https://github.com/Troupster/Twitchster/compare/v1.6.0...v1.7.0) (2026-12-20)
+
+### ✨ New Features
+
+* Add diagnostics patch for Twitch ([ff97b47](https://github.com/Troupster/Twitchster/commit/ff97b47de3d11acf39c3a2da57e2c78de2c70e02))
+
 ## [1.6.0](https://github.com/Troupster/Twitchster/compare/v1.5.0...v1.6.0) (2026-12-20)
 
 ### ✨ New Features
