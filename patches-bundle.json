@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T08:32:18",
-  "description": "## [1.10.0](https://github.com/Troupster/Twitchster/compare/v1.9.0...v1.10.0) (2026-12-20)\n\n### ✨ New Features\n\n* Sort Following by viewers; load six rows of live channels at once; fix last column spacing ([6a1193e](https://github.com/Troupster/Twitchster/commit/6a1193efc7c60be371753a3383f76c1fe4d034bc))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.10.0/patches-1.10.0.mpp",
+  "created_at": "2026-12-20T12:09:14",
+  "description": "## [1.10.1](https://github.com/Troupster/Twitchster/compare/v1.10.0...v1.10.1) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* Sort Following by viewers failed to patch ([9474000](https://github.com/Troupster/Twitchster/commit/94740005fbe4c4a956ed9bb3cd174effbb27b801))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.10.1/patches-1.10.1.mpp",
   "signature_download_url": "",
-  "version": "1.10.0"
+  "version": "1.10.1"
 }
