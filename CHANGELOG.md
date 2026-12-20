@@ -1,3 +1,9 @@
+## [1.11.1](https://github.com/Troupster/Twitchster/compare/v1.11.0...v1.11.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* Menu button places crashed or did nothing ([2f44308](https://github.com/Troupster/Twitchster/commit/2f44308a07ece2e0dcde9f3d630c9dff2f6336e3))
+
 ## [1.11.0](https://github.com/Troupster/Twitchster/compare/v1.10.3...v1.11.0) (2026-12-20)
 
 ### ✨ New Features
