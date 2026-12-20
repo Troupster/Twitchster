@@ -25,13 +25,14 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | Hide content warnings | Hides the "intended for certain audiences" label over the player and taps through the warning screen before such a stream. Age verification prompts are left alone. |
 | Hide following sidebar | Removes the permanent "Live Following Channels" panel beside the home screen on wide screens and in landscape. Twitch then uses its narrow-screen layout, with the navigation at the bottom. |
 | Live channels in columns | On the Following tab, live channels are shown three to a row in landscape and on wide screens (two on medium widths) instead of one per row. |
+| Remove Live tab | Removes the Live tab from the top of Home and opens Home on Following. |
 | Large live channel cards | On the Following tab, each live channel is a large card with the picture on top instead of a compact row. Off by default. |
 | Keep top edge swipes for the system | In landscape, swiping down from the top edge to open the notifications no longer also changes volume or brightness when a swipe gesture patch is in use. |
 | Home screen in landscape | The home screen is no longer locked to portrait: it follows the system's auto-rotate, so it stays in landscape when you minimise a landscape stream. |
 
 Most patches do not touch Twitch's obfuscated code: they hook the app's `Application` class and
 find views by resource name, so they should keep working across Twitch updates. "Hide following
-sidebar", "Live channels in columns" and "Large live channel cards" change Twitch's own home screen code and were checked
+sidebar", "Live channels in columns", "Large live channel cards" and "Remove Live tab" change Twitch's own home screen code and were checked
 against Twitch 32.5.0; on another version they may fail to patch.
 
 Known trade-off of "Home screen in landscape": with auto-rotate on, the player's exit-fullscreen
