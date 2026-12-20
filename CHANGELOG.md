@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/Troupster/Twitchster/compare/v1.5.0...v1.6.0) (2026-12-20)
+
+### ✨ New Features
+
+* Add remove Live tab patch for Twitch ([6626b5d](https://github.com/Troupster/Twitchster/commit/6626b5dceb34fbea3dfa3671fb52b05cd8927430))
+
 ## [1.5.0](https://github.com/Troupster/Twitchster/compare/v1.4.0...v1.5.0) (2026-12-20)
 
 ### ✨ New Features
