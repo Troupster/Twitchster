@@ -196,6 +196,22 @@ final class HomeChrome {
         }
     }
 
+    /**
+     * Goes to one of the bottom bar's places by selecting its item on the bar itself, which
+     * is what a tap there ends in, so Twitch does the navigating. Pressing the item's view of
+     * a hidden bar instead crashed the app.
+     */
+    private void go(String place) {
+        try {
+            View navigation = find("viewer_landing_bottom_navigation");
+            int item = Tweaks.id(activity, place);
+            if (navigation == null || item == 0) return;
+            navigation.getClass().getMethod("setSelectedItemId", int.class).invoke(navigation, item);
+        } catch (Throwable t) {
+            android.util.Log.w(Tweaks.TAG, "menu place failed", t);
+        }
+    }
+
     private void menu() {
         try {
             PopupMenu popup = new PopupMenu(activity, button);
@@ -207,9 +223,7 @@ final class HomeChrome {
                 if (index >= PLACES.length) {
                     SettingsDialog.show(activity);
                 } else {
-                    // A tap on the hidden bar's own item, so Twitch does the navigating.
-                    View place = find(PLACE_IDS[index]);
-                    if (place != null) place.performClick();
+                    go(PLACE_IDS[index]);
                 }
                 return true;
             });
