@@ -1,3 +1,9 @@
+## [1.10.2](https://github.com/Troupster/Twitchster/compare/v1.10.1...v1.10.2) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* Stop the landscape home flickering when Twitch shows hidden parts again ([a33e400](https://github.com/Troupster/Twitchster/commit/a33e4006f2ff48b0274b6df4143d03173c96d85d))
+
 ## [1.10.1](https://github.com/Troupster/Twitchster/compare/v1.10.0...v1.10.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
