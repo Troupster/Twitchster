@@ -48,7 +48,7 @@ val sortByViewersPatch = patch(
                 val code = method.implementation!!.instructions.toList()
                 code.indices.filter { code[it].isString(SORT_PREFERENCE) }.reversed().forEach { name ->
                     // Only the read has its result moved to a register; a write returns nothing or is not used.
-                    val call = (name + 1 until minOf(name + 6, code.size)).firstOrNull { code[it].opcode.name.startsWith("INVOKE") }
+                    val call = (name + 1 until minOf(name + 6, code.size)).firstOrNull { code[it].opcode.name.startsWith("invoke", ignoreCase = true) }
                         ?: return@forEach
                     val result = code.getOrNull(call + 1)?.takeIf { it.opcode == Opcode.MOVE_RESULT_OBJECT } ?: return@forEach
                     val register = (result as OneRegisterInstruction).registerA
