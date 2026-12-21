@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.22.0",
+  "version": "1.22.1",
   "patches": [
     {
       "name": "Ask for streams as the Exo player",
@@ -227,7 +227,7 @@
     },
     {
       "name": "Following tab in columns",
-      "description": "In landscape, PurpleTV's Following tab shows live channels in columns and no Stories row.",
+      "description": "In landscape, PurpleTV's Following tab shows live channels in columns and no Stories row, and a menu button replaces the top and bottom bars.",
       "default": true,
       "category": null,
       "compatiblePackages": [

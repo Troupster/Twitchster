@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.22.0** (`main`) · **25 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.22.1** (`main`) · **25 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -11,7 +11,7 @@
 | Patch | Details |
 |---|---|
 | **Black fullscreen side bars** | Paints the strip beside the landscape player (next to the camera cutout) black instead of gray. |
-| **Following tab in columns** | In landscape, PurpleTV's Following tab shows live channels in columns and no Stories row. |
+| **Following tab in columns** | In landscape, PurpleTV's Following tab shows live channels in columns and no Stories row, and a menu button replaces the top and bottom bars. |
 | **Hide chat mode popup** | Hides the "Changed to ... / Next Mode" popup shown when the landscape chat mode changes. |
 | **Hide content warnings** | Hides the "intended for certain audiences" label over the player and passes the warning screen shown before such a stream. Twitch's age verification is not affected. |
 | **Home screen in landscape** | Lets the home screen (browsing, following, mini player) turn to landscape with the system's auto-rotate instead of being locked to portrait. |

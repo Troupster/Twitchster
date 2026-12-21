@@ -1,3 +1,9 @@
+## [1.22.1](https://github.com/Troupster/Twitchster/compare/v1.22.0...v1.22.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV columns after Twitch's own limit, Stories fully hidden, menu button for the top and bottom bars, bars and camera strip kept for the landscape player ([e41d9bc](https://github.com/Troupster/Twitchster/commit/e41d9bce71779bc11ece1d73b0876d68c242184d))
+
 ## [1.22.0](https://github.com/Troupster/Twitchster/compare/v1.21.0...v1.22.0) (2026-12-21)
 
 ### ✨ New Features
