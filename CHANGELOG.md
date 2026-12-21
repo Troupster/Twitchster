@@ -1,3 +1,9 @@
+## [1.15.0](https://github.com/Troupster/Twitchster/compare/v1.14.0...v1.15.0) (2026-12-21)
+
+### ✨ New Features
+
+* Decline ad breaks patch, as PurpleTV's ad blocker does; ad tester no longer tries dead servers ([6c8d825](https://github.com/Troupster/Twitchster/commit/6c8d8252b08c695944703cee6b2344c401abef8a))
+
 ## [1.14.0](https://github.com/Troupster/Twitchster/compare/v1.13.0...v1.14.0) (2026-12-21)
 
 ### ✨ New Features
