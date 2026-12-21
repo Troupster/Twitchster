@@ -1,3 +1,9 @@
+## [1.24.2](https://github.com/Troupster/Twitchster/compare/v1.24.1...v1.24.2) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* The mini player grows as soon as it reaches the corner ([01a9d5e](https://github.com/Troupster/Twitchster/commit/01a9d5eba9fd7f2d5fb913621a0e36cce88fe16f))
+
 ## [1.24.1](https://github.com/Troupster/Twitchster/compare/v1.24.0...v1.24.1) (2026-12-21)
 
 ### 🐛 Bug Fixes
