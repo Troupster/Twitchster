@@ -1,3 +1,9 @@
+## [1.26.9](https://github.com/Troupster/Twitchster/compare/v1.26.8...v1.26.9) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* The top section title is made small before it is drawn, so scrolling back to the top no longer makes the first row jump ([2bf6ec3](https://github.com/Troupster/Twitchster/commit/2bf6ec3f479cb0293c92f8d0da52e8a6dd1b051a))
+
 ## [1.26.8](https://github.com/Troupster/Twitchster/compare/v1.26.7...v1.26.8) (2026-12-21)
 
 ### 🐛 Bug Fixes
