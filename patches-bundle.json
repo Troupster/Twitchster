@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T08:11:31",
-  "description": "## [1.22.12](https://github.com/Troupster/Twitchster/compare/v1.22.11...v1.22.12) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV's live channel list keeps clear of the black camera strip in landscape, so every card shows in full ([c5046ff](https://github.com/Troupster/Twitchster/commit/c5046ffbbb66946ca69a2b9d014fc5568ce9dff1))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.12/patches-1.22.12.mpp",
+  "created_at": "2026-12-21T08:24:31",
+  "description": "## [1.22.13](https://github.com/Troupster/Twitchster/compare/v1.22.12...v1.22.13) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* Release the camera strip test for PurpleTV's Following screen ([f847f8e](https://github.com/Troupster/Twitchster/commit/f847f8e5d68eca44acf286357a1fa13a810dcb49))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.13/patches-1.22.13.mpp",
   "signature_download_url": "",
-  "version": "1.22.12"
+  "version": "1.22.13"
 }
