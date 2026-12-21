@@ -57,6 +57,9 @@ final class SettingsDialog {
             header(activity, list, "Following tab", dp);
             row(activity, list, true, Settings.HIDE_HEADERS, "Hide Stories in landscape",
                     "In landscape, the Following tab has no Stories title and row.", dp);
+            row(activity, list, true, Settings.HIDE_NAV, "Menu button instead of top and bottom bars",
+                    "In landscape, the top bar and the Following / Discover / Browse / Search bar are hidden. "
+                            + "A button at the top right opens them as a menu.", dp);
             columns(activity, list, dp);
         }
 

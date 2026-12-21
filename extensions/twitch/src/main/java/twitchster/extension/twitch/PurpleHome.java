@@ -2,46 +2,60 @@ package twitchster.extension.twitch;
 
 import android.app.Activity;
 import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 
 /**
- * The Following tab of older Twitch (PurpleTV, Twitch 18.2): live channels in columns in
- * landscape, and no Stories row. Its lists ask ContentListViewDelegate how many items fit in a
- * row; for the live channel list (live_channels_gridview) in landscape the answer becomes the
- * chosen number of columns, as many as fit at 280 dp each.
+ * The home screen of older Twitch (PurpleTV, Twitch 18.2) in landscape, as Twitchster makes the
+ * current one: the Following tab's live channels in columns, no Stories row, and the top bar and
+ * bottom bar replaced by a menu button at the top right.
+ *
+ * Its lists ask ContentListViewDelegate how many items fit in a row. For the live channel list
+ * (live_channels_gridview) in landscape, where the answer is one, it becomes the chosen number
+ * of columns, as many as fit at 280 dp each.
  */
 public final class PurpleHome {
     private static final int MIN_COLUMN_DP = 280;
+    private static final int SAVED_KEY = 0x7e715c09;
+    private static final int BUTTON_KEY = 0x7e715c0b;
 
     private PurpleHome() {
     }
 
-    /** Injection point: the items per row a list section computed, and the list it is for. */
+    /** Injection point: the items per row a list worked out, and the list it is for. */
     public static int itemsPerRow(int computed, View grid) {
         try {
-            if (!Tweaks.purpleHome || grid == null) return computed;
+            if (!Tweaks.purpleHome || grid == null || computed != 1) return computed;
             if (grid.getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE) return computed;
             if (grid.getId() == 0 || grid.getId() != Tweaks.id(grid.getContext(), "live_channels_gridview")) return computed;
             float density = grid.getResources().getDisplayMetrics().density;
             int width = grid.getWidth() > 0 ? grid.getWidth() : grid.getResources().getDisplayMetrics().widthPixels;
             int fit = Math.max(1, (int) (width / density / MIN_COLUMN_DP));
-            int wanted = Math.min(Settings.columns(), fit);
             Diagnostics.liveSpans.incrementAndGet();
-            return Math.max(computed, wanted);
+            return Math.max(1, Math.min(Settings.columns(), fit));
         } catch (Throwable t) {
             return computed;
         }
     }
 
-    /** After each layout: in landscape, the Stories title and row of the Following tab take no room. */
+    /** After each layout. */
     static void pass(Activity activity, View decor) {
-        if (!Settings.on(Settings.HIDE_HEADERS)) return;
+        boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+        stories(activity, decor, landscape && Settings.on(Settings.HIDE_HEADERS));
+        chrome(activity, decor, landscape && Settings.on(Settings.HIDE_NAV));
+    }
+
+    /** The Stories title and row of the Following tab take no room. */
+    private static void stories(Activity activity, View decor, boolean hide) {
         int gridId = Tweaks.id(activity, "live_channels_gridview");
         View found = gridId != 0 ? decor.findViewById(gridId) : null;
         if (!(found instanceof ViewGroup)) return;
-        boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         ViewGroup grid = (ViewGroup) found;
         int header = Tweaks.id(activity, "header_container");
         int title = Tweaks.id(activity, "header_text");
@@ -55,12 +69,101 @@ public final class PurpleHome {
                 View text = title != 0 ? child.findViewById(title) : null;
                 stories = text instanceof TextView && "Stories".contentEquals(((TextView) text).getText());
             }
-            if (stories) flatten(child, landscape);
+            if (stories) flatten(child, hide);
         }
     }
 
-    private static final int SAVED_KEY = 0x7e715c09;
+    /** The top bar and bottom bar take no room, and a menu button at the top right opens their choices. */
+    private static void chrome(Activity activity, View decor, boolean compact) {
+        View top = find(activity, decor, "app_bar_layout");
+        View bottom = find(activity, decor, "bottom_navigation");
+        View host = find(activity, decor, "main_activity__main_wrapper");
+        if (bottom == null || !(host instanceof FrameLayout)) return;
+        if (top != null) flatten(top, compact);
+        flatten(bottom, compact);
+        View button = (View) host.getTag(BUTTON_KEY);
+        if (compact && button == null) {
+            button = menuButton(activity, decor);
+            ((FrameLayout) host).addView(button);
+            host.setTag(BUTTON_KEY, button);
+        }
+        if (button != null) {
+            int visibility = compact ? View.VISIBLE : View.GONE;
+            if (button.getVisibility() != visibility) button.setVisibility(visibility);
+        }
+    }
 
+    private static View menuButton(Activity activity, View decor) {
+        float dp = activity.getResources().getDisplayMetrics().density;
+        TextView button = new TextView(activity);
+        button.setText("\u2630");
+        button.setTextColor(Color.WHITE);
+        button.setTextSize(22);
+        button.setGravity(Gravity.CENTER);
+        GradientDrawable back = new GradientDrawable();
+        back.setShape(GradientDrawable.OVAL);
+        back.setColor(0xCC18181B);
+        button.setBackground(back);
+        int size = Math.round(48 * dp);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(size, size, Gravity.TOP | Gravity.END);
+        params.topMargin = Math.round(12 * dp);
+        params.rightMargin = Math.round(16 * dp);
+        button.setLayoutParams(params);
+        button.setElevation(8 * dp);
+        button.setOnClickListener(v -> menu(activity, decor, v));
+        return button;
+    }
+
+    /** The bottom bar's tabs, then the top bar's profile, notifications and whispers, each tapped for real. */
+    private static void menu(Activity activity, View decor, View anchor) {
+        PopupMenu popup = new PopupMenu(activity, anchor);
+        java.util.List<View> targets = new java.util.ArrayList<>();
+        View bottom = find(activity, decor, "bottom_navigation");
+        int container = Tweaks.id(activity, "bottom_navigation_container");
+        int title = Tweaks.id(activity, "bottom_navigation_item_title");
+        java.util.List<View> tabs = new java.util.ArrayList<>();
+        collect(bottom, container, tabs);
+        for (View tab : tabs) {
+            View text = title != 0 ? tab.findViewById(title) : null;
+            CharSequence name = text instanceof TextView ? ((TextView) text).getText() : null;
+            if (name == null || name.length() == 0) continue;
+            popup.getMenu().add(0, targets.size(), targets.size(), name);
+            targets.add(tab);
+        }
+        String[][] extra = {{"profile_pic_toolbar", "Profile"}, {"notification_menu_item", "Notifications"},
+                {"action_social", "Whispers"}};
+        for (String[] item : extra) {
+            View view = find(activity, decor, item[0]);
+            if (view == null) continue;
+            popup.getMenu().add(0, targets.size(), targets.size(), item[1]);
+            targets.add(view);
+        }
+        popup.setOnMenuItemClickListener(item -> {
+            int at = item.getItemId();
+            if (at >= 0 && at < targets.size()) targets.get(at).performClick();
+            return true;
+        });
+        popup.show();
+    }
+
+    private static void collect(View view, int id, java.util.List<View> out) {
+        if (view == null || id == 0) return;
+        if (view.getId() == id) {
+            out.add(view);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) collect(group.getChildAt(i), id, out);
+        }
+    }
+
+    private static View find(Activity activity, View decor, String name) {
+        int id = Tweaks.id(activity, name);
+        return id != 0 ? decor.findViewById(id) : null;
+    }
+
+    /** Height 0 and nothing drawn, or the view as it was. */
     private static void flatten(View view, boolean hide) {
         ViewGroup.LayoutParams params = view.getLayoutParams();
         if (params == null) return;
@@ -70,10 +173,12 @@ public final class PurpleHome {
                 params.height = 0;
                 view.setLayoutParams(params);
             }
+            if (view.getVisibility() != View.INVISIBLE) view.setVisibility(View.INVISIBLE);
         } else if (view.getTag(SAVED_KEY) != null) {
             params.height = (Integer) view.getTag(SAVED_KEY);
             view.setTag(SAVED_KEY, null);
             view.setLayoutParams(params);
+            view.setVisibility(View.VISIBLE);
         }
     }
 }

@@ -44,6 +44,7 @@ final class Cutout {
     }
 
     private static final int HIDDEN_KEY = 0x7e715c08;
+    private static final int MODE_KEY = 0x7e715c0a;
 
     /**
      * The landscape player fills the screen without the status and navigation bars, which come
@@ -64,9 +65,24 @@ final class Cutout {
                 && view.getHeight() >= decor.getHeight() * 0.7f) {
             player = true;
         }
+        // The window itself must reach into the camera strip in landscape; portrait keeps the app's own setting.
+        WindowManager.LayoutParams params = window.getAttributes();
+        Object saved = decor.getTag(MODE_KEY);
+        if (landscape && params.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS) {
+            if (saved == null) decor.setTag(MODE_KEY, params.layoutInDisplayCutoutMode);
+            params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+            window.setAttributes(params);
+        } else if (!landscape && saved != null) {
+            decor.setTag(MODE_KEY, null);
+            params.layoutInDisplayCutoutMode = (Integer) saved;
+            window.setAttributes(params);
+        }
         boolean hidden = decor.getTag(HIDDEN_KEY) != null;
         android.view.WindowInsetsController controller = window.getInsetsController();
         if (controller == null) return;
+        // The app may show the bars again by itself; while the player fills the screen they go each time.
+        WindowInsets now = decor.getRootWindowInsets();
+        if (player && hidden && now != null && now.isVisible(WindowInsets.Type.statusBars())) hidden = false;
         if (player && !hidden) {
             controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             controller.hide(WindowInsets.Type.systemBars());

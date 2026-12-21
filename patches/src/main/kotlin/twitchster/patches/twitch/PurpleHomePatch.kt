@@ -1,13 +1,12 @@
 package twitchster.patches.twitch
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import twitchster.patches.twitch.Constants.PURPLETV
 
 private const val LIST_DELEGATE = "Ltv/twitch/android/shared/ui/elements/list/ContentListViewDelegate;"
@@ -22,7 +21,8 @@ private const val PURPLE_HOME = "Ltwitchster/extension/twitch/PurpleHome;"
 @Suppress("unused")
 val purpleHomePatch = patch(
     name = "Following tab in columns",
-    description = "In landscape, PurpleTV's Following tab shows live channels in columns and no Stories row.",
+    description = "In landscape, PurpleTV's Following tab shows live channels in columns and no Stories row, " +
+        "and a menu button replaces the top and bottom bars.",
 ) {
     compatibleWith(PURPLETV)
 
@@ -33,26 +33,30 @@ val purpleHomePatch = patch(
         val method = owner.methods.firstOrNull {
             it.name == "getItemsPerRow" && it.returnType == "I" && it.parameterTypes.size == 2
         } ?: throw PatchException("getItemsPerRow not found")
+        // The answer goes through the extension at each return, after Twitch's own limits.
         val code = method.implementation!!.instructions.toList()
-        val call = code.indexOfFirst {
-            it.opcode == Opcode.INVOKE_DIRECT &&
-                ((it as ReferenceInstruction).reference as MethodReference).name == "getItemsPerRowByMaxElementWidthDp"
-        }
-        val result = code.getOrNull(call + 1)?.takeIf { call >= 0 && it.opcode == Opcode.MOVE_RESULT }
-            ?: throw PatchException("Items per row are no longer worked out as expected")
-        val register = (result as OneRegisterInstruction).registerA
         val self = method.implementation!!.registerCount - 3
-        // v1 holds only a temporary at this point; checked against Twitch 18.2.0.
+        // v1 holds only temporaries by the time the method returns; checked against Twitch 18.2.0.
         val scratch = 1
-        if (register == scratch || self == scratch) throw PatchException("Items per row: registers changed")
-        method.addInstructions(
-            call + 2,
-            """
-                iget-object v$scratch, v$self, $LIST_DELEGATE->gridView:Landroidx/recyclerview/widget/RecyclerView;
-                invoke-static {v$register, v$scratch}, $PURPLE_HOME->itemsPerRow(ILandroid/view/View;)I
-                move-result v$register
-            """,
-        )
+        val returns = code.indices.filter { code[it].opcode == Opcode.RETURN }
+        if (returns.isEmpty()) throw PatchException("Items per row are no longer worked out as expected")
+        returns.reversed().forEach { at ->
+            val register = (code[at] as OneRegisterInstruction).registerA
+            if (register == scratch || self == scratch) throw PatchException("Items per row: registers changed")
+            // The return is a jump target: it is replaced in place, so the jumps reach the new code.
+            method.replaceInstruction(
+                at,
+                "iget-object v$scratch, v$self, $LIST_DELEGATE->gridView:Landroidx/recyclerview/widget/RecyclerView;",
+            )
+            method.addInstructions(
+                at + 1,
+                """
+                    invoke-static {v$register, v$scratch}, $PURPLE_HOME->itemsPerRow(ILandroid/view/View;)I
+                    move-result v$register
+                    return v$register
+                """,
+            )
+        }
         enableFeature("enablePurpleHome")
     }
 }
