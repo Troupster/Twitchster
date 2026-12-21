@@ -2,12 +2,18 @@ package twitchster.patches.twitch
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.util.smali.ExternalLabel
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import twitchster.patches.twitch.Constants.PURPLETV
 
 private const val LIST_DELEGATE = "Ltv/twitch/android/shared/ui/elements/list/ContentListViewDelegate;"
@@ -56,6 +62,31 @@ val purpleHomePatch = patch(
                     move-result v$register
                     return v$register
                 """,
+            )
+        }
+        // Live previews follow the list with a scroll listener that keeps its own count of cards
+        // per row and lines cards up; with other columns it fights the drag. In
+        // configureForRecyclerView, after the old listener is removed and before the new list is
+        // taken (iput mNumItemsPerRow), the extension may end the method for the live list.
+        mutableClassDefByOrNull("Ltv/twitch/android/shared/ui/cards/autoplay/LivePreviewController;")?.let { controller ->
+            val configure = controller.methods.firstOrNull { it.name == "configureForRecyclerView" && it.parameterTypes.size == 2 }
+                ?: throw PatchException("Live previews no longer configured as expected")
+            val code = configure.implementation!!.instructions.toList()
+            val take = code.indexOfFirst {
+                it.opcode == Opcode.IPUT && ((it as ReferenceInstruction).reference as FieldReference).name == "mNumItemsPerRow"
+            }
+            if (take < 0) throw PatchException("Live previews no longer keep a count of cards per row")
+            val registers = configure.implementation!!.registerCount
+            val list = registers - 2
+            configure.addInstructionsWithLabels(
+                take,
+                """
+                    invoke-static {v$list}, $PURPLE_HOME->skipPreviews(Landroid/view/View;)Z
+                    move-result v0
+                    if-eqz v0, :twitchster_previews
+                    return-void
+                """,
+                ExternalLabel("twitchster_previews", configure.getInstruction(take)),
             )
         }
         // For the report: how often the Following page fills its list and asks for more.

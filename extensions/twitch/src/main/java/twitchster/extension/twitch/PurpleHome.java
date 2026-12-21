@@ -34,6 +34,21 @@ public final class PurpleHome {
     static final java.util.concurrent.atomic.AtomicInteger moreRequests = new java.util.concurrent.atomic.AtomicInteger();
     static volatile long lastBindAt;
 
+    /**
+     * Injection point: live previews are about to follow [list] as it scrolls. They keep their own
+     * count of cards per row and nudge the list to line a card up; with Twitchster's columns
+     * that count is wrong and the nudges fight the finger at the start of every drag. For the
+     * live channel list they are left out (true), which also means no previews there.
+     */
+    public static boolean skipPreviews(View list) {
+        try {
+            if (!Tweaks.purpleHome || list == null) return false;
+            return list.getId() != 0 && list.getId() == Tweaks.id(list.getContext(), "live_channels_gridview");
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** Injection point: the Following page fills its list with new content (FollowedListPresenter.bindContent). */
     public static void bound() {
         binds.incrementAndGet();
