@@ -35,16 +35,27 @@ import java.util.regex.Pattern;
  * where Twitch serves them, so a server whose session has none is likely ad-free. Twitch
  * itself is tested first, to show the test sees ads where they are.
  *
- * The servers are those of ViolaTV and PurpleTV 2.4_r2 (found in its app). A tap on a result
+ * Besides the proxies (those of ViolaTV and PurpleTV 2.4_r2, found in its app), Twitch itself is
+ * asked as several kinds of player, among them the way PurpleTV's player asks: Twitch's older
+ * Android player type, with the user agent "okhttp/4.9.1" on the stream requests. A tap on a result
  * copies its address, in ViolaTV's custom proxy format, to the clipboard.
  */
 final class ProxyTest {
     private static final String QUERY = "?allow_source=true&allow_audio_only=true&fast_bread=true&type=any&player=twitchweb";
-    private static final String DIRECT = "twitch";
+    /** Twitch itself, asked as "twitch:platform:player type:user agent of the stream requests". */
+    private static final String DIRECT = "twitch:";
+    /** The user agent PurpleTV gives Twitch's player for its stream requests. */
+    private static final String OKHTTP = "okhttp/4.9.1";
     /** {name, address with {channel}}. */
     private static final String[][] SERVERS = {
-            {"Twitch itself (no proxy)", DIRECT},
-            {"PurpleTV's own (nopbreak)", "https://api.nopbreak.ru/orange/v2/gay/channel/{channel}"},
+            {"Twitch, web player (baseline)", "twitch:web:site:"},
+            {"Twitch, Android mobile_player", "twitch:android:mobile_player:"},
+            {"Twitch, Android mobile_player + PurpleTV agent", "twitch:android:mobile_player:" + OKHTTP},
+            {"Twitch, Android picture-in-picture + PurpleTV agent", "twitch:android:android_pip:" + OKHTTP},
+            {"Twitch, Android background audio + PurpleTV agent", "twitch:android:background_audio:" + OKHTTP},
+            {"Twitch, Android preview + PurpleTV agent", "twitch:android:preview_theatre_mode:" + OKHTTP},
+            {"Twitch, Android autoplay + PurpleTV agent", "twitch:android:autoplay:" + OKHTTP},
+            {"Twitch, web player + PurpleTV agent", "twitch:web:site:" + OKHTTP},
             {"Luminous Asia", "https://as.luminous.dev/live/{channel}" + QUERY},
             {"Luminous Europe", "https://eu.luminous.dev/live/{channel}" + QUERY},
             {"Luminous Europe 2", "https://eu2.luminous.dev/live/{channel}" + QUERY},
@@ -59,7 +70,10 @@ final class ProxyTest {
     };
     /** Twitch's public web client, as the web player and ViolaTV use for this request. */
     private static final String CLIENT_ID = "kimne78kx3ncx6brgo4mv6wki5h1ko";
-    private static final int TIMEOUT_MS = 8000;
+    /** Twitch's Android app client, as ViolaTV uses for Android player types. */
+    private static final String ANDROID_CLIENT_ID = "kd1unb4b3q4t58fwlpcbzcbnm76a8fp";
+    private static final String DEVICE_ID = java.util.UUID.randomUUID().toString().replace("-", "");
+    private static final int TIMEOUT_MS = 5000;
     private static final int MOST_BYTES = 512 * 1024;
     private static final Pattern COUNTRY = Pattern.compile("USER-COUNTRY=\"([A-Z]{2})\"");
     private static final String[] AD_MARKERS = {
@@ -116,7 +130,10 @@ final class ProxyTest {
                 TextView row = text(activity, SERVERS[i][0] + "\n   waiting", 14, Color.WHITE);
                 row.setPadding(0, (int) (10 * dp), 0, 0);
                 String address = SERVERS[i][1];
-                if (!DIRECT.equals(address)) {
+                if (address.startsWith(DIRECT)) {
+                    row.setOnClickListener(r -> Toast.makeText(activity,
+                            "Not a proxy: a way of asking Twitch, which needs a patch", Toast.LENGTH_SHORT).show());
+                } else {
                     row.setOnClickListener(r -> copy(activity, address));
                 }
                 results.addView(row);
@@ -165,19 +182,22 @@ final class ProxyTest {
         long start = SystemClock.uptimeMillis();
         try {
             String masterUrl;
-            if (DIRECT.equals(address)) {
-                masterUrl = usher(channel);
+            String agent = null;
+            if (address.startsWith(DIRECT)) {
+                String[] parts = address.split(":", 4);
+                masterUrl = usher(channel, parts[1], parts[2]);
+                agent = parts[3].isEmpty() ? null : parts[3];
             } else {
                 masterUrl = address.replace("{channel}", channel);
             }
-            Response master = get(masterUrl);
+            Response master = get(masterUrl, agent);
             if (master.status != 200) return new Result("error: answered " + master.status + master.hint(), 0xFFFF8A80);
             if (!master.body.startsWith("#EXTM3U")) return new Result("error: not a stream playlist" + master.hint(), 0xFFFF8A80);
             Matcher country = COUNTRY.matcher(master.body);
             String from = country.find() ? "seen from " + country.group(1) + ", " : "";
             String variant = firstVariant(master.body, masterUrl);
             if (variant == null) return new Result("error: no stream in the playlist", 0xFFFF8A80);
-            Response media = get(variant);
+            Response media = get(variant, agent);
             if (media.status != 200) return new Result(from + "error: stream answered " + media.status, 0xFFFF8A80);
             long millis = SystemClock.uptimeMillis() - start;
             boolean ads = hasAds(media.body);
@@ -208,16 +228,21 @@ final class ProxyTest {
         return null;
     }
 
-    /** Twitch's own playlist address for an anonymous web viewer, as a player without the app's account asks for it. */
-    private static String usher(String channel) throws Exception {
-        String query = "{\"query\":\"{ streamPlaybackAccessToken(channelName: \\\"" + channel
-                + "\\\", params: {platform: \\\"web\\\", playerBackend: \\\"mediaplayer\\\", playerType: \\\"site\\\"}) { value signature } }\"}";
+    /** Twitch's own playlist address for an anonymous viewer of [platform] and [playerType]. */
+    private static String usher(String channel, String platform, String playerType) throws Exception {
+        String graph = "{ streamPlaybackAccessToken(channelName: " + org.json.JSONObject.quote(channel)
+                + ", params: {platform: " + org.json.JSONObject.quote(platform)
+                + ", playerBackend: \"mediaplayer\", playerType: " + org.json.JSONObject.quote(playerType)
+                + "}) { value signature } }";
+        String query = new org.json.JSONObject().put("query", graph).toString();
+        boolean android = "android".equals(platform);
         HttpURLConnection connection = (HttpURLConnection) new URL("https://gql.twitch.tv/gql").openConnection();
         connection.setConnectTimeout(TIMEOUT_MS);
         connection.setReadTimeout(TIMEOUT_MS);
         connection.setRequestMethod("POST");
         connection.setDoOutput(true);
-        connection.setRequestProperty("Client-ID", CLIENT_ID);
+        connection.setRequestProperty("Client-ID", android ? ANDROID_CLIENT_ID : CLIENT_ID);
+        if (android) connection.setRequestProperty("X-Device-Id", DEVICE_ID);
         connection.setRequestProperty("Content-Type", "text/plain;charset=UTF-8");
         try (OutputStream out = connection.getOutputStream()) {
             out.write(query.getBytes(StandardCharsets.UTF_8));
@@ -250,8 +275,9 @@ final class ProxyTest {
         }
     }
 
-    private static Response get(String address) throws Exception {
+    private static Response get(String address, String agent) throws Exception {
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
+        if (agent != null) connection.setRequestProperty("User-Agent", agent);
         connection.setConnectTimeout(TIMEOUT_MS);
         connection.setReadTimeout(TIMEOUT_MS);
         connection.setInstanceFollowRedirects(true);
