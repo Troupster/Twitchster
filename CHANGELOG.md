@@ -1,3 +1,9 @@
+## [1.24.0](https://github.com/Troupster/Twitchster/compare/v1.23.1...v1.24.0) (2026-12-21)
+
+### ✨ New Features
+
+* Bigger mini player and chat box above the keyboard for PurpleTV; the menu no longer jitters ([a5d36cb](https://github.com/Troupster/Twitchster/commit/a5d36cbb43826fa7b97b79fc5f244366ef348dc9))
+
 ## [1.23.1](https://github.com/Troupster/Twitchster/compare/v1.23.0...v1.23.1) (2026-12-21)
 
 ### 🐛 Bug Fixes

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.23.1** (`main`) · **25 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.24.0** (`main`) · **26 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Patch | Details |
 |---|---|
+| **Bigger mini player** | The player shrunk into the corner is 40% larger. |
 | **Black fullscreen side bars** | Paints the strip beside the landscape player (next to the camera cutout) black instead of gray. |
 | **Following tab in columns** | In landscape, PurpleTV's Following tab shows live channels in columns and no Stories row, and a menu button replaces the top and bottom bars. |
 | **Hide chat mode popup** | Hides the "Changed to ... / Next Mode" popup shown when the landscape chat mode changes. |
