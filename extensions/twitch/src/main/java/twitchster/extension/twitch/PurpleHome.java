@@ -61,17 +61,39 @@ public final class PurpleHome {
         stories(activity, decor, landscape && Settings.on(Settings.HIDE_HEADERS));
         pinnedStrip(activity, decor);
         calm(find(activity, decor, "live_channels_gridview"));
-        miniScale(activity, decor);
         unpad(activity, decor);
         chrome(activity, decor, landscape && Settings.on(Settings.HIDE_NAV));
     }
 
     /** The Stories title and row of the Following tab take no room. */
+    private static final int STORIES_KEY = 0x7e715c14;
+
     private static void stories(Activity activity, View decor, boolean hide) {
         int gridId = Tweaks.id(activity, "live_channels_gridview");
         View found = gridId != 0 ? decor.findViewById(gridId) : null;
         if (!(found instanceof ViewGroup)) return;
         ViewGroup grid = (ViewGroup) found;
+        // Rows scrolled into view are checked before they are first drawn: changing them after
+        // a frame showed them made the Stories row flash in and out while scrolling.
+        if (grid.getTag(STORIES_KEY) == null) {
+            grid.setTag(STORIES_KEY, Boolean.TRUE);
+            grid.getViewTreeObserver().addOnPreDrawListener(() -> {
+                try {
+                    if (!grid.isAttachedToWindow()) return true;
+                    boolean landscape = activity.getResources().getConfiguration().orientation
+                            == Configuration.ORIENTATION_LANDSCAPE;
+                    // False skips this frame; the list is laid out again with the rows changed.
+                    return !storyRows(activity, grid, landscape && Settings.on(Settings.HIDE_HEADERS));
+                } catch (Throwable t) {
+                    return true;
+                }
+            });
+        }
+        storyRows(activity, grid, hide);
+    }
+
+    private static boolean storyRows(Activity activity, ViewGroup grid, boolean hide) {
+        boolean changed = false;
         int header = Tweaks.id(activity, "header_container");
         int title = Tweaks.id(activity, "header_text");
         int row = Tweaks.id(activity, "horizontal_list");
@@ -84,9 +106,10 @@ public final class PurpleHome {
                 View text = title != 0 ? child.findViewById(title) : null;
                 stories = text instanceof TextView && "Stories".contentEquals(((TextView) text).getText());
             }
-            if (stories) flatten(child, hide);
+            if (stories) changed |= flatten(child, hide);
             else if (child.getId() == header && header != 0) compactHeader(child, title, hide);
         }
+        return changed;
     }
 
     /** Earlier versions padded the list away from the camera strip; that padding is taken off again. */
@@ -177,48 +200,6 @@ public final class PurpleHome {
             }
         } catch (Throwable t) {
             android.util.Log.w(Tweaks.TAG, "item animator not removed", t);
-        }
-    }
-
-    private static final float MINI_SCALE = 1.4f;
-
-    /**
-     * The player shrunk into the corner is drawn larger, grown from its bottom right corner, which
-     * stays where the app puts it. Its size in the layout is the app's own; a larger layout size
-     * only moves it, as the player inside keeps the app's size.
-     */
-    private static final int MINI_KEY = 0x7e715c13;
-
-    private static void miniScale(Activity activity, View decor) {
-        View container = find(activity, decor, "draggable_container");
-        if (container == null) return;
-        // The shrink is animated, and no layout follows its last frame: the size is checked
-        // before each frame as well, so the player grows as soon as it reaches the corner.
-        if (container.getTag(MINI_KEY) == null) {
-            container.setTag(MINI_KEY, Boolean.TRUE);
-            container.getViewTreeObserver().addOnPreDrawListener(() -> {
-                try {
-                    if (container.isAttachedToWindow()) scaleMini(container, decor);
-                } catch (Throwable ignored) {
-                }
-                return true;
-            });
-        }
-        scaleMini(container, decor);
-    }
-
-    private static void scaleMini(View container, View decor) {
-        boolean mini = Tweaks.bigMini && Settings.on(Settings.BIG_MINI) && container.isShown()
-                && container.getWidth() > 0 && container.getWidth() < decor.getWidth() * 0.6f
-                && container.getHeight() < decor.getHeight() * 0.6f;
-        float scale = mini ? MINI_SCALE : 1f;
-        if (mini) {
-            if (container.getPivotX() != container.getWidth()) container.setPivotX(container.getWidth());
-            if (container.getPivotY() != container.getHeight()) container.setPivotY(container.getHeight());
-        }
-        if (container.getScaleX() != scale) {
-            container.setScaleX(scale);
-            container.setScaleY(scale);
         }
     }
 
@@ -333,22 +314,29 @@ public final class PurpleHome {
         return id != 0 ? decor.findViewById(id) : null;
     }
 
-    /** Height 0 and nothing drawn, or the view as it was. */
-    private static void flatten(View view, boolean hide) {
+    /** Height 0 and nothing drawn, or the view as it was. True when something changed. */
+    private static boolean flatten(View view, boolean hide) {
         ViewGroup.LayoutParams params = view.getLayoutParams();
-        if (params == null) return;
+        if (params == null) return false;
+        boolean changed = false;
         if (hide) {
             if (view.getTag(SAVED_KEY) == null) view.setTag(SAVED_KEY, params.height);
             if (params.height != 0) {
                 params.height = 0;
                 view.setLayoutParams(params);
+                changed = true;
             }
-            if (view.getVisibility() != View.INVISIBLE) view.setVisibility(View.INVISIBLE);
+            if (view.getVisibility() != View.INVISIBLE) {
+                view.setVisibility(View.INVISIBLE);
+                changed = true;
+            }
         } else if (view.getTag(SAVED_KEY) != null) {
             params.height = (Integer) view.getTag(SAVED_KEY);
             view.setTag(SAVED_KEY, null);
             view.setLayoutParams(params);
             view.setVisibility(View.VISIBLE);
+            changed = true;
         }
+        return changed;
     }
 }

@@ -74,8 +74,8 @@ final class SettingsDialog {
                 "No \"Changed to ... / Next Mode\" popup.", dp);
         row(activity, list, Tweaks.hideContentWarnings, Settings.WARNINGS, "Hide content warnings",
                 "No \"intended for certain audiences\" label or warning screen.", dp);
-        row(activity, list, Tweaks.bigMini, Settings.BIG_MINI, "Bigger mini player",
-                "The player shrunk into the corner is 40% larger.", dp);
+        row(activity, list, Tweaks.qualityPerNetwork, Settings.QUALITY_PER_NETWORK, "Separate quality for Wi-Fi and mobile data",
+                "The stream quality you pick is remembered separately on Wi-Fi and on mobile data, and used again on that connection.", dp);
         row(activity, list, Tweaks.playerSwipes, Settings.PLAYER_SWIPES, "Volume and brightness swipes",
                 "In landscape, drag up or down on the left third of the player for brightness, the right third for volume. "
                         + "Turn off another app's or patch's swipes to avoid both reacting.", dp);

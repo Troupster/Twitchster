@@ -39,7 +39,7 @@ public final class Tweaks {
     static volatile boolean anonymousStream;
     static volatile boolean purpleHome;
     static volatile boolean playerSwipes;
-    static volatile boolean bigMini;
+    static volatile boolean qualityPerNetwork;
 
     /** The Twitch activity on screen, for code that is called without one. */
     static volatile java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
@@ -112,8 +112,8 @@ public final class Tweaks {
     }
 
     /** Injection point. */
-    public static void enableBigMini() {
-        bigMini = true;
+    public static void enableQualityPerNetwork() {
+        qualityPerNetwork = true;
     }
 
     /** Injection point. */
@@ -146,11 +146,18 @@ public final class Tweaks {
         compactHome = true;
     }
 
+    private static volatile Application app;
+
+    static Context appContext() {
+        return app;
+    }
+
     /** Injection point: start of TwitchApplication.onCreate. */
     public static void install(Application application) {
         try {
             if (installed || application == null) return;
             installed = true;
+            app = application;
             Settings.load(application);
             Diagnostics.recordCrashes(application);
             application.registerActivityLifecycleCallbacks(new Callbacks());
