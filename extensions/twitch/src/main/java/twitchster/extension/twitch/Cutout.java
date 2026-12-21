@@ -114,11 +114,14 @@ final class Cutout {
         // The window itself must reach into the camera strip in landscape; portrait keeps the app's own setting.
         WindowManager.LayoutParams params = window.getAttributes();
         Object saved = decor.getTag(MODE_KEY);
-        if (landscape && params.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS) {
+        // Older Twitch (PurpleTV) does not keep its screens clear of the camera by itself, so there
+        // the window reaches into the strip only while the player fills the screen.
+        boolean reach = landscape && (!Tweaks.purpleHome || filling);
+        if (reach && params.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS) {
             if (saved == null) decor.setTag(MODE_KEY, params.layoutInDisplayCutoutMode);
             params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
             window.setAttributes(params);
-        } else if (!landscape && saved != null) {
+        } else if (!reach && saved != null) {
             decor.setTag(MODE_KEY, null);
             params.layoutInDisplayCutoutMode = (Integer) saved;
             window.setAttributes(params);
