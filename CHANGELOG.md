@@ -1,3 +1,9 @@
+## [1.22.13](https://github.com/Troupster/Twitchster/compare/v1.22.12...v1.22.13) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Release the camera strip test for PurpleTV's Following screen ([f847f8e](https://github.com/Troupster/Twitchster/commit/f847f8e5d68eca44acf286357a1fa13a810dcb49))
+
 ## [1.22.12](https://github.com/Troupster/Twitchster/compare/v1.22.11...v1.22.12) (2026-12-21)
 
 ### 🐛 Bug Fixes
