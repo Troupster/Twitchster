@@ -22,6 +22,7 @@ import android.widget.TextView;
  */
 public final class PurpleHome {
     private static final int MIN_COLUMN_DP = 280;
+    private static final int MIN_CARD_DP = 200;
     private static final int SAVED_KEY = 0x7e715c09;
     private static final int BUTTON_KEY = 0x7e715c0b;
 
@@ -37,14 +38,15 @@ public final class PurpleHome {
                 lastAnswer = computed + " for " + (grid.getId() != 0 ? grid.getResources().getResourceEntryName(grid.getId()) : "no id")
                         + " " + grid.getWidth() + "px";
             }
-            if (!Tweaks.purpleHome || grid == null || computed != 1) return computed;
+            if (!Tweaks.purpleHome || grid == null || computed < 1) return computed;
             if (grid.getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE) return computed;
             if (grid.getId() == 0 || grid.getId() != Tweaks.id(grid.getContext(), "live_channels_gridview")) return computed;
             // Right after a rotation the list still has its portrait width: the screen's new width is used.
             int widthDp = grid.getResources().getConfiguration().screenWidthDp;
-            int fit = Math.max(1, widthDp / MIN_COLUMN_DP);
+            // Rows (one per line) need 280 dp; cards, as PurpleTV's tablet layout makes them, 200 dp.
+            int fit = Math.max(1, widthDp / (computed == 1 ? MIN_COLUMN_DP : MIN_CARD_DP));
             Diagnostics.liveSpans.incrementAndGet();
-            int answer = Math.max(1, Math.min(Settings.columns(), fit));
+            int answer = Math.max(computed, Math.min(Settings.columns(), fit));
             lastAnswer += " -> " + answer;
             return answer;
         } catch (Throwable t) {
@@ -138,17 +140,38 @@ public final class PurpleHome {
             popup.getMenu().add(0, targets.size(), targets.size(), name);
             targets.add(tab);
         }
-        String[][] extra = {{"profile_pic_toolbar", "Profile"}, {"notification_menu_item", "Notifications"},
-                {"action_social", "Whispers"}};
+        // Each item tries its views in turn until one takes the tap; the profile picture's
+        // tap is on one of the frames around it.
+        String[][] extra = {
+                {"Profile", "toolbar_custom_view_container", "profile_pic_toolbar_image_container",
+                        "profile_pic_toolbar", "profile_pic_toolbar_image"},
+                {"Notifications", "notification_menu_item"},
+                {"Whispers", "action_social"},
+        };
+        java.util.Map<Integer, java.util.List<View>> tries = new java.util.HashMap<>();
         for (String[] item : extra) {
-            View view = find(activity, decor, item[0]);
-            if (view == null) continue;
-            popup.getMenu().add(0, targets.size(), targets.size(), item[1]);
-            targets.add(view);
+            java.util.List<View> views = new java.util.ArrayList<>();
+            for (int i = 1; i < item.length; i++) {
+                View view = find(activity, decor, item[i]);
+                if (view != null) views.add(view);
+            }
+            if (views.isEmpty()) continue;
+            tries.put(targets.size(), views);
+            popup.getMenu().add(0, targets.size(), targets.size(), item[0]);
+            targets.add(views.get(0));
         }
         popup.setOnMenuItemClickListener(item -> {
             int at = item.getItemId();
-            if (at >= 0 && at < targets.size()) targets.get(at).performClick();
+            java.util.List<View> views = tries.get(at);
+            if (views != null) {
+                for (View view : views) {
+                    if (view.hasOnClickListeners() && view.performClick()) return true;
+                }
+                // None had its own listener: Android's toolbar menu items answer performClick anyway.
+                views.get(views.size() - 1).performClick();
+            } else if (at >= 0 && at < targets.size()) {
+                targets.get(at).performClick();
+            }
             return true;
         });
         popup.show();
