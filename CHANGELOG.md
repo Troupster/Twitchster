@@ -1,3 +1,9 @@
+## [1.19.0](https://github.com/Troupster/Twitchster/compare/v1.18.0...v1.19.0) (2026-12-21)
+
+### ✨ New Features
+
+* Stream start checks signed-out viewers for ads and uses a clean one, else keeps the user's login ([47dca4c](https://github.com/Troupster/Twitchster/commit/47dca4c097e816d669f44df5237a0aceaa9deb15))
+
 ## [1.18.0](https://github.com/Troupster/Twitchster/compare/v1.17.0...v1.18.0) (2026-12-21)
 
 ### ✨ New Features
