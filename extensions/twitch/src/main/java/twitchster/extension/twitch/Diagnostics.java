@@ -117,6 +117,10 @@ final class Diagnostics {
                 .append(" sidebarAnswers=").append(sidebarAnswers).append(" adDeclines=").append(adDeclines).append(" anonymousTokens=").append(Ads.swaps).append(" (").append(Ads.lastSwap).append(")").append('\n');
         if (Tweaks.purpleHome) {
             out.append("purple columns: ").append(PurpleHome.lastAnswer).append('\n');
+            out.append("following list: filled ").append(PurpleHome.binds).append(" times, asked for more ")
+                    .append(PurpleHome.moreRequests).append(" times, last filled ")
+                    .append(PurpleHome.lastBindAt == 0 ? "never" : ((android.os.SystemClock.uptimeMillis() - PurpleHome.lastBindAt) / 1000) + " s ago")
+                    .append('\n');
             View grid = activity.findViewById(Tweaks.id(activity, "live_channels_gridview"));
             if (grid != null) {
                 try {

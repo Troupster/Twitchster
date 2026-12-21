@@ -1,5 +1,6 @@
 package twitchster.patches.twitch
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
@@ -56,6 +57,13 @@ val purpleHomePatch = patch(
                     return v$register
                 """,
             )
+        }
+        // For the report: how often the Following page fills its list and asks for more.
+        mutableClassDefByOrNull("Ltv/twitch/android/feature/followed/FollowedListPresenter;")?.let { presenter ->
+            presenter.methods.firstOrNull { it.name == "bindContent" && it.implementation != null }
+                ?.addInstruction(0, "invoke-static {}, $PURPLE_HOME->bound()V")
+            presenter.methods.firstOrNull { it.name == "requestMoreContent" && it.implementation != null }
+                ?.addInstruction(0, "invoke-static {}, $PURPLE_HOME->moreRequested()V")
         }
         enableFeature("enablePurpleHome")
     }

@@ -30,6 +30,21 @@ public final class PurpleHome {
     private PurpleHome() {
     }
 
+    static final java.util.concurrent.atomic.AtomicInteger binds = new java.util.concurrent.atomic.AtomicInteger();
+    static final java.util.concurrent.atomic.AtomicInteger moreRequests = new java.util.concurrent.atomic.AtomicInteger();
+    static volatile long lastBindAt;
+
+    /** Injection point: the Following page fills its list with new content (FollowedListPresenter.bindContent). */
+    public static void bound() {
+        binds.incrementAndGet();
+        lastBindAt = android.os.SystemClock.uptimeMillis();
+    }
+
+    /** Injection point: the Following page asks for more content (FollowedListPresenter.requestMoreContent). */
+    public static void moreRequested() {
+        moreRequests.incrementAndGet();
+    }
+
     /** Injection point: the items per row a list worked out, and the list it is for. */
     static volatile String lastAnswer = "none";
 
