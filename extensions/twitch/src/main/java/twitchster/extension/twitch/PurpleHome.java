@@ -91,6 +91,7 @@ public final class PurpleHome {
         stories(activity, decor, landscape && Settings.on(Settings.HIDE_HEADERS));
         pinnedStrip(activity, decor);
         calm(find(activity, decor, "live_channels_gridview"));
+        roomyPool(find(activity, decor, "live_channels_gridview"));
         unpad(activity, decor);
         chrome(activity, decor, landscape && Settings.on(Settings.HIDE_NAV));
     }
@@ -235,6 +236,47 @@ public final class PurpleHome {
             }
         } catch (Throwable t) {
             android.util.Log.w(Tweaks.TAG, "item animator not removed", t);
+        }
+    }
+
+    private static final int POOL_KEY = 0x7e715c16;
+    private static final int POOL_SIZE = 24;
+
+    /**
+     * A list keeps a few card views aside to reuse as rows scroll in: 5 of each kind by default,
+     * and 2 more just off screen. A row of 6 cards needs more than that, so each new row built a
+     * card from scratch, a short stall at the start of a drag. The Following list keeps room for
+     * several rows: 24 of each kind of card it has shown, and 12 just off screen.
+     */
+    private static void roomyPool(View list) {
+        if (list == null || !(list instanceof ViewGroup)) return;
+        try {
+            Class<?> type = list.getClass();
+            @SuppressWarnings("unchecked")
+            java.util.Set<Integer> done = (java.util.Set<Integer>) list.getTag(POOL_KEY);
+            if (done == null) {
+                done = new java.util.HashSet<>();
+                list.setTag(POOL_KEY, done);
+                for (java.lang.reflect.Method method : type.getMethods()) {
+                    if (method.getName().equals("setItemViewCacheSize") && method.getParameterTypes().length == 1) {
+                        method.invoke(list, 12);
+                        break;
+                    }
+                }
+            }
+            java.lang.reflect.Method holderOf = type.getMethod("getChildViewHolder", View.class);
+            Object pool = type.getMethod("getRecycledViewPool").invoke(list);
+            if (pool == null) return;
+            java.lang.reflect.Method setMax = pool.getClass().getMethod("setMaxRecycledViews", int.class, int.class);
+            ViewGroup group = (ViewGroup) list;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                Object holder = holderOf.invoke(list, group.getChildAt(i));
+                if (holder == null) continue;
+                int kind = (Integer) holder.getClass().getMethod("getItemViewType").invoke(holder);
+                if (done.add(kind)) setMax.invoke(pool, kind, POOL_SIZE);
+            }
+        } catch (Throwable t) {
+            android.util.Log.w(Tweaks.TAG, "list pool not enlarged", t);
         }
     }
 
