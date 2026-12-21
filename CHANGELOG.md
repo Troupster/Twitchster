@@ -1,3 +1,9 @@
+## [1.23.1](https://github.com/Troupster/Twitchster/compare/v1.23.0...v1.23.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* No black side bars while only the mini player is on screen ([49e954e](https://github.com/Troupster/Twitchster/commit/49e954ebc6b9c325d9b33fbfdd5196c503ee329f))
+
 ## [1.23.0](https://github.com/Troupster/Twitchster/compare/v1.22.14...v1.23.0) (2026-12-21)
 
 ### ✨ New Features
