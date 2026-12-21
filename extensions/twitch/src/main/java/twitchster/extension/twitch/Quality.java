@@ -36,6 +36,51 @@ public final class Quality {
         }
     }
 
+    /**
+     * Injection point: the stream has no quality named [wanted] (a saved 1080p on a stream that
+     * stops at 720p). Instead of Auto, the highest quality not above the wanted one is used, or
+     * the lowest the stream has when all are above it. Null keeps Auto.
+     */
+    public static Object closest(java.util.List<?> alternates, String wanted) {
+        try {
+            if (!on() || alternates == null || alternates.isEmpty()) return null;
+            int[] want = parse(wanted);
+            if (want == null) return null;
+            Object best = null, lowest = null;
+            int[] bestScore = null, lowestScore = null;
+            for (Object alternate : alternates) {
+                String name = (String) alternate.getClass().getMethod("getDisplayName").invoke(alternate);
+                int[] score = parse(name);
+                if (score == null) continue;
+                if (lowestScore == null || compare(score, lowestScore) < 0) {
+                    lowest = alternate;
+                    lowestScore = score;
+                }
+                if (compare(score, want) <= 0 && (bestScore == null || compare(score, bestScore) > 0)) {
+                    best = alternate;
+                    bestScore = score;
+                }
+            }
+            return best != null ? best : lowest;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** {height, frame rate} from a name such as "720p60" or "1080p60 (source)", or null. */
+    private static int[] parse(String name) {
+        if (name == null) return null;
+        java.util.regex.Matcher match = java.util.regex.Pattern.compile("(\\d{3,4})p(\\d{2,3})?").matcher(name);
+        if (!match.find()) return null;
+        int height = Integer.parseInt(match.group(1));
+        int rate = match.group(2) != null ? Integer.parseInt(match.group(2)) : 30;
+        return new int[]{height, rate};
+    }
+
+    private static int compare(int[] a, int[] b) {
+        return a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1]);
+    }
+
     private static boolean on() {
         return Tweaks.qualityPerNetwork && Settings.on(Settings.QUALITY_PER_NETWORK);
     }

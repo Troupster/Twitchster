@@ -91,7 +91,11 @@ public final class PurpleHome {
                 stories = text instanceof TextView && "Stories".contentEquals(((TextView) text).getText());
             }
             // PurpleTV hides the Stories row itself; only the section titles are made compact.
-            if (!stories && child.getId() == header && header != 0) compactHeader(child, title, hide);
+            // Only the title at the top: titles further down (Continue Watching, offline channels)
+            // arrive while scrolling, and resizing each as it arrived made the list jump.
+            if (!stories && child.getId() == header && header != 0 && isTopTitle(child, title)) {
+                compactHeader(child, title, hide);
+            }
         }
         return changed;
     }
@@ -127,6 +131,20 @@ public final class PurpleHome {
      * The section titles ("Your Live Channels") get smaller type and less space above and below,
      * so two rows of cards fit on the landscape screen; portrait gets them back as they were.
      */
+    private static final int TOP_KEY = 0x7e715c15;
+
+    /** The first section title the list showed (Your Live Channels), remembered by its text. */
+    private static boolean isTopTitle(View container, int titleId) {
+        View found = titleId != 0 ? container.findViewById(titleId) : null;
+        if (!(found instanceof TextView)) return false;
+        CharSequence text = ((TextView) found).getText();
+        if (text == null || text.length() == 0) return false;
+        if (topTitle == null && container.getTop() < container.getHeight() * 2) topTitle = text.toString();
+        return text.toString().equals(topTitle);
+    }
+
+    private static volatile String topTitle;
+
     private static void compactHeader(View container, int titleId, boolean compact) {
         View found = titleId != 0 ? container.findViewById(titleId) : null;
         if (!(found instanceof TextView)) return;
