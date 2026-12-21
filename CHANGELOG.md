@@ -1,3 +1,9 @@
+## [1.26.6](https://github.com/Troupster/Twitchster/compare/v1.26.5...v1.26.6) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's Following cards keep their content off screen, so scrolling back shows them at once without the placeholder ([dd7dcf2](https://github.com/Troupster/Twitchster/commit/dd7dcf2788e02ca1b1d736c1fc25df7819183055))
+
 ## [1.26.5](https://github.com/Troupster/Twitchster/compare/v1.26.4...v1.26.5) (2026-12-21)
 
 ### 🐛 Bug Fixes
