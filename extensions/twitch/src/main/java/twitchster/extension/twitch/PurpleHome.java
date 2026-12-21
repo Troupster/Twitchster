@@ -187,9 +187,27 @@ public final class PurpleHome {
      * stays where the app puts it. Its size in the layout is the app's own; a larger layout size
      * only moves it, as the player inside keeps the app's size.
      */
+    private static final int MINI_KEY = 0x7e715c13;
+
     private static void miniScale(Activity activity, View decor) {
         View container = find(activity, decor, "draggable_container");
         if (container == null) return;
+        // The shrink is animated, and no layout follows its last frame: the size is checked
+        // before each frame as well, so the player grows as soon as it reaches the corner.
+        if (container.getTag(MINI_KEY) == null) {
+            container.setTag(MINI_KEY, Boolean.TRUE);
+            container.getViewTreeObserver().addOnPreDrawListener(() -> {
+                try {
+                    if (container.isAttachedToWindow()) scaleMini(container, decor);
+                } catch (Throwable ignored) {
+                }
+                return true;
+            });
+        }
+        scaleMini(container, decor);
+    }
+
+    private static void scaleMini(View container, View decor) {
         boolean mini = Tweaks.bigMini && Settings.on(Settings.BIG_MINI) && container.isShown()
                 && container.getWidth() > 0 && container.getWidth() < decor.getWidth() * 0.6f
                 && container.getHeight() < decor.getHeight() * 0.6f;
