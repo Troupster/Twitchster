@@ -1,3 +1,9 @@
+## [1.25.1](https://github.com/Troupster/Twitchster/compare/v1.25.0...v1.25.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Twitchster no longer hides PurpleTV's Stories row itself (PurpleTV does), and no longer checks the Following list before every frame ([5238534](https://github.com/Troupster/Twitchster/commit/5238534378df4c5215d6462897c5e606e235c214))
+
 ## [1.25.0](https://github.com/Troupster/Twitchster/compare/v1.24.2...v1.25.0) (2026-12-21)
 
 ### ✨ New Features
