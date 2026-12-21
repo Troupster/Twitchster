@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T07:44:37",
-  "description": "## [1.22.7](https://github.com/Troupster/Twitchster/compare/v1.22.6...v1.22.7) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* No gray strip over chat where the hidden status bar was ([6d3f434](https://github.com/Troupster/Twitchster/commit/6d3f4347c37bb3c2d2d914e259207a1917bbc961))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.7/patches-1.22.7.mpp",
+  "created_at": "2026-12-21T07:50:10",
+  "description": "## [1.22.8](https://github.com/Troupster/Twitchster/compare/v1.22.7...v1.22.8) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV's home keeps clear of the camera strip; only the filling player uses it ([8e21349](https://github.com/Troupster/Twitchster/commit/8e21349600e4e318e2b3f932e53665f4a819bea2))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.8/patches-1.22.8.mpp",
   "signature_download_url": "",
-  "version": "1.22.7"
+  "version": "1.22.8"
 }
