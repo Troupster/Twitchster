@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T15:26:23",
-  "description": "## [1.24.0](https://github.com/Troupster/Twitchster/compare/v1.23.1...v1.24.0) (2026-12-21)\n\n### ✨ New Features\n\n* Bigger mini player and chat box above the keyboard for PurpleTV; the menu no longer jitters ([a5d36cb](https://github.com/Troupster/Twitchster/commit/a5d36cbb43826fa7b97b79fc5f244366ef348dc9))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.24.0/patches-1.24.0.mpp",
+  "created_at": "2026-12-21T15:33:10",
+  "description": "## [1.24.1](https://github.com/Troupster/Twitchster/compare/v1.24.0...v1.24.1) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV's Following cards no longer blink while scrolling; the mini player is drawn larger instead of only moving ([38d1365](https://github.com/Troupster/Twitchster/commit/38d13656aced78ab1a99a724007bc72c315cd955))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.24.1/patches-1.24.1.mpp",
   "signature_download_url": "",
-  "version": "1.24.0"
+  "version": "1.24.1"
 }
