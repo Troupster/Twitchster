@@ -1,3 +1,9 @@
+## [1.22.4](https://github.com/Troupster/Twitchster/compare/v1.22.3...v1.22.4) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV columns use the screen's new width right after a rotation ([6128912](https://github.com/Troupster/Twitchster/commit/61289125b30f07a9211f7909634e2dc5b8927bc1))
+
 ## [1.22.3](https://github.com/Troupster/Twitchster/compare/v1.22.2...v1.22.3) (2026-12-21)
 
 ### 🐛 Bug Fixes
