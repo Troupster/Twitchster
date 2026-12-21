@@ -62,6 +62,7 @@ final class TopSwipeGuard implements Window.Callback {
     public boolean dispatchTouchEvent(MotionEvent event) {
         try {
             int action = event.getActionMasked();
+            if (Tweaks.purpleHome) DragWatch.touch(event);
             if (action == MotionEvent.ACTION_POINTER_DOWN && event.getPointerCount() == 3) {
                 SettingsDialog.show(activity);
             }

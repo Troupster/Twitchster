@@ -53,6 +53,7 @@ public final class PurpleHome {
     public static void bound() {
         binds.incrementAndGet();
         lastBindAt = android.os.SystemClock.uptimeMillis();
+        DragWatch.filled();
     }
 
     /** Injection point: the Following page asks for more content (FollowedListPresenter.requestMoreContent). */
