@@ -1,3 +1,9 @@
+## [1.25.0](https://github.com/Troupster/Twitchster/compare/v1.24.2...v1.25.0) (2026-12-21)
+
+### ✨ New Features
+
+* Separate stream quality for Wi-Fi and mobile data in PurpleTV; Stories row no longer flashes while scrolling; mini player patch removed (PurpleTV has its own size setting) ([47bc9fe](https://github.com/Troupster/Twitchster/commit/47bc9febb80efdff9de217debee9fa01a6c7afe2))
+
 ## [1.24.2](https://github.com/Troupster/Twitchster/compare/v1.24.1...v1.24.2) (2026-12-21)
 
 ### 🐛 Bug Fixes

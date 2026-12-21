@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.24.2** (`main`) · **26 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.25.0** (`main`) · **26 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -10,13 +10,13 @@
 
 | Patch | Details |
 |---|---|
-| **Bigger mini player** | The player shrunk into the corner is 40% larger. |
 | **Black fullscreen side bars** | Paints the strip beside the landscape player (next to the camera cutout) black instead of gray. |
 | **Following tab in columns** | In landscape, PurpleTV's Following tab shows live channels in columns and no Stories row, and a menu button replaces the top and bottom bars. |
 | **Hide chat mode popup** | Hides the "Changed to ... / Next Mode" popup shown when the landscape chat mode changes. |
 | **Hide content warnings** | Hides the "intended for certain audiences" label over the player and passes the warning screen shown before such a stream. Twitch's age verification is not affected. |
 | **Home screen in landscape** | Lets the home screen (browsing, following, mini player) turn to landscape with the system's auto-rotate instead of being locked to portrait. |
 | **Keep top edge swipes for the system** | In landscape, swiping down from the top edge to open the notifications no longer also changes the volume or brightness when a swipe gesture patch is in use. |
+| **Separate quality for Wi-Fi and mobile data** | The stream quality you pick is remembered separately on Wi-Fi and on mobile data. |
 | **Use full width in landscape** | Lets the landscape player and chat use the empty strip beside the camera cutout, so no space is wasted. The camera then sits over the edge of the picture. Android 11 and newer. |
 | **Volume and brightness swipes** | In landscape, drag up or down on the left third of the player for brightness and the right third for volume, as in ViolaTV. Leave it off where ViolaTV's swipes are already on. |
 
