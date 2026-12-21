@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T17:57:43",
-  "description": "## [1.26.6](https://github.com/Troupster/Twitchster/compare/v1.26.5...v1.26.6) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV's Following cards keep their content off screen, so scrolling back shows them at once without the placeholder ([dd7dcf2](https://github.com/Troupster/Twitchster/commit/dd7dcf2788e02ca1b1d736c1fc25df7819183055))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.26.6/patches-1.26.6.mpp",
+  "created_at": "2026-12-21T18:03:47",
+  "description": "## [1.26.7](https://github.com/Troupster/Twitchster/compare/v1.26.6...v1.26.7) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* Report measures list refills and slow frames while the screen is touched ([f7992a5](https://github.com/Troupster/Twitchster/commit/f7992a5d32cd325a0a3999fef2f220900e53edcf))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.26.7/patches-1.26.7.mpp",
   "signature_download_url": "",
-  "version": "1.26.6"
+  "version": "1.26.7"
 }
