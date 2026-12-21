@@ -105,6 +105,29 @@ public final class PurpleHome {
         View found = gridId != 0 ? decor.findViewById(gridId) : null;
         if (!(found instanceof ViewGroup)) return;
         ViewGroup grid = (ViewGroup) found;
+        // The top title is checked before every frame of the list, not only after layouts
+        // (which Twitchster spaces out while scrolling): scrolled back to the top, it is made
+        // small before it is first drawn, so the cards under it do not jump.
+        if (grid.getTag(STORIES_KEY) == null) {
+            grid.setTag(STORIES_KEY, new int[1]);
+            grid.getViewTreeObserver().addOnPreDrawListener(() -> {
+                try {
+                    if (!grid.isAttachedToWindow()) return true;
+                    int[] skipped = (int[]) grid.getTag(STORIES_KEY);
+                    boolean landscape = activity.getResources().getConfiguration().orientation
+                            == Configuration.ORIENTATION_LANDSCAPE;
+                    boolean changed = storyRows(activity, grid, landscape && Settings.on(Settings.HIDE_HEADERS));
+                    // Skip at most two frames in a row, in case something keeps undoing it.
+                    if (changed && skipped[0] < 2) {
+                        skipped[0]++;
+                        return false;
+                    }
+                    skipped[0] = 0;
+                } catch (Throwable ignored) {
+                }
+                return true;
+            });
+        }
         storyRows(activity, grid, hide);
     }
 
@@ -126,7 +149,7 @@ public final class PurpleHome {
             // Only the title at the top: titles further down (Continue Watching, offline channels)
             // arrive while scrolling, and resizing each as it arrived made the list jump.
             if (!stories && child.getId() == header && header != 0 && isTopTitle(child, title)) {
-                compactHeader(child, title, hide);
+                changed |= compactHeader(child, title, hide);
             }
         }
         return changed;
@@ -177,9 +200,10 @@ public final class PurpleHome {
 
     private static volatile String topTitle;
 
-    private static void compactHeader(View container, int titleId, boolean compact) {
+    private static boolean compactHeader(View container, int titleId, boolean compact) {
+        boolean changed = false;
         View found = titleId != 0 ? container.findViewById(titleId) : null;
-        if (!(found instanceof TextView)) return;
+        if (!(found instanceof TextView)) return false;
         TextView title = (TextView) found;
         float[] saved = (float[]) title.getTag(HEADER_KEY);
         if (saved == null) {
@@ -188,14 +212,19 @@ public final class PurpleHome {
             title.setTag(HEADER_KEY, saved);
         }
         float size = compact ? saved[0] * 0.65f : saved[0];
-        if (title.getTextSize() != size) title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size);
+        if (title.getTextSize() != size) {
+            title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size);
+            changed = true;
+        }
         int titleTop = compact ? 0 : (int) saved[1], titleBottom = compact ? 0 : (int) saved[2];
         if (title.getPaddingTop() != titleTop || title.getPaddingBottom() != titleBottom) {
             title.setPadding(title.getPaddingLeft(), titleTop, title.getPaddingRight(), titleBottom);
+            changed = true;
         }
         int top = compact ? 0 : (int) saved[3], bottom = compact ? 0 : (int) saved[4];
         if (container.getPaddingTop() != top || container.getPaddingBottom() != bottom) {
             container.setPadding(container.getPaddingLeft(), top, container.getPaddingRight(), bottom);
+            changed = true;
         }
         ViewGroup.LayoutParams params = title.getLayoutParams();
         if (params instanceof ViewGroup.MarginLayoutParams) {
@@ -211,8 +240,10 @@ public final class PurpleHome {
                 margins.topMargin = wantTop;
                 margins.bottomMargin = wantBottom;
                 title.setLayoutParams(margins);
+                changed = true;
             }
         }
+        return changed;
     }
 
     private static final int CALM_KEY = 0x7e715c12;
