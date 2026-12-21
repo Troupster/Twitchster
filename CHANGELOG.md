@@ -1,3 +1,9 @@
+## [1.25.2](https://github.com/Troupster/Twitchster/compare/v1.25.1...v1.25.2) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* With the keyboard open in landscape, chat keeps clear of the navigation bar, so the send button shows ([818f02a](https://github.com/Troupster/Twitchster/commit/818f02aea4fca562660848b6678a21074c4405cb))
+
 ## [1.25.1](https://github.com/Troupster/Twitchster/compare/v1.25.0...v1.25.1) (2026-12-21)
 
 ### 🐛 Bug Fixes
