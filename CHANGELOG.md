@@ -1,3 +1,9 @@
+## [1.24.1](https://github.com/Troupster/Twitchster/compare/v1.24.0...v1.24.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's Following cards no longer blink while scrolling; the mini player is drawn larger instead of only moving ([38d1365](https://github.com/Troupster/Twitchster/commit/38d13656aced78ab1a99a724007bc72c315cd955))
+
 ## [1.24.0](https://github.com/Troupster/Twitchster/compare/v1.23.1...v1.24.0) (2026-12-21)
 
 ### ✨ New Features
