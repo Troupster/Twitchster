@@ -66,6 +66,13 @@ final class SettingsDialog {
         row(activity, list, Tweaks.topSwipeGuard, Settings.TOP_SWIPE, "Keep top edge swipes for the system",
                 "In landscape, a swipe down from the top edge is not passed to the player's gestures.", dp);
 
+        header(activity, list, "Ads", dp);
+        Button proxies = new Button(activity);
+        proxies.setText("Test ad-free proxies");
+        proxies.setAllCaps(false);
+        proxies.setOnClickListener(v -> ProxyTest.show(activity));
+        list.addView(proxies, new LinearLayout.LayoutParams(-2, -2));
+
         Button report = new Button(activity);
         report.setText("Copy diagnostic report");
         report.setAllCaps(false);

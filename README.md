@@ -45,7 +45,9 @@ button no longer forces portrait while the phone is held sideways. Turn the phon
 
 Tap the screen with three fingers anywhere in the patched app, or use the menu button of the
 compact landscape home, to open Twitchster's settings. Every applied patch has a switch there,
-and a diagnostic report can be copied from the same screen.
+a diagnostic report can be copied from the same screen, and **Test ad-free proxies** checks, from
+your own phone and connection, which ad-free stream proxies (ViolaTV's and PurpleTV's) still
+return streams without ads.
 
 ## 🩹 Patches list
 
