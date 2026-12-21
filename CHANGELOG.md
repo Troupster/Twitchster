@@ -1,3 +1,9 @@
+## [1.22.9](https://github.com/Troupster/Twitchster/compare/v1.22.8...v1.22.9) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's empty pinned-cheer strip above chat takes no room ([911b427](https://github.com/Troupster/Twitchster/commit/911b427ced24a85effa47dc4a700d9f5b4cf570b))
+
 ## [1.22.8](https://github.com/Troupster/Twitchster/compare/v1.22.7...v1.22.8) (2026-12-21)
 
 ### 🐛 Bug Fixes
