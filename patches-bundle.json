@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T16:58:34",
-  "description": "## [1.26.3](https://github.com/Troupster/Twitchster/compare/v1.26.2...v1.26.3) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* Report counts how often PurpleTV's Following page fills its list and asks for more ([b8f7c22](https://github.com/Troupster/Twitchster/commit/b8f7c221ca30dae6d5f3b56cd69617191414fbde))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.26.3/patches-1.26.3.mpp",
+  "created_at": "2026-12-21T17:42:26",
+  "description": "## [1.26.4](https://github.com/Troupster/Twitchster/compare/v1.26.3...v1.26.4) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* Live previews no longer follow PurpleTV's Following list, so its own column count stops fighting Twitchster's columns while dragging ([7dda74f](https://github.com/Troupster/Twitchster/commit/7dda74f47ba0db3b80604848ca43a3ad05f359fc))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.26.4/patches-1.26.4.mpp",
   "signature_download_url": "",
-  "version": "1.26.3"
+  "version": "1.26.4"
 }
