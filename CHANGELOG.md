@@ -1,3 +1,10 @@
+## [1.26.1](https://github.com/Troupster/Twitchster/compare/v1.26.0...v1.26.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Twitchster's checks after each layout run at most every 150 ms, so lists scroll smoothly ([bc52175](https://github.com/Troupster/Twitchster/commit/bc521756a46f343b332fd2dc78f1452894409585))
+* Twitchster's checks after each layout run at most every 150 ms, so lists scroll smoothly ([73ff0a0](https://github.com/Troupster/Twitchster/commit/73ff0a04dd30821468a789e775c62c6a3a429b40))
+
 ## [1.26.0](https://github.com/Troupster/Twitchster/compare/v1.25.2...v1.26.0) (2026-12-21)
 
 ### ✨ New Features
