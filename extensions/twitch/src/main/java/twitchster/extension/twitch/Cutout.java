@@ -45,6 +45,8 @@ final class Cutout {
 
     private static final int HIDDEN_KEY = 0x7e715c08;
     static volatile String state = "never ran";
+    /** Whether the stream player fills the landscape screen, so it may use the strip beside the camera. */
+    static volatile boolean playerFilling;
     private static int hides;
     private static final int WATCH_KEY = 0x7e715c0d;
 
@@ -98,6 +100,15 @@ final class Cutout {
             player = true;
         }
         boolean filling = player;
+        // Only the player goes under the camera; lists and the home screen keep clear of it.
+        if (filling != playerFilling) {
+            playerFilling = filling;
+            View root = window.findViewById(android.R.id.content);
+            int above = Tweaks.id(activity, "action_bar_root");
+            View fit = above != 0 ? window.findViewById(above) : null;
+            if (fit != null) fit.requestApplyInsets();
+            else if (root != null) root.requestApplyInsets();
+        }
         // PurpleTV's compact landscape home uses the whole screen as well.
         if (landscape && Tweaks.purpleHome && Settings.on(Settings.HIDE_NAV)) player = true;
         // The window itself must reach into the camera strip in landscape; portrait keeps the app's own setting.
@@ -164,7 +175,10 @@ final class Cutout {
                 // Only the strips at the sides go, so portrait, where the cutout is at the top, is as before.
                 // The window's own shape is not asked: right after a rotation it is still the old one.
                 Insets cutout = insets.getInsets(WindowInsets.Type.displayCutout());
-                if (Settings.on(Settings.FULL_WIDTH) && (cutout.left != 0 || cutout.right != 0)) {
+                // Current Twitch's home lays itself out around the camera; older Twitch (PurpleTV) is
+                // given the strip only while its player fills the screen.
+                boolean older = Tweaks.purpleHome;
+                if (Settings.on(Settings.FULL_WIDTH) && (!older || playerFilling) && (cutout.left != 0 || cutout.right != 0)) {
                     result = new WindowInsets.Builder(insets)
                             .setInsets(WindowInsets.Type.displayCutout(), Insets.of(0, cutout.top, 0, cutout.bottom))
                             .setDisplayCutout(null)
