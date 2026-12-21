@@ -57,7 +57,6 @@ public final class Ads {
     static final java.util.concurrent.atomic.AtomicInteger swaps = new java.util.concurrent.atomic.AtomicInteger();
     static volatile String lastSwap = "none";
     private static final String ANDROID_CLIENT_ID = "kd1unb4b3q4t58fwlpcbzcbnm76a8fp";
-    private static final String DEVICE_ID = java.util.UUID.randomUUID().toString().replace("-", "");
     /** The signature of the token last swapped in, for the "sig" parameter that follows it. */
     private static volatile String[] pending;
 
@@ -82,31 +81,108 @@ public final class Ads {
                 return original;
             }
             String playerType = token.optString("player_type", "mobile_player");
-            String[] fresh = new String[2];
+            String[] chosen = new String[3];
             lastSwap = "asking";
             Thread fetch = new Thread(() -> {
-                try {
-                    String[] got = anonymousToken(channel, playerType);
-                    fresh[0] = got[0];
-                    fresh[1] = got[1];
-                } catch (Throwable t) {
-                    lastSwap = "kept: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName());
+                long until = android.os.SystemClock.uptimeMillis() + 4500;
+                // The saved signed-out viewer first, then two new ones, each checked for ads.
+                String[] devices = {savedDevice(), randomDevice(), randomDevice()};
+                StringBuilder tried = new StringBuilder();
+                for (int i = 0; i < devices.length && android.os.SystemClock.uptimeMillis() < until; i++) {
+                    try {
+                        String[] got = anonymousToken(channel, playerType, devices[i]);
+                        boolean ads = hasAds(channel, got[0], got[1]);
+                        tried.append(i == 0 ? "saved " : "new ").append(ads ? "ads" : "clean").append(", ");
+                        if (!ads) {
+                            chosen[0] = got[0];
+                            chosen[1] = got[1];
+                            chosen[2] = devices[i];
+                            break;
+                        }
+                    } catch (Throwable t) {
+                        tried.append(t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()).append(", ");
+                    }
                 }
+                lastSwap = tried.toString();
             }, "twitchster-token");
             fetch.start();
-            fetch.join(4000);
-            if (fresh[0] == null || fresh[1] == null) {
-                if (lastSwap.startsWith("kept")) return original;
-                lastSwap = "kept: no answer in time";
+            fetch.join(5000);
+            if (chosen[0] == null) {
+                lastSwap = "kept yours (" + lastSwap + "no clean signed-out viewer)";
                 return original;
             }
-            pending = new String[]{original, fresh[1]};
+            if (!chosen[2].equals(savedDevice())) saveDevice(chosen[2]);
+            pending = new String[]{original, chosen[1]};
             swaps.incrementAndGet();
-            lastSwap = "swapped for " + channel + " as " + playerType;
-            return fresh[0];
+            lastSwap = "signed out for " + channel + " (" + lastSwap.replaceAll(", $", "") + ")";
+            return chosen[0];
         } catch (Throwable t) {
             lastSwap = "kept: " + t.getClass().getSimpleName();
             return original;
+        }
+    }
+
+    private static volatile String device;
+
+    /** The signed-out viewer last used, kept across restarts, as Twitch tracks ads per viewer. */
+    private static String savedDevice() {
+        String known = device;
+        if (known != null) return known;
+        android.content.SharedPreferences store = Settings.store();
+        known = store != null ? store.getString("anonymous_device", null) : null;
+        if (known == null) {
+            known = randomDevice();
+            saveDevice(known);
+        }
+        device = known;
+        return known;
+    }
+
+    private static void saveDevice(String id) {
+        device = id;
+        android.content.SharedPreferences store = Settings.store();
+        if (store != null) store.edit().putString("anonymous_device", id).apply();
+    }
+
+    private static String randomDevice() {
+        return java.util.UUID.randomUUID().toString().replace("-", "");
+    }
+
+    /** Whether the start of a new viewing session with this token has Twitch's ad markers. */
+    private static boolean hasAds(String channel, String value, String signature) throws Exception {
+        String master = get("https://usher.ttvnw.net/api/channel/hls/" + channel + ".m3u8"
+                + "?allow_source=true&allow_audio_only=true&fast_bread=true&player_backend=mediaplayer"
+                + "&playlist_include_framerate=true&p=" + new java.util.Random().nextInt(9_999_999)
+                + "&sig=" + java.net.URLEncoder.encode(signature, "UTF-8")
+                + "&token=" + java.net.URLEncoder.encode(value, "UTF-8"));
+        String variant = null;
+        for (String line : master.split("\n")) {
+            line = line.trim();
+            if (!line.isEmpty() && !line.startsWith("#")) {
+                variant = line;
+                break;
+            }
+        }
+        if (variant == null) throw new IllegalStateException("no stream");
+        String media = get(variant);
+        for (String marker : new String[]{"stitched-ad", "Amazon|", "X-TV-TWITCH-AD", "twitch-ad-quartile", "CLASS=\"twitch-ad"}) {
+            if (media.contains(marker)) return true;
+        }
+        return false;
+    }
+
+    private static String get(String address) throws Exception {
+        java.net.HttpURLConnection connection = (java.net.HttpURLConnection) new java.net.URL(address).openConnection();
+        connection.setConnectTimeout(2500);
+        connection.setReadTimeout(2500);
+        try (java.io.InputStream in = connection.getInputStream()) {
+            java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[16384];
+            int read;
+            while ((read = in.read(buffer)) > 0 && bytes.size() < 512 * 1024) bytes.write(buffer, 0, read);
+            return new String(bytes.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+        } finally {
+            connection.disconnect();
         }
     }
 
@@ -118,7 +194,7 @@ public final class Ads {
     }
 
     /** A signed-out viewer's stream token for [channel]: {value, signature}. */
-    private static String[] anonymousToken(String channel, String playerType) throws Exception {
+    private static String[] anonymousToken(String channel, String playerType, String deviceId) throws Exception {
         String graph = "{ streamPlaybackAccessToken(channelName: " + org.json.JSONObject.quote(channel)
                 + ", params: {platform: \"android\", playerType: " + org.json.JSONObject.quote(playerType)
                 + "}) { value signature authorization { forbiddenReasonCode } } }";
@@ -129,7 +205,7 @@ public final class Ads {
         connection.setRequestMethod("POST");
         connection.setDoOutput(true);
         connection.setRequestProperty("Client-ID", ANDROID_CLIENT_ID);
-        connection.setRequestProperty("X-Device-Id", DEVICE_ID);
+        connection.setRequestProperty("X-Device-Id", deviceId);
         connection.setRequestProperty("Content-Type", "text/plain;charset=UTF-8");
         try (java.io.OutputStream out = connection.getOutputStream()) {
             out.write(new org.json.JSONObject().put("query", graph).toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));

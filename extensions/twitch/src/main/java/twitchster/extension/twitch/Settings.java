@@ -62,6 +62,10 @@ final class Settings {
         if (store != null) store.edit().putBoolean(key, value).apply();
     }
 
+    static SharedPreferences store() {
+        return preferences;
+    }
+
     static int columns() {
         return columns;
     }

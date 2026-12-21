@@ -67,9 +67,9 @@ final class SettingsDialog {
                 "In landscape, a swipe down from the top edge is not passed to the player's gestures.", dp);
 
         header(activity, list, "Ads", dp);
-        row(activity, list, Tweaks.anonymousStream, Settings.ANONYMOUS_STREAM, "Watch streams signed out",
-                "The stream is asked for without your login, as PurpleTV does. Chat and follows stay signed in. "
-                        + "Off for channels you subscribe to and subscriber-only streams.", dp);
+        row(activity, list, Tweaks.anonymousStream, Settings.ANONYMOUS_STREAM, "Pick an ad-free viewer at stream start",
+                "Twitch gives each viewer a break after an ad. When a stream opens, signed-out viewers are checked "
+                        + "and a clean one is used; if none is, your own login is kept. Never for channels you subscribe to.", dp);
         row(activity, list, Tweaks.exoBackend, Settings.EXO_BACKEND, "Ask for streams as PurpleTV's Exo player",
                 "The stream request names PurpleTV's Exo player instead of Twitch's. Turn off if streams stop loading.", dp);
         row(activity, list, Tweaks.declineAds, Settings.DECLINE_ADS, "Decline ad breaks like PurpleTV",
