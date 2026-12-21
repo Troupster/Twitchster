@@ -1,3 +1,9 @@
+## [1.26.7](https://github.com/Troupster/Twitchster/compare/v1.26.6...v1.26.7) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Report measures list refills and slow frames while the screen is touched ([f7992a5](https://github.com/Troupster/Twitchster/commit/f7992a5d32cd325a0a3999fef2f220900e53edcf))
+
 ## [1.26.6](https://github.com/Troupster/Twitchster/compare/v1.26.5...v1.26.6) (2026-12-21)
 
 ### 🐛 Bug Fixes
