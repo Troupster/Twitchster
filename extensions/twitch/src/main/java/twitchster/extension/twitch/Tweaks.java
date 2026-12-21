@@ -39,6 +39,7 @@ public final class Tweaks {
     static volatile boolean anonymousStream;
     static volatile boolean purpleHome;
     static volatile boolean playerSwipes;
+    static volatile boolean bigMini;
 
     /** The Twitch activity on screen, for code that is called without one. */
     static volatile java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
@@ -108,6 +109,11 @@ public final class Tweaks {
     /** Injection point. */
     public static void enableSortViewers() {
         sortViewers = true;
+    }
+
+    /** Injection point. */
+    public static void enableBigMini() {
+        bigMini = true;
     }
 
     /** Injection point. */
@@ -228,7 +234,7 @@ public final class Tweaks {
                     ? new HomeChrome(activity, decor) : null;
         }
 
-        private boolean immersiveFailed, purpleFailed;
+        private boolean immersiveFailed, purpleFailed, keyboardFailed;
 
         @Override
         public void onGlobalLayout() {
@@ -246,6 +252,14 @@ public final class Tweaks {
                     if (swipes != null) swipes.tick();
                 } catch (Throwable t) {
                     Diagnostics.error("swipes", t);
+                }
+            }
+            if (purpleHome && !keyboardFailed) {
+                try {
+                    ChatKeyboard.pass(activity, decor);
+                } catch (Throwable t) {
+                    keyboardFailed = true;
+                    Diagnostics.error("chat above keyboard", t);
                 }
             }
             if (purpleHome && !purpleFailed) {

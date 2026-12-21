@@ -26,6 +26,8 @@ final class Settings {
     static final String EXO_BACKEND = "exo_backend";
     static final String ANONYMOUS_STREAM = "anonymous_stream";
     static final String PLAYER_SWIPES = "player_swipes";
+    static final String BIG_MINI = "big_mini_player";
+    static final String CHAT_ABOVE_KEYBOARD = "chat_above_keyboard";
     static final String COLUMNS = "columns";
 
     /** Cards across the Following tab in landscape. The list is a grid of 6 units, hence these. */

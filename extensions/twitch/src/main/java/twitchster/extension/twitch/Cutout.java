@@ -73,6 +73,9 @@ final class Cutout {
                 decor.setTag(WATCH_KEY, null);
                 try {
                     if (activity.isFinishing() || !decor.isAttachedToWindow()) return;
+                    // A menu or dialog has the focus: leave the bars alone until it closes, or
+                    // hiding them again each half second makes the menu jump.
+                    if (!decor.hasWindowFocus()) return;
                     immersive(activity, decor);
                 } catch (Throwable ignored) {
                 }
@@ -132,7 +135,7 @@ final class Cutout {
         if (controller == null) return;
         // The app may show the bars again by itself; while the player fills the screen they go each time.
         WindowInsets now = decor.getRootWindowInsets();
-        boolean barShown = now != null && now.isVisible(WindowInsets.Type.statusBars());
+        boolean barShown = now != null && now.isVisible(WindowInsets.Type.statusBars()) && decor.hasWindowFocus();
         if (player && hidden && barShown) hidden = false;
         if (player && !hidden) hides++;
         state = "landscape=" + landscape + " player=" + filling + " (" + (view == null ? "none" : view.getWidth() + "x" + view.getHeight())
