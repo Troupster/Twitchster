@@ -22,7 +22,8 @@ import android.widget.TextView;
  */
 public final class PurpleHome {
     private static final int MIN_COLUMN_DP = 280;
-    private static final int MIN_CARD_DP = 200;
+    private static final int MIN_CARD_DP = 170;
+    private static final int HEADER_KEY = 0x7e715c10;
     private static final int SAVED_KEY = 0x7e715c09;
     private static final int BUTTON_KEY = 0x7e715c0b;
 
@@ -82,6 +83,7 @@ public final class PurpleHome {
                 stories = text instanceof TextView && "Stories".contentEquals(((TextView) text).getText());
             }
             if (stories) flatten(child, hide);
+            else if (child.getId() == header && header != 0) compactHeader(child, title, hide);
         }
     }
 
@@ -110,6 +112,48 @@ public final class PurpleHome {
             if (list instanceof ViewGroup && ((ViewGroup) list).getChildCount() > 0) empty = false;
         }
         flatten(strip, empty);
+    }
+
+    /**
+     * The section titles ("Your Live Channels") get smaller type and less space above and below,
+     * so two rows of cards fit on the landscape screen; portrait gets them back as they were.
+     */
+    private static void compactHeader(View container, int titleId, boolean compact) {
+        View found = titleId != 0 ? container.findViewById(titleId) : null;
+        if (!(found instanceof TextView)) return;
+        TextView title = (TextView) found;
+        float[] saved = (float[]) title.getTag(HEADER_KEY);
+        if (saved == null) {
+            saved = new float[]{title.getTextSize(), title.getPaddingTop(), title.getPaddingBottom(),
+                    container.getPaddingTop(), container.getPaddingBottom()};
+            title.setTag(HEADER_KEY, saved);
+        }
+        float size = compact ? saved[0] * 0.65f : saved[0];
+        if (title.getTextSize() != size) title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size);
+        int titleTop = compact ? 0 : (int) saved[1], titleBottom = compact ? 0 : (int) saved[2];
+        if (title.getPaddingTop() != titleTop || title.getPaddingBottom() != titleBottom) {
+            title.setPadding(title.getPaddingLeft(), titleTop, title.getPaddingRight(), titleBottom);
+        }
+        int top = compact ? 0 : (int) saved[3], bottom = compact ? 0 : (int) saved[4];
+        if (container.getPaddingTop() != top || container.getPaddingBottom() != bottom) {
+            container.setPadding(container.getPaddingLeft(), top, container.getPaddingRight(), bottom);
+        }
+        ViewGroup.LayoutParams params = title.getLayoutParams();
+        if (params instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) params;
+            Object kept = container.getTag(HEADER_KEY);
+            if (kept == null) {
+                kept = new int[]{margins.topMargin, margins.bottomMargin};
+                container.setTag(HEADER_KEY, kept);
+            }
+            int[] original = (int[]) kept;
+            int wantTop = compact ? 0 : original[0], wantBottom = compact ? 0 : original[1];
+            if (margins.topMargin != wantTop || margins.bottomMargin != wantBottom) {
+                margins.topMargin = wantTop;
+                margins.bottomMargin = wantBottom;
+                title.setLayoutParams(margins);
+            }
+        }
     }
 
     /** The top bar and bottom bar take no room, and a menu button at the top right opens their choices. */
