@@ -52,6 +52,15 @@ final class Cutout {
      * While the bars should be hidden, a check every half second hides them again: showing the
      * bars does not always lay the window out again, so the layout pass alone can miss it.
      */
+    private static void backgrounds(View decor, boolean hide) {
+        for (int id : new int[]{android.R.id.statusBarBackground, android.R.id.navigationBarBackground}) {
+            View strip = decor.findViewById(id);
+            if (strip == null) continue;
+            int wanted = hide ? View.INVISIBLE : View.VISIBLE;
+            if (strip.getVisibility() != wanted) strip.setVisibility(wanted);
+        }
+    }
+
     private static void watch(Activity activity, View decor) {
         if (decor.getTag(WATCH_KEY) != null) return;
         decor.setTag(WATCH_KEY, Boolean.TRUE);
@@ -117,6 +126,8 @@ final class Cutout {
                 + " cutoutMode=" + params.layoutInDisplayCutoutMode + " hides=" + hides
                 + " insets=" + (now == null ? "-" : now.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()));
         if (player) watch(activity, decor);
+        // The window paints its own strip where the status bar was; with the bar hidden it is a gray line over chat.
+        backgrounds(decor, player);
         // Older Twitch (PurpleTV) keeps the status bar with the window's own flags, which the
         // insets controller does not override: the legacy fullscreen flags are set as well.
         int legacy = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
