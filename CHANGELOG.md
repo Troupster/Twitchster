@@ -1,3 +1,9 @@
+## [1.22.11](https://github.com/Troupster/Twitchster/compare/v1.22.10...v1.22.11) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's home goes under the camera again; the window's own bar strips are made transparent; report lists the window's parts ([33bef0e](https://github.com/Troupster/Twitchster/commit/33bef0e4c2284436e2138d00f1fddf2306759e37))
+
 ## [1.22.10](https://github.com/Troupster/Twitchster/compare/v1.22.9...v1.22.10) (2026-12-21)
 
 ### 🐛 Bug Fixes
