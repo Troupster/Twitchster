@@ -73,22 +73,6 @@ public final class PurpleHome {
         View found = gridId != 0 ? decor.findViewById(gridId) : null;
         if (!(found instanceof ViewGroup)) return;
         ViewGroup grid = (ViewGroup) found;
-        // Rows scrolled into view are checked before they are first drawn: changing them after
-        // a frame showed them made the Stories row flash in and out while scrolling.
-        if (grid.getTag(STORIES_KEY) == null) {
-            grid.setTag(STORIES_KEY, Boolean.TRUE);
-            grid.getViewTreeObserver().addOnPreDrawListener(() -> {
-                try {
-                    if (!grid.isAttachedToWindow()) return true;
-                    boolean landscape = activity.getResources().getConfiguration().orientation
-                            == Configuration.ORIENTATION_LANDSCAPE;
-                    // False skips this frame; the list is laid out again with the rows changed.
-                    return !storyRows(activity, grid, landscape && Settings.on(Settings.HIDE_HEADERS));
-                } catch (Throwable t) {
-                    return true;
-                }
-            });
-        }
         storyRows(activity, grid, hide);
     }
 
@@ -106,8 +90,8 @@ public final class PurpleHome {
                 View text = title != 0 ? child.findViewById(title) : null;
                 stories = text instanceof TextView && "Stories".contentEquals(((TextView) text).getText());
             }
-            if (stories) changed |= flatten(child, hide);
-            else if (child.getId() == header && header != 0) compactHeader(child, title, hide);
+            // PurpleTV hides the Stories row itself; only the section titles are made compact.
+            if (!stories && child.getId() == header && header != 0) compactHeader(child, title, hide);
         }
         return changed;
     }
