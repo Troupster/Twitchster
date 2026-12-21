@@ -246,9 +246,12 @@ public final class Tweaks {
         private static final long PASS_GAP_MS = 150;
         private long lastPass;
         private boolean passQueued;
-        private final Runnable queuedPass = () -> {
-            passQueued = false;
-            if (decor.isAttachedToWindow()) runPass();
+        private final Runnable queuedPass = new Runnable() {
+            @Override
+            public void run() {
+                passQueued = false;
+                if (Watcher.this.decor.isAttachedToWindow()) runPass();
+            }
         };
 
         /**
