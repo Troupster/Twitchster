@@ -1,3 +1,9 @@
+## [1.21.0](https://github.com/Troupster/Twitchster/compare/v1.20.0...v1.21.0) (2026-12-21)
+
+### ✨ New Features
+
+* Landscape player hides the system bars; cutout fix for older Twitch; PurpleTV Following tab in columns without Stories ([d6fdfbc](https://github.com/Troupster/Twitchster/commit/d6fdfbc5756aa08bdd5d64c628a821835edefcb8))
+
 ## [1.20.0](https://github.com/Troupster/Twitchster/compare/v1.19.0...v1.20.0) (2026-12-21)
 
 ### ✨ New Features

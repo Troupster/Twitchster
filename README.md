@@ -52,11 +52,11 @@ return streams without ads.
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.20.0](https://github.com/Troupster/Twitchster/releases/tag/v1.20.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**22 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.21.0](https://github.com/Troupster/Twitchster/releases/tag/v1.21.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**23 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**PurpleTV**](PATCHES.md#purpletv-tvorange) | 6 | `18.2.0` | [`tv.orange`](https://play.google.com/store/apps/details?id=tv.orange) |
+| 1 | [**PurpleTV**](PATCHES.md#purpletv-tvorange) | 7 | `18.2.0` | [`tv.orange`](https://play.google.com/store/apps/details?id=tv.orange) |
 | 2 | [**Twitch**](PATCHES.md#twitch-tvtwitchandroidapp) | 16 | `32.5.0` | [`tv.twitch.android.app`](https://play.google.com/store/apps/details?id=tv.twitch.android.app) |
 <!-- PATCHES_END -->
 
