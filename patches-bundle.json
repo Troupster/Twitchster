@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T12:53:00",
-  "description": "## [1.11.2](https://github.com/Troupster/Twitchster/compare/v1.11.1...v1.11.2) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* An error in one feature no longer switches the others off; report feature errors ([0e531e9](https://github.com/Troupster/Twitchster/commit/0e531e95a28c63b44786d25bcfef6e55f9b888b6))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.11.2/patches-1.11.2.mpp",
+  "created_at": "2026-12-21T03:53:32",
+  "description": "## [1.12.0](https://github.com/Troupster/Twitchster/compare/v1.11.2...v1.12.0) (2026-12-21)\n\n### ✨ New Features\n\n* Add ad-free proxy tester to Twitchster's settings ([23ccb65](https://github.com/Troupster/Twitchster/commit/23ccb654ac5abde9908a51fead8c4c5e3d16888a))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.12.0/patches-1.12.0.mpp",
   "signature_download_url": "",
-  "version": "1.11.2"
+  "version": "1.12.0"
 }
