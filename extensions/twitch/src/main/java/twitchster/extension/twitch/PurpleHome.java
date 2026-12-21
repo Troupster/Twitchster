@@ -59,6 +59,7 @@ public final class PurpleHome {
         boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         stories(activity, decor, landscape && Settings.on(Settings.HIDE_HEADERS));
         clearCamera(activity, decor, landscape);
+        cameraTest(activity, decor, landscape);
         pinnedStrip(activity, decor);
         chrome(activity, decor, landscape && Settings.on(Settings.HIDE_NAV));
     }
@@ -106,6 +107,51 @@ public final class PurpleHome {
             grid.setPadding(left, grid.getPaddingTop(), right, grid.getPaddingBottom());
         }
         if (grid instanceof ViewGroup && ((ViewGroup) grid).getClipToPadding()) ((ViewGroup) grid).setClipToPadding(false);
+    }
+
+    private static final int TEST_KEY = 0x7e715c0e;
+
+    /**
+     * A test, for one build: on the Following screen in landscape a red block covers the strip
+     * beside the camera, added as the window's topmost part so nothing in the app can be over it.
+     * If it does not show, Android trims that strip from what the app draws.
+     */
+    private static void cameraTest(Activity activity, View decor, boolean landscape) {
+        if (!(decor instanceof FrameLayout)) return;
+        View grid = find(activity, decor, "live_channels_gridview");
+        View player = Tweaks.player(activity, decor);
+        boolean playerFills = player != null && player.getHeight() >= decor.getHeight() * 0.7f;
+        int left = 0, right = 0;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            android.view.WindowInsets insets = decor.getRootWindowInsets();
+            if (insets != null) {
+                android.graphics.Insets cutout = insets.getInsetsIgnoringVisibility(android.view.WindowInsets.Type.displayCutout());
+                left = cutout.left;
+                right = cutout.right;
+            }
+        }
+        boolean show = landscape && grid != null && grid.isShown() && !playerFills && (left > 0 || right > 0);
+        View block = (View) decor.getTag(TEST_KEY);
+        if (show && block == null) {
+            block = new View(activity);
+            block.setBackgroundColor(Color.RED);
+            decor.setTag(TEST_KEY, block);
+            ((FrameLayout) decor).addView(block);
+        }
+        if (block == null) return;
+        if (show) {
+            int width = left > 0 ? left : right;
+            int gravity = left > 0 ? Gravity.START : Gravity.END;
+            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) block.getLayoutParams();
+            if (params == null || params.width != width || params.gravity != (gravity | Gravity.TOP)) {
+                block.setLayoutParams(new FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.MATCH_PARENT, gravity | Gravity.TOP));
+            }
+            if (block.getVisibility() != View.VISIBLE) block.setVisibility(View.VISIBLE);
+            ViewGroup parent = (ViewGroup) decor;
+            if (parent.getChildAt(parent.getChildCount() - 1) != block) block.bringToFront();
+        } else if (block.getVisibility() != View.GONE) {
+            block.setVisibility(View.GONE);
+        }
     }
 
     /**
