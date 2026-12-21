@@ -1,3 +1,9 @@
+## [1.18.0](https://github.com/Troupster/Twitchster/compare/v1.17.0...v1.18.0) (2026-12-21)
+
+### ✨ New Features
+
+* Watch streams signed out, with a signed-out stream token as PurpleTV's old app asks ([65a95bd](https://github.com/Troupster/Twitchster/commit/65a95bd808007d00935d96acc9f8c1ec1c4b527c))
+
 ## [1.17.0](https://github.com/Troupster/Twitchster/compare/v1.16.0...v1.17.0) (2026-12-21)
 
 ### ✨ New Features

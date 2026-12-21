@@ -52,11 +52,11 @@ return streams without ads.
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.17.0](https://github.com/Troupster/Twitchster/releases/tag/v1.17.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**15 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.18.0](https://github.com/Troupster/Twitchster/releases/tag/v1.18.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**16 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Twitch**](PATCHES.md#twitch-tvtwitchandroidapp) | 15 | `32.5.0` | [`tv.twitch.android.app`](https://play.google.com/store/apps/details?id=tv.twitch.android.app) |
+| 1 | [**Twitch**](PATCHES.md#twitch-tvtwitchandroidapp) | 16 | `32.5.0` | [`tv.twitch.android.app`](https://play.google.com/store/apps/details?id=tv.twitch.android.app) |
 <!-- PATCHES_END -->
 
 ## Building

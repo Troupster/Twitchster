@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.17.0** (`main`) · **15 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.18.0** (`main`) · **16 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -25,5 +25,6 @@
 | **Remove Live tab** | Removes the Live tab from the top of Home and opens Home on Following instead. If another patch bundle has its own Live tab option, use only one of the two. |
 | **Sort Following by viewers** | The Following tab lists live channels with the most viewers first every time Twitch starts, instead of Twitch's recommended order. |
 | **Use full width in landscape** | Lets the landscape player and chat use the empty strip beside the camera cutout, so no space is wasted. The camera then sits over the edge of the picture. Android 11 and newer. |
+| **Watch streams signed out** | Asks Twitch for the stream itself without your login, as PurpleTV's old app does. Chat, follows and the rest of the app stay signed in. |
 
 ---
