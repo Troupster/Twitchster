@@ -1,3 +1,9 @@
+## [1.16.0](https://github.com/Troupster/Twitchster/compare/v1.15.0...v1.16.0) (2026-12-21)
+
+### ✨ New Features
+
+* Report and ad test record and replay the app's own stream request ([13ce9c4](https://github.com/Troupster/Twitchster/commit/13ce9c4ecf3f095881b61a705b3b87e3e595a0d0))
+
 ## [1.15.0](https://github.com/Troupster/Twitchster/compare/v1.14.0...v1.15.0) (2026-12-21)
 
 ### ✨ New Features
