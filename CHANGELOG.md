@@ -1,3 +1,9 @@
+## [1.17.0](https://github.com/Troupster/Twitchster/compare/v1.16.0...v1.17.0) (2026-12-21)
+
+### ✨ New Features
+
+* Ask for streams as PurpleTV's Exo player; ad test tries the Exo player name ([365b7b6](https://github.com/Troupster/Twitchster/commit/365b7b63331cc505555ad0b978e0478ece97131b))
+
 ## [1.16.0](https://github.com/Troupster/Twitchster/compare/v1.15.0...v1.16.0) (2026-12-21)
 
 ### ✨ New Features

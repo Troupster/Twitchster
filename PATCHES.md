@@ -1,15 +1,16 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.16.0** (`main`) · **14 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.17.0** (`main`) · **15 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Twitch (tv.twitch.android.app)
 
-**Supported versions:** `32.5.0` `32.4.0` `32.0.0` `31.9.0` `30.7.2`
+**Supported versions:** `32.5.0`
 
 | Patch | Details |
 |---|---|
+| **Ask for streams as the Exo player** | The stream request names PurpleTV's Exo player instead of Twitch's own, as PurpleTV does with its Exo player setting. |
 | **Black fullscreen side bars** | Paints the strip beside the landscape player (next to the camera cutout) black instead of gray. |
 | **Classic home screen** | Uses Twitch's older home, browse and player screens (the ones tablets get) instead of the newer ones phones get. Needed by the Twitchster patches that change the Following tab and the Live tab. |
 | **Compact landscape home** | In landscape, hides the Following / Clips row, the section titles of the Following tab and the bottom bar, and adds a small menu button at the top right for Home, Browse, Activity, Profile and Twitchster's settings. Each part has a switch in the settings. |
