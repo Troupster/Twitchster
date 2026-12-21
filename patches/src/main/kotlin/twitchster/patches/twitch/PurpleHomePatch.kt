@@ -111,6 +111,23 @@ val purpleHomePatch = patch(
                 ExternalLabel("twitchster_more", request.getInstruction(0)),
             )
         }
+        // When a section of a list gains items (each page of the Following feed, each live channel
+        // added), TwitchSectionAdapter.didInsertInSection tells the list that everything changed
+        // (notifyDataSetChanged), so every card on screen is drawn again: thumbnails, titles and
+        // tags flash. The extension now tells the list only where the new items went.
+        mutableClassDefByOrNull("Ltv/twitch/android/core/adapters/TwitchSectionAdapter;")?.let { adapter ->
+            val insert = adapter.methods.firstOrNull {
+                it.name == "didInsertInSection" && it.parameterTypes.size == 3 && it.implementation != null
+            } ?: throw PatchException("Lists no longer report added items as expected")
+            val first = insert.implementation!!.registerCount - 4
+            insert.addInstructions(
+                0,
+                """
+                    invoke-static {v$first, v${first + 1}, v${first + 2}, v${first + 3}}, $PURPLE_HOME->inserted(Ljava/lang/Object;Ljava/lang/Object;II)V
+                    return-void
+                """,
+            )
+        }
         // For the report: how often the Following page fills its list and asks for more.
         mutableClassDefByOrNull("Ltv/twitch/android/feature/followed/FollowedListPresenter;")?.let { presenter ->
             presenter.methods.firstOrNull { it.name == "bindContent" && it.implementation != null }

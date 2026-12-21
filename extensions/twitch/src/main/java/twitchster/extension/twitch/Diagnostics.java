@@ -122,6 +122,8 @@ final class Diagnostics {
                     .append(PurpleHome.lastBindAt == 0 ? "never" : ((android.os.SystemClock.uptimeMillis() - PurpleHome.lastBindAt) / 1000) + " s ago")
                     .append('\n');
             out.append("while touching: ").append(DragWatch.describe()).append('\n');
+            out.append("added cards: placed exactly ").append(PurpleHome.exactInserts)
+                    .append(" times, whole list redrawn ").append(PurpleHome.fullRedraws).append(" times\n");
             View grid = activity.findViewById(Tweaks.id(activity, "live_channels_gridview"));
             if (grid != null) {
                 try {

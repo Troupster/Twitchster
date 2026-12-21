@@ -454,4 +454,65 @@ public final class PurpleHome {
         }
         return changed;
     }
+
+    /** How often a list was told exactly where items were added, and how often it had to redraw everything. */
+    static volatile int exactInserts, fullRedraws;
+
+    /**
+     * Stands in for TwitchSectionAdapter.didInsertInSection(section, start, count). The original
+     * redraws the whole list; this tells the list where the new rows are (the sections lie end
+     * to end, each counting its header when shown), so the cards already on screen stay as they
+     * are. When the numbers do not add up, the whole list is redrawn as before.
+     */
+    public static void inserted(Object adapter, Object section, int start, int count) {
+        try {
+            java.util.List<?> sections = (java.util.List<?>) field(adapter, "sections");
+            if (sections == null || !sections.contains(section) || count == 0) return;
+            if (Tweaks.purpleHome) {
+                int now = sizeWithHeader(section);
+                int offset = 0;
+                for (Object other : sections) {
+                    if (other == section) break;
+                    offset += sizeWithHeader(other);
+                }
+                int at = -1, added = 0;
+                if (now == start + count) {
+                    at = offset + start;
+                    added = count;
+                } else if (start == 0) {
+                    // The section was empty and its header appeared with the items.
+                    at = offset;
+                    added = now;
+                }
+                if (at >= 0 && added > 0) {
+                    adapter.getClass().getMethod("notifyItemRangeInserted", int.class, int.class)
+                            .invoke(adapter, at, added);
+                    exactInserts++;
+                    return;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            fullRedraws++;
+            adapter.getClass().getMethod("notifyDataSetChanged").invoke(adapter);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static int sizeWithHeader(Object section) throws Exception {
+        return (Integer) section.getClass().getMethod("sizeWithHeader").invoke(section);
+    }
+
+    private static Object field(Object owner, String name) throws Exception {
+        for (Class<?> type = owner.getClass(); type != null; type = type.getSuperclass()) {
+            try {
+                java.lang.reflect.Field f = type.getDeclaredField(name);
+                f.setAccessible(true);
+                return f.get(owner);
+            } catch (NoSuchFieldException ignored) {
+            }
+        }
+        return null;
+    }
 }
