@@ -1,3 +1,9 @@
+## [1.22.6](https://github.com/Troupster/Twitchster/compare/v1.22.5...v1.22.6) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Bars kept hidden with a half-second check, also on PurpleTV's compact landscape home; report shows the bars' state and the home list's padding ([e1f90e0](https://github.com/Troupster/Twitchster/commit/e1f90e0d04904358cd6997c20c200a65df237ff7))
+
 ## [1.22.5](https://github.com/Troupster/Twitchster/compare/v1.22.4...v1.22.5) (2026-12-21)
 
 ### 🐛 Bug Fixes
