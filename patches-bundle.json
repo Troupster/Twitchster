@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T18:11:49",
-  "description": "## [1.26.8](https://github.com/Troupster/Twitchster/compare/v1.26.7...v1.26.8) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV's Following list asks for more only while there is more, so drags no longer refill it and every card stops flashing ([b0fa353](https://github.com/Troupster/Twitchster/commit/b0fa353b1647e7f8071a295ca1fe3fe707f48489))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.26.8/patches-1.26.8.mpp",
+  "created_at": "2026-12-21T18:18:55",
+  "description": "## [1.26.9](https://github.com/Troupster/Twitchster/compare/v1.26.8...v1.26.9) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* The top section title is made small before it is drawn, so scrolling back to the top no longer makes the first row jump ([2bf6ec3](https://github.com/Troupster/Twitchster/commit/2bf6ec3f479cb0293c92f8d0da52e8a6dd1b051a))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.26.9/patches-1.26.9.mpp",
   "signature_download_url": "",
-  "version": "1.26.8"
+  "version": "1.26.9"
 }
