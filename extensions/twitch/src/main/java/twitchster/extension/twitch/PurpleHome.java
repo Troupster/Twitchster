@@ -58,6 +58,7 @@ public final class PurpleHome {
     static void pass(Activity activity, View decor) {
         boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         stories(activity, decor, landscape && Settings.on(Settings.HIDE_HEADERS));
+        pinnedStrip(activity, decor);
         chrome(activity, decor, landscape && Settings.on(Settings.HIDE_NAV));
     }
 
@@ -81,6 +82,21 @@ public final class PurpleHome {
             }
             if (stories) flatten(child, hide);
         }
+    }
+
+    /**
+     * Above chat sits a strip for pinned cheers (paid_pinned_chat_container), 30 px tall and gray
+     * even when it has nothing to show. While its carousel is empty it takes no room.
+     */
+    private static void pinnedStrip(Activity activity, View decor) {
+        View strip = find(activity, decor, "paid_pinned_chat_container");
+        if (strip == null) return;
+        boolean empty = true;
+        for (String name : new String[]{"games_gridview", "pinned_cheer_carousel_recycler"}) {
+            View list = find(activity, decor, name);
+            if (list instanceof ViewGroup && ((ViewGroup) list).getChildCount() > 0) empty = false;
+        }
+        flatten(strip, empty);
     }
 
     /** The top bar and bottom bar take no room, and a menu button at the top right opens their choices. */
