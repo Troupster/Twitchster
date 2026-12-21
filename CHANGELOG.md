@@ -1,3 +1,9 @@
+## [1.22.2](https://github.com/Troupster/Twitchster/compare/v1.22.1...v1.22.2) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Landscape player also sets the legacy fullscreen flags older Twitch keeps the status bar with; report shows PurpleTV column details ([bcdba3f](https://github.com/Troupster/Twitchster/commit/bcdba3f90d0b2c739a910efeebe66521d0663e32))
+
 ## [1.22.1](https://github.com/Troupster/Twitchster/compare/v1.22.0...v1.22.1) (2026-12-21)
 
 ### 🐛 Bug Fixes
