@@ -60,6 +60,8 @@ public final class PurpleHome {
         boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         stories(activity, decor, landscape && Settings.on(Settings.HIDE_HEADERS));
         pinnedStrip(activity, decor);
+        calm(find(activity, decor, "live_channels_gridview"));
+        miniScale(activity, decor);
         unpad(activity, decor);
         chrome(activity, decor, landscape && Settings.on(Settings.HIDE_NAV));
     }
@@ -153,6 +155,52 @@ public final class PurpleHome {
                 margins.bottomMargin = wantBottom;
                 title.setLayoutParams(margins);
             }
+        }
+    }
+
+    private static final int CALM_KEY = 0x7e715c12;
+
+    /**
+     * The Following list marks its cards as changed while it scrolls, and the list's standard
+     * animation for a changed card is a cross-fade, so cards blink as you scroll (the same as in
+     * current Twitch). Without an item animator the cards are simply redrawn.
+     */
+    private static void calm(View list) {
+        if (list == null || list.getTag(CALM_KEY) != null) return;
+        list.setTag(CALM_KEY, Boolean.TRUE);
+        try {
+            for (java.lang.reflect.Method method : list.getClass().getMethods()) {
+                if (method.getName().equals("setItemAnimator") && method.getParameterTypes().length == 1) {
+                    method.invoke(list, (Object) null);
+                    break;
+                }
+            }
+        } catch (Throwable t) {
+            android.util.Log.w(Tweaks.TAG, "item animator not removed", t);
+        }
+    }
+
+    private static final float MINI_SCALE = 1.4f;
+
+    /**
+     * The player shrunk into the corner is drawn larger, grown from its bottom right corner, which
+     * stays where the app puts it. Its size in the layout is the app's own; a larger layout size
+     * only moves it, as the player inside keeps the app's size.
+     */
+    private static void miniScale(Activity activity, View decor) {
+        View container = find(activity, decor, "draggable_container");
+        if (container == null) return;
+        boolean mini = Tweaks.bigMini && Settings.on(Settings.BIG_MINI) && container.isShown()
+                && container.getWidth() > 0 && container.getWidth() < decor.getWidth() * 0.6f
+                && container.getHeight() < decor.getHeight() * 0.6f;
+        float scale = mini ? MINI_SCALE : 1f;
+        if (mini) {
+            if (container.getPivotX() != container.getWidth()) container.setPivotX(container.getWidth());
+            if (container.getPivotY() != container.getHeight()) container.setPivotY(container.getHeight());
+        }
+        if (container.getScaleX() != scale) {
+            container.setScaleX(scale);
+            container.setScaleY(scale);
         }
     }
 

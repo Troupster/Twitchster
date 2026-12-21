@@ -10,8 +10,8 @@ public final class MiniPlayer {
     /** Injection point: the mini player's width or height in pixels. */
     public static int size(int original) {
         try {
-            if (!Tweaks.bigMini || !Settings.on(Settings.BIG_MINI) || original <= 0) return original;
-            return Math.round(original * SCALE);
+            // The size is now drawn larger by PurpleHome.miniScale; the layout keeps the app's size.
+            return original;
         } catch (Throwable t) {
             return original;
         }
