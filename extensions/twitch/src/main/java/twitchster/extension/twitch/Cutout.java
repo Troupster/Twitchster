@@ -60,8 +60,7 @@ final class Cutout {
         boolean landscape = activity.getResources().getConfiguration().orientation
                 == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
         boolean player = false;
-        int pane = Tweaks.id(activity, "player_pane");
-        View view = pane != 0 ? decor.findViewById(pane) : null;
+        View view = Tweaks.player(activity, decor);
         if (landscape && view != null && view.isShown() && decor.getHeight() > 0
                 && view.getHeight() >= decor.getHeight() * 0.7f) {
             player = true;

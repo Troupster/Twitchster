@@ -153,6 +153,29 @@ public final class Tweaks {
         }
     }
 
+    /**
+     * The stream player: the largest player_pane on screen. Lists can hold small players of their
+     * own (PurpleTV's clips row), and findViewById would return whichever comes first.
+     */
+    static View player(Context context, View root) {
+        int id = id(context, "player_pane");
+        if (id == 0 || root == null) return null;
+        View[] best = {null};
+        largest(root, id, best);
+        return best[0];
+    }
+
+    private static void largest(View view, int id, View[] best) {
+        if (view.getId() == id && view.isShown()) {
+            View now = best[0];
+            if (now == null || (long) view.getWidth() * view.getHeight() > (long) now.getWidth() * now.getHeight()) best[0] = view;
+        }
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) largest(group.getChildAt(i), id, best);
+        }
+    }
+
     /** View id by resource name, or 0. Cached, as getIdentifier is slow. */
     static int id(Context context, String name) {
         Integer cached = IDS.get(name);

@@ -120,8 +120,7 @@ final class PlayerSwipes {
         Window window = activity.getWindow();
         if (window == null) return null;
         View decor = window.getDecorView();
-        int id = Tweaks.id(activity, "player_pane");
-        View player = id != 0 ? decor.findViewById(id) : null;
+        View player = Tweaks.player(activity, decor);
         if (player == null || !player.isShown() || player.getWindowVisibility() != View.VISIBLE) return null;
         return 2 * player.getWidth() >= decor.getWidth() ? player : null;
     }
