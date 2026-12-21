@@ -45,6 +45,7 @@ final class Cutout {
 
     private static final int HIDDEN_KEY = 0x7e715c08;
     private static final int MODE_KEY = 0x7e715c0a;
+    private static final int FLAG_KEY = 0x7e715c0c;
 
     /**
      * The landscape player fills the screen without the status and navigation bars, which come
@@ -83,13 +84,31 @@ final class Cutout {
         // The app may show the bars again by itself; while the player fills the screen they go each time.
         WindowInsets now = decor.getRootWindowInsets();
         if (player && hidden && now != null && now.isVisible(WindowInsets.Type.statusBars())) hidden = false;
-        if (player && !hidden) {
-            controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            controller.hide(WindowInsets.Type.systemBars());
-            decor.setTag(HIDDEN_KEY, Boolean.TRUE);
-        } else if (!player && hidden) {
-            controller.show(WindowInsets.Type.systemBars());
+        // Older Twitch (PurpleTV) keeps the status bar with the window's own flags, which the
+        // insets controller does not override: the legacy fullscreen flags are set as well.
+        int legacy = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+        if (player) {
+            if ((window.getAttributes().flags & WindowManager.LayoutParams.FLAG_FULLSCREEN) == 0) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+                decor.setTag(FLAG_KEY, Boolean.TRUE);
+            }
+            int ui = decor.getSystemUiVisibility();
+            if ((ui & legacy) != legacy) decor.setSystemUiVisibility(ui | legacy);
+            if (!hidden) {
+                controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                controller.hide(WindowInsets.Type.systemBars());
+                decor.setTag(HIDDEN_KEY, Boolean.TRUE);
+            }
+        } else if (hidden) {
             decor.setTag(HIDDEN_KEY, null);
+            if (decor.getTag(FLAG_KEY) != null) {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+                decor.setTag(FLAG_KEY, null);
+            }
+            decor.setSystemUiVisibility(decor.getSystemUiVisibility() & ~legacy);
+            controller.show(WindowInsets.Type.systemBars());
         }
     }
 

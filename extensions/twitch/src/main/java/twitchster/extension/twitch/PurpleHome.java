@@ -29,8 +29,14 @@ public final class PurpleHome {
     }
 
     /** Injection point: the items per row a list worked out, and the list it is for. */
+    static volatile String lastAnswer = "none";
+
     public static int itemsPerRow(int computed, View grid) {
         try {
+            if (Tweaks.purpleHome && grid != null) {
+                lastAnswer = computed + " for " + (grid.getId() != 0 ? grid.getResources().getResourceEntryName(grid.getId()) : "no id")
+                        + " " + grid.getWidth() + "px";
+            }
             if (!Tweaks.purpleHome || grid == null || computed != 1) return computed;
             if (grid.getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE) return computed;
             if (grid.getId() == 0 || grid.getId() != Tweaks.id(grid.getContext(), "live_channels_gridview")) return computed;
@@ -38,7 +44,9 @@ public final class PurpleHome {
             int width = grid.getWidth() > 0 ? grid.getWidth() : grid.getResources().getDisplayMetrics().widthPixels;
             int fit = Math.max(1, (int) (width / density / MIN_COLUMN_DP));
             Diagnostics.liveSpans.incrementAndGet();
-            return Math.max(1, Math.min(Settings.columns(), fit));
+            int answer = Math.max(1, Math.min(Settings.columns(), fit));
+            lastAnswer += " -> " + answer;
+            return answer;
         } catch (Throwable t) {
             return computed;
         }

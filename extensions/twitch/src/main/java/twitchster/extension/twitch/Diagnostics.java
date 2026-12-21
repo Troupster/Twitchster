@@ -115,6 +115,18 @@ final class Diagnostics {
                 .append(openings).append(" (").append(lastOpening).append(") liveSpans=").append(liveSpans)
                 .append(" (last ").append(lastSpan).append(") largeCards=").append(largeCards)
                 .append(" sidebarAnswers=").append(sidebarAnswers).append(" adDeclines=").append(adDeclines).append(" anonymousTokens=").append(Ads.swaps).append(" (").append(Ads.lastSwap).append(")").append('\n');
+        if (Tweaks.purpleHome) {
+            out.append("purple columns: ").append(PurpleHome.lastAnswer).append('\n');
+            View grid = activity.findViewById(Tweaks.id(activity, "live_channels_gridview"));
+            if (grid != null) {
+                try {
+                    Object manager = grid.getClass().getMethod("getLayoutManager").invoke(grid);
+                    Object spans = manager != null ? manager.getClass().getMethod("getSpanCount").invoke(manager) : null;
+                    out.append("purple grid spans: ").append(spans).append('\n');
+                } catch (Throwable ignored) {
+                }
+            }
+        }
         out.append("last stream request: ").append(Ads.describeLastStream());
         out.append("feature errors: ").append(errors());
         out.append("last crash: ").append(lastCrash(activity)).append('\n');
