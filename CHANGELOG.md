@@ -1,3 +1,9 @@
+## [1.22.14](https://github.com/Troupster/Twitchster/compare/v1.22.13...v1.22.14) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Black side bars paint the camera strip only with a player on screen, not on PurpleTV's landscape home; home list uses the full width again ([984f64e](https://github.com/Troupster/Twitchster/commit/984f64e8b5fa87816fee2d77eadae4c11f169e7a))
+
 ## [1.22.13](https://github.com/Troupster/Twitchster/compare/v1.22.12...v1.22.13) (2026-12-21)
 
 ### 🐛 Bug Fixes
