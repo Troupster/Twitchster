@@ -58,9 +58,8 @@ public final class PurpleHome {
     static void pass(Activity activity, View decor) {
         boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         stories(activity, decor, landscape && Settings.on(Settings.HIDE_HEADERS));
-        clearCamera(activity, decor, landscape);
-        cameraTest(activity, decor, landscape);
         pinnedStrip(activity, decor);
+        unpad(activity, decor);
         chrome(activity, decor, landscape && Settings.on(Settings.HIDE_NAV));
     }
 
@@ -86,71 +85,15 @@ public final class PurpleHome {
         }
     }
 
-    /**
-     * On the home screen in landscape, the strip beside the camera shows black over whatever the
-     * app draws there, so the live channel list keeps that much room on that side and every card
-     * shows in full. The strip's size comes from the window's cutout insets.
-     */
-    private static void clearCamera(Activity activity, View decor, boolean landscape) {
-        View grid = find(activity, decor, "live_channels_gridview");
-        if (grid == null) return;
-        int left = 0, right = 0;
-        if (landscape && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-            android.view.WindowInsets insets = decor.getRootWindowInsets();
-            if (insets != null) {
-                android.graphics.Insets cutout = insets.getInsetsIgnoringVisibility(android.view.WindowInsets.Type.displayCutout());
-                left = cutout.left;
-                right = cutout.right;
-            }
-        }
-        if (grid.getPaddingLeft() != left || grid.getPaddingRight() != right) {
-            grid.setPadding(left, grid.getPaddingTop(), right, grid.getPaddingBottom());
-        }
-        if (grid instanceof ViewGroup && ((ViewGroup) grid).getClipToPadding()) ((ViewGroup) grid).setClipToPadding(false);
-    }
+    /** Earlier versions padded the list away from the camera strip; that padding is taken off again. */
+    private static final int UNPADDED_KEY = 0x7e715c0f;
 
-    private static final int TEST_KEY = 0x7e715c0e;
-
-    /**
-     * A test, for one build: on the Following screen in landscape a red block covers the strip
-     * beside the camera, added as the window's topmost part so nothing in the app can be over it.
-     * If it does not show, Android trims that strip from what the app draws.
-     */
-    private static void cameraTest(Activity activity, View decor, boolean landscape) {
-        if (!(decor instanceof FrameLayout)) return;
+    private static void unpad(Activity activity, View decor) {
         View grid = find(activity, decor, "live_channels_gridview");
-        View player = Tweaks.player(activity, decor);
-        boolean playerFills = player != null && player.getHeight() >= decor.getHeight() * 0.7f;
-        int left = 0, right = 0;
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
-            android.view.WindowInsets insets = decor.getRootWindowInsets();
-            if (insets != null) {
-                android.graphics.Insets cutout = insets.getInsetsIgnoringVisibility(android.view.WindowInsets.Type.displayCutout());
-                left = cutout.left;
-                right = cutout.right;
-            }
-        }
-        boolean show = landscape && grid != null && grid.isShown() && !playerFills && (left > 0 || right > 0);
-        View block = (View) decor.getTag(TEST_KEY);
-        if (show && block == null) {
-            block = new View(activity);
-            block.setBackgroundColor(Color.RED);
-            decor.setTag(TEST_KEY, block);
-            ((FrameLayout) decor).addView(block);
-        }
-        if (block == null) return;
-        if (show) {
-            int width = left > 0 ? left : right;
-            int gravity = left > 0 ? Gravity.START : Gravity.END;
-            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) block.getLayoutParams();
-            if (params == null || params.width != width || params.gravity != (gravity | Gravity.TOP)) {
-                block.setLayoutParams(new FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.MATCH_PARENT, gravity | Gravity.TOP));
-            }
-            if (block.getVisibility() != View.VISIBLE) block.setVisibility(View.VISIBLE);
-            ViewGroup parent = (ViewGroup) decor;
-            if (parent.getChildAt(parent.getChildCount() - 1) != block) block.bringToFront();
-        } else if (block.getVisibility() != View.GONE) {
-            block.setVisibility(View.GONE);
+        if (grid == null || grid.getTag(UNPADDED_KEY) != null) return;
+        grid.setTag(UNPADDED_KEY, Boolean.TRUE);
+        if (grid.getPaddingLeft() != 0 || grid.getPaddingRight() != 0) {
+            grid.setPadding(0, grid.getPaddingTop(), 0, grid.getPaddingBottom());
         }
     }
 
