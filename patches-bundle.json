@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T05:10:15",
-  "description": "## [1.16.0](https://github.com/Troupster/Twitchster/compare/v1.15.0...v1.16.0) (2026-12-21)\n\n### ✨ New Features\n\n* Report and ad test record and replay the app's own stream request ([13ce9c4](https://github.com/Troupster/Twitchster/commit/13ce9c4ecf3f095881b61a705b3b87e3e595a0d0))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.16.0/patches-1.16.0.mpp",
+  "created_at": "2026-12-21T05:43:53",
+  "description": "## [1.17.0](https://github.com/Troupster/Twitchster/compare/v1.16.0...v1.17.0) (2026-12-21)\n\n### ✨ New Features\n\n* Ask for streams as PurpleTV's Exo player; ad test tries the Exo player name ([365b7b6](https://github.com/Troupster/Twitchster/commit/365b7b63331cc505555ad0b978e0478ece97131b))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.17.0/patches-1.17.0.mpp",
   "signature_download_url": "",
-  "version": "1.16.0"
+  "version": "1.17.0"
 }
