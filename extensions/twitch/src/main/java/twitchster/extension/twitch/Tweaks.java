@@ -243,8 +243,32 @@ public final class Tweaks {
 
         private boolean immersiveFailed, purpleFailed, keyboardFailed;
 
+        private static final long PASS_GAP_MS = 150;
+        private long lastPass;
+        private boolean passQueued;
+        private final Runnable queuedPass = () -> {
+            passQueued = false;
+            if (decor.isAttachedToWindow()) runPass();
+        };
+
+        /**
+         * After each layout. While a list scrolls, the window is laid out on nearly every frame,
+         * and the checks below each search the whole window: they run at most every 150 ms, the
+         * first one at once and a last one after the layouts stop, so scrolling stays smooth.
+         */
         @Override
         public void onGlobalLayout() {
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - lastPass >= PASS_GAP_MS) {
+                runPass();
+            } else if (!passQueued) {
+                passQueued = true;
+                decor.postDelayed(queuedPass, PASS_GAP_MS - (now - lastPass));
+            }
+        }
+
+        private void runPass() {
+            lastPass = android.os.SystemClock.uptimeMillis();
             if (drawUnderCutout && !immersiveFailed) {
                 try {
                     Cutout.immersive(activity, decor);
