@@ -1,3 +1,9 @@
+## [1.26.3](https://github.com/Troupster/Twitchster/compare/v1.26.2...v1.26.3) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Report counts how often PurpleTV's Following page fills its list and asks for more ([b8f7c22](https://github.com/Troupster/Twitchster/commit/b8f7c221ca30dae6d5f3b56cd69617191414fbde))
+
 ## [1.26.2](https://github.com/Troupster/Twitchster/compare/v1.26.1...v1.26.2) (2026-12-21)
 
 ### 🐛 Bug Fixes
