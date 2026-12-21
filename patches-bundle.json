@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T07:28:25",
-  "description": "## [1.22.4](https://github.com/Troupster/Twitchster/compare/v1.22.3...v1.22.4) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV columns use the screen's new width right after a rotation ([6128912](https://github.com/Troupster/Twitchster/commit/61289125b30f07a9211f7909634e2dc5b8927bc1))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.4/patches-1.22.4.mpp",
+  "created_at": "2026-12-21T07:32:57",
+  "description": "## [1.22.5](https://github.com/Troupster/Twitchster/compare/v1.22.4...v1.22.5) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV menu's Profile finds the view that takes the tap; columns also for the tablet layout's cards ([0e8d505](https://github.com/Troupster/Twitchster/commit/0e8d505de902f59855919bf02a8419e257bf4854))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.5/patches-1.22.5.mpp",
   "signature_download_url": "",
-  "version": "1.22.4"
+  "version": "1.22.5"
 }
