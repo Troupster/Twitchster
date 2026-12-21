@@ -37,6 +37,7 @@ public final class Tweaks {
     static volatile boolean declineAds;
     static volatile boolean exoBackend;
     static volatile boolean anonymousStream;
+    static volatile boolean purpleHome;
 
     /** The Twitch activity on screen, for code that is called without one. */
     static volatile java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
@@ -109,6 +110,11 @@ public final class Tweaks {
     }
 
     /** Injection point. */
+    public static void enablePurpleHome() {
+        purpleHome = true;
+    }
+
+    /** Injection point. */
     public static void enableAnonymousStream() {
         anonymousStream = true;
     }
@@ -159,7 +165,8 @@ public final class Tweaks {
             if (homeLandscape) HomeOrientation.release(activity);
             TopSwipeGuard.install(activity);
             if (drawUnderCutout) Cutout.apply(activity);
-            if (!blackSideBars && !hideChatModePopup && !hideContentWarnings && !compactHome && !classicHome) return;
+            if (!blackSideBars && !hideChatModePopup && !hideContentWarnings && !compactHome && !classicHome
+                    && !drawUnderCutout && !purpleHome) return;
             if (WATCHERS.containsKey(activity) || activity.getWindow() == null) return;
             View decor = activity.getWindow().getDecorView();
             Watcher watcher = new Watcher(activity, decor);
@@ -192,8 +199,26 @@ public final class Tweaks {
                     ? new HomeChrome(activity, decor) : null;
         }
 
+        private boolean immersiveFailed, purpleFailed;
+
         @Override
         public void onGlobalLayout() {
+            if (drawUnderCutout && !immersiveFailed) {
+                try {
+                    Cutout.immersive(activity, decor);
+                } catch (Throwable t) {
+                    immersiveFailed = true;
+                    Diagnostics.error("immersive player", t);
+                }
+            }
+            if (purpleHome && !purpleFailed) {
+                try {
+                    PurpleHome.pass(activity, decor);
+                } catch (Throwable t) {
+                    purpleFailed = true;
+                    Diagnostics.error("PurpleTV home", t);
+                }
+            }
             if (views != null && !viewsFailed) {
                 try {
                     views.pass();

@@ -53,6 +53,12 @@ final class SettingsDialog {
         row(activity, list, Tweaks.largeCards, Settings.LARGE_CARDS, "Large live channel cards",
                 "Each live channel is a card with the picture on top instead of a compact row.", dp);
         if (Tweaks.liveColumns) columns(activity, list, dp);
+        if (Tweaks.purpleHome) {
+            header(activity, list, "Following tab", dp);
+            row(activity, list, true, Settings.HIDE_HEADERS, "Hide Stories in landscape",
+                    "In landscape, the Following tab has no Stories title and row.", dp);
+            columns(activity, list, dp);
+        }
 
         header(activity, list, "Player", dp);
         row(activity, list, Tweaks.drawUnderCutout, Settings.FULL_WIDTH, "Use full width in landscape",

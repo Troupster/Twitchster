@@ -26,6 +26,10 @@ final class Cutout {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return;
         Window window = activity.getWindow();
         View content = window != null ? window.findViewById(android.R.id.content) : null;
+        // Older Twitch (PurpleTV) pads the window root itself for the cutout, above the content.
+        int root = Tweaks.id(activity, "action_bar_root");
+        View above = root != 0 && window != null ? window.findViewById(root) : null;
+        if (above != null) content = above;
         if (content == null || content.getTag(TAG_KEY) != null) return;
         // Twitch already asks for this; only a window left on the default is raised.
         WindowManager.LayoutParams params = window.getAttributes();
@@ -37,6 +41,40 @@ final class Cutout {
         content.setOnApplyWindowInsetsListener(new Listener());
         content.setTag(TAG_KEY, Boolean.TRUE);
         content.requestApplyInsets();
+    }
+
+    private static final int HIDDEN_KEY = 0x7e715c08;
+
+    /**
+     * The landscape player fills the screen without the status and navigation bars, which come
+     * back with a swipe from the edge. Current Twitch does this itself; older Twitch (PurpleTV)
+     * keeps the status bar. The player counts as filling the screen when it is at least 70%
+     * of the window's height, so the mini player and portrait are left alone.
+     */
+    static void immersive(Activity activity, View decor) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !Settings.on(Settings.FULL_WIDTH)) return;
+        Window window = activity.getWindow();
+        if (window == null) return;
+        boolean landscape = activity.getResources().getConfiguration().orientation
+                == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        boolean player = false;
+        int pane = Tweaks.id(activity, "player_pane");
+        View view = pane != 0 ? decor.findViewById(pane) : null;
+        if (landscape && view != null && view.isShown() && decor.getHeight() > 0
+                && view.getHeight() >= decor.getHeight() * 0.7f) {
+            player = true;
+        }
+        boolean hidden = decor.getTag(HIDDEN_KEY) != null;
+        android.view.WindowInsetsController controller = window.getInsetsController();
+        if (controller == null) return;
+        if (player && !hidden) {
+            controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            controller.hide(WindowInsets.Type.systemBars());
+            decor.setTag(HIDDEN_KEY, Boolean.TRUE);
+        } else if (!player && hidden) {
+            controller.show(WindowInsets.Type.systemBars());
+            decor.setTag(HIDDEN_KEY, null);
+        }
     }
 
     private static final class Listener implements View.OnApplyWindowInsetsListener {
