@@ -52,7 +52,7 @@ return streams without ads.
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.26.7](https://github.com/Troupster/Twitchster/releases/tag/v1.26.7)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**26 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.26.8](https://github.com/Troupster/Twitchster/releases/tag/v1.26.8)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**26 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

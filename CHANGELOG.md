@@ -1,3 +1,9 @@
+## [1.26.8](https://github.com/Troupster/Twitchster/compare/v1.26.7...v1.26.8) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's Following list asks for more only while there is more, so drags no longer refill it and every card stops flashing ([b0fa353](https://github.com/Troupster/Twitchster/commit/b0fa353b1647e7f8071a295ca1fe3fe707f48489))
+
 ## [1.26.7](https://github.com/Troupster/Twitchster/compare/v1.26.6...v1.26.7) (2026-12-21)
 
 ### 🐛 Bug Fixes
