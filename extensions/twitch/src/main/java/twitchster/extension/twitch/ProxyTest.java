@@ -42,13 +42,19 @@ import java.util.regex.Pattern;
  */
 final class ProxyTest {
     private static final String QUERY = "?allow_source=true&allow_audio_only=true&fast_bread=true&type=any&player=twitchweb";
-    /** Twitch itself, asked as "twitch:platform:player type:user agent of the stream requests". */
+    /**
+     * Twitch itself, asked as "twitch:platform:player type:user agent of the stream requests:app version:login",
+     * where the last two may be left out, and login "me" uses the signed-in user's own login.
+     */
     private static final String DIRECT = "twitch:";
     /** The user agent PurpleTV gives Twitch's player for its stream requests. */
     private static final String OKHTTP = "okhttp/4.9.1";
     /** {name, address with {channel}}. */
     private static final String[][] SERVERS = {
             {"Twitch, web player (baseline)", "twitch:web:site:"},
+            {"PurpleTV's app identity (Twitch 18.2.0), signed out", "twitch:android:mobile_player:" + OKHTTP + ":18.2.0:"},
+            {"PurpleTV's app identity (Twitch 18.2.0), signed in as you", "twitch:android:mobile_player:" + OKHTTP + ":18.2.0:me"},
+            {"This app's identity (Twitch 32.5.0), signed in as you", "twitch:android:mobile_player::32.5.0:me"},
             {"Twitch, Android mobile_player", "twitch:android:mobile_player:"},
             {"Twitch, Android mobile_player + PurpleTV agent", "twitch:android:mobile_player:" + OKHTTP},
             {"Twitch, Android picture-in-picture + PurpleTV agent", "twitch:android:android_pip:" + OKHTTP},
@@ -93,7 +99,7 @@ final class ProxyTest {
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(pad, (int) (8 * dp), pad, (int) (8 * dp));
 
-        TextView intro = text(activity, "Enter a channel that is live now. Each server is asked for the start of "
+        TextView intro = text(activity, "Enter a channel that is live now. Each way is asked for the start of "
                 + "a new viewing session, where Twitch usually puts its ads. Tap a result to copy its address "
                 + "for ViolaTV's custom proxy setting.", 13, 0xFFADADB8);
         list.addView(intro);
@@ -146,7 +152,7 @@ final class ProxyTest {
                     for (int i = 0; i < SERVERS.length; i++) {
                         int at = i;
                         activity.runOnUiThread(() -> rows[at].setText(SERVERS[at][0] + "\n   testing…"));
-                        Result result = test(name, SERVERS[i][1]);
+                        Result result = test(activity.getApplicationContext(), name, SERVERS[i][1]);
                         activity.runOnUiThread(() -> {
                             rows[at].setText(SERVERS[at][0] + "\n   " + result.text);
                             rows[at].setTextColor(result.color);
@@ -178,15 +184,24 @@ final class ProxyTest {
         }
     }
 
-    private static Result test(String channel, String address) {
+    private static Result test(Context context, String channel, String address) {
         long start = SystemClock.uptimeMillis();
         try {
             String masterUrl;
             String agent = null;
+            String says = "";
             if (address.startsWith(DIRECT)) {
-                String[] parts = address.split(":", 4);
-                masterUrl = usher(channel, parts[1], parts[2]);
+                String[] parts = (address + "::").split(":", -1);
+                String version = parts[4].isEmpty() ? null : parts[4];
+                String login = null;
+                if ("me".equals(parts[5])) {
+                    login = ownLogin(context);
+                    if (login == null) return new Result("skipped: couldn't find your sign-in in this app", 0xFFADADB8);
+                }
+                String[] decision = new String[1];
+                masterUrl = usher(channel, parts[1], parts[2], version, login, decision);
                 agent = parts[3].isEmpty() ? null : parts[3];
+                says = decision[0];
             } else {
                 masterUrl = address.replace("{channel}", channel);
             }
@@ -201,7 +216,7 @@ final class ProxyTest {
             if (media.status != 200) return new Result(from + "error: stream answered " + media.status, 0xFFFF8A80);
             long millis = SystemClock.uptimeMillis() - start;
             boolean ads = hasAds(media.body);
-            String timing = millis + " ms";
+            String timing = millis + " ms" + says;
             if (ads) return new Result(from + "ADS in the stream, " + timing, 0xFFFFB74D);
             return new Result(from + "no ads found, " + timing, 0xFF81C784);
         } catch (Throwable t) {
@@ -229,7 +244,8 @@ final class ProxyTest {
     }
 
     /** Twitch's own playlist address for an anonymous viewer of [platform] and [playerType]. */
-    private static String usher(String channel, String platform, String playerType) throws Exception {
+    private static String usher(String channel, String platform, String playerType, String version, String login,
+                                String[] decision) throws Exception {
         String graph = "{ streamPlaybackAccessToken(channelName: " + org.json.JSONObject.quote(channel)
                 + ", params: {platform: " + org.json.JSONObject.quote(platform)
                 + ", playerBackend: \"mediaplayer\", playerType: " + org.json.JSONObject.quote(playerType)
@@ -243,6 +259,11 @@ final class ProxyTest {
         connection.setDoOutput(true);
         connection.setRequestProperty("Client-ID", android ? ANDROID_CLIENT_ID : CLIENT_ID);
         if (android) connection.setRequestProperty("X-Device-Id", DEVICE_ID);
+        if (version != null) {
+            connection.setRequestProperty("X-App-Version", version);
+            connection.setRequestProperty("Accept-Language", Locale.getDefault().getLanguage());
+        }
+        if (login != null) connection.setRequestProperty("Authorization", "OAuth " + login);
         connection.setRequestProperty("Content-Type", "text/plain;charset=UTF-8");
         try (OutputStream out = connection.getOutputStream()) {
             out.write(query.getBytes(StandardCharsets.UTF_8));
@@ -251,11 +272,57 @@ final class ProxyTest {
         org.json.JSONObject token = new org.json.JSONObject(body).getJSONObject("data")
                 .optJSONObject("streamPlaybackAccessToken");
         if (token == null) throw new IllegalStateException("channel is not live or does not exist");
+        decision[0] = decision(token.getString("value"));
         return "https://usher.ttvnw.net/api/channel/hls/" + channel + ".m3u8"
                 + "?allow_source=true&allow_audio_only=true&fast_bread=true&player_backend=mediaplayer"
                 + "&playlist_include_framerate=true&p=" + new Random().nextInt(9_999_999)
                 + "&sig=" + java.net.URLEncoder.encode(token.getString("signature"), "UTF-8")
                 + "&token=" + java.net.URLEncoder.encode(token.getString("value"), "UTF-8");
+    }
+
+    /** What Twitch's stream token says about ads for this viewer, such as ", token: show_ads, server_ads". */
+    private static String decision(String value) {
+        try {
+            org.json.JSONObject token = new org.json.JSONObject(value);
+            StringBuilder said = new StringBuilder();
+            for (String key : new String[]{"show_ads", "server_ads", "hide_ads", "turbo", "subscriber"}) {
+                if (!token.has(key)) continue;
+                Object flag = token.get(key);
+                if (Boolean.TRUE.equals(flag)) said.append(said.length() == 0 ? "" : ", ").append(key);
+                else if (Boolean.FALSE.equals(flag)) said.append(said.length() == 0 ? "" : ", ").append("no ").append(key);
+            }
+            return said.length() == 0 ? "" : "\n   token: " + said;
+        } catch (Exception unreadable) {
+            return "";
+        }
+    }
+
+    /**
+     * The signed-in user's own Twitch login, read from this app's saved settings, so Twitch can be
+     * asked as them. It is only sent to Twitch, never to a proxy, and never shown.
+     */
+    private static String ownLogin(Context context) {
+        try {
+            java.io.File folder = new java.io.File(context.getApplicationInfo().dataDir, "shared_prefs");
+            java.io.File[] files = folder.listFiles();
+            if (files == null) return null;
+            Pattern key = Pattern.compile("(?i).*(auth|oauth|access).*token.*");
+            Pattern value = Pattern.compile("[a-z0-9]{30}");
+            for (java.io.File file : files) {
+                String name = file.getName();
+                if (!name.endsWith(".xml")) continue;
+                java.util.Map<String, ?> all = context.getSharedPreferences(name.substring(0, name.length() - 4),
+                        Context.MODE_PRIVATE).getAll();
+                for (java.util.Map.Entry<String, ?> entry : all.entrySet()) {
+                    if (entry.getValue() instanceof String && key.matcher(entry.getKey()).matches()
+                            && value.matcher((String) entry.getValue()).matches()) {
+                        return (String) entry.getValue();
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
     }
 
     private static final class Response {
