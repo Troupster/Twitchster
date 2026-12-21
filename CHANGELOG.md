@@ -1,3 +1,9 @@
+## [1.22.8](https://github.com/Troupster/Twitchster/compare/v1.22.7...v1.22.8) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's home keeps clear of the camera strip; only the filling player uses it ([8e21349](https://github.com/Troupster/Twitchster/commit/8e21349600e4e318e2b3f932e53665f4a819bea2))
+
 ## [1.22.7](https://github.com/Troupster/Twitchster/compare/v1.22.6...v1.22.7) (2026-12-21)
 
 ### 🐛 Bug Fixes
