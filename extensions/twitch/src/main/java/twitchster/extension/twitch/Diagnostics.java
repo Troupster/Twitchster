@@ -21,6 +21,7 @@ final class Diagnostics {
     static final AtomicInteger liveSpans = new AtomicInteger();
     static final AtomicInteger largeCards = new AtomicInteger();
     static final AtomicInteger sidebarAnswers = new AtomicInteger();
+    static final AtomicInteger adDeclines = new AtomicInteger();
     static volatile String lastTabs = "-";
     static volatile String lastOpening = "-";
     static volatile int lastSpan = -1;
@@ -109,11 +110,11 @@ final class Diagnostics {
                 .append(" classic=").append(Tweaks.classicHome).append(" liveTab=").append(Tweaks.removeLiveTab)
                 .append(" sidebar=").append(Tweaks.hideSidebar).append(" cards=").append(Tweaks.largeCards)
                 .append(" columns=").append(Tweaks.liveColumns).append('/').append(Settings.columns())
-                .append(" compact=").append(Tweaks.compactHome).append('\n');
+                .append(" compact=").append(Tweaks.compactHome).append(" declineAds=").append(Tweaks.declineAds).append('\n');
         out.append("calls: tabLists=").append(tabLists).append(" (").append(lastTabs).append(") openings=")
                 .append(openings).append(" (").append(lastOpening).append(") liveSpans=").append(liveSpans)
                 .append(" (last ").append(lastSpan).append(") largeCards=").append(largeCards)
-                .append(" sidebarAnswers=").append(sidebarAnswers).append('\n');
+                .append(" sidebarAnswers=").append(sidebarAnswers).append(" adDeclines=").append(adDeclines).append('\n');
         out.append("feature errors: ").append(errors());
         out.append("last crash: ").append(lastCrash(activity)).append('\n');
         int[] lines = {0};

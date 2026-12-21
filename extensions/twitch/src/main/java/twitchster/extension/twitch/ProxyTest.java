@@ -66,13 +66,6 @@ final class ProxyTest {
             {"Luminous Europe", "https://eu.luminous.dev/live/{channel}" + QUERY},
             {"Luminous Europe 2", "https://eu2.luminous.dev/live/{channel}" + QUERY},
             {"PerfProd Asia", "https://lb-as.cdn-perfprod.com/live/{channel}" + QUERY},
-            {"PerfProd Europe", "https://lb-eu.cdn-perfprod.com/live/{channel}" + QUERY},
-            {"PerfProd Europe 2", "https://lb-eu2.cdn-perfprod.com/live/{channel}" + QUERY},
-            {"PerfProd Europe 3", "https://lb-eu3.cdn-perfprod.com/live/{channel}" + QUERY},
-            {"PerfProd Europe 4", "https://lb-eu4.cdn-perfprod.com/live/{channel}" + QUERY},
-            {"PerfProd Europe 5", "https://lb-eu5.cdn-perfprod.com/live/{channel}" + QUERY},
-            {"PerfProd North America", "https://lb-na.cdn-perfprod.com/live/{channel}" + QUERY},
-            {"PerfProd South America", "https://lb-sa.cdn-perfprod.com/live/{channel}" + QUERY},
     };
     /** Twitch's public web client, as the web player and ViolaTV use for this request. */
     private static final String CLIENT_ID = "kimne78kx3ncx6brgo4mv6wki5h1ko";
@@ -168,7 +161,7 @@ final class ProxyTest {
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(list);
         new AlertDialog.Builder(activity, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle("Test ad-free proxies")
+                .setTitle("Test for ads")
                 .setView(scroll)
                 .setPositiveButton("Close", null)
                 .show();

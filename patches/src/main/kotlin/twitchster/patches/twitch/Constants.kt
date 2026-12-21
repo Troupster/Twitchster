@@ -9,6 +9,7 @@ internal object Constants {
     const val TWEAKS = "Ltwitchster/extension/twitch/Tweaks;"
     const val ORIENTATION = "Ltwitchster/extension/twitch/HomeOrientation;"
     const val HOME_LAYOUT = "Ltwitchster/extension/twitch/HomeLayout;"
+    const val ADS = "Ltwitchster/extension/twitch/Ads;"
 
     /** Declared in AndroidManifest.xml, so the name is not obfuscated. */
     const val APPLICATION = "Ltv/twitch/android/app/consumer/TwitchApplication;"

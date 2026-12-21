@@ -22,6 +22,7 @@ final class Settings {
     static final String HIDE_HEADERS = "hide_headers";
     static final String HIDE_NAV = "hide_nav";
     static final String SORT_VIEWERS = "sort_viewers";
+    static final String DECLINE_ADS = "decline_ads";
     static final String COLUMNS = "columns";
 
     /** Cards across the Following tab in landscape. The list is a grid of 6 units, hence these. */
