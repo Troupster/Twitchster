@@ -33,16 +33,16 @@ public final class PurpleHome {
 
     public static int itemsPerRow(int computed, View grid) {
         try {
-            if (Tweaks.purpleHome && grid != null) {
+            if (Tweaks.purpleHome && grid != null && grid.getId() == Tweaks.id(grid.getContext(), "live_channels_gridview")) {
                 lastAnswer = computed + " for " + (grid.getId() != 0 ? grid.getResources().getResourceEntryName(grid.getId()) : "no id")
                         + " " + grid.getWidth() + "px";
             }
             if (!Tweaks.purpleHome || grid == null || computed != 1) return computed;
             if (grid.getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE) return computed;
             if (grid.getId() == 0 || grid.getId() != Tweaks.id(grid.getContext(), "live_channels_gridview")) return computed;
-            float density = grid.getResources().getDisplayMetrics().density;
-            int width = grid.getWidth() > 0 ? grid.getWidth() : grid.getResources().getDisplayMetrics().widthPixels;
-            int fit = Math.max(1, (int) (width / density / MIN_COLUMN_DP));
+            // Right after a rotation the list still has its portrait width: the screen's new width is used.
+            int widthDp = grid.getResources().getConfiguration().screenWidthDp;
+            int fit = Math.max(1, widthDp / MIN_COLUMN_DP);
             Diagnostics.liveSpans.incrementAndGet();
             int answer = Math.max(1, Math.min(Settings.columns(), fit));
             lastAnswer += " -> " + answer;
