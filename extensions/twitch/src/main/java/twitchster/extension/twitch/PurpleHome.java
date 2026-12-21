@@ -241,12 +241,18 @@ public final class PurpleHome {
 
     private static final int POOL_KEY = 0x7e715c16;
     private static final int POOL_SIZE = 24;
+    /**
+     * Cards that scrolled off keep their content: scrolled back, they show at once instead of
+     * being filled again, which showed the purple placeholder until each preview image loaded.
+     * 60 is more than most Following lists hold.
+     */
+    private static final int OFFSCREEN_CARDS = 60;
 
     /**
      * A list keeps a few card views aside to reuse as rows scroll in: 5 of each kind by default,
      * and 2 more just off screen. A row of 6 cards needs more than that, so each new row built a
      * card from scratch, a short stall at the start of a drag. The Following list keeps room for
-     * several rows: 24 of each kind of card it has shown, and 12 just off screen.
+     * several rows: 24 of each kind of card it has shown, and up to 60 off screen with their content kept.
      */
     private static void roomyPool(View list) {
         if (list == null || !(list instanceof ViewGroup)) return;
@@ -259,7 +265,7 @@ public final class PurpleHome {
                 list.setTag(POOL_KEY, done);
                 for (java.lang.reflect.Method method : type.getMethods()) {
                     if (method.getName().equals("setItemViewCacheSize") && method.getParameterTypes().length == 1) {
-                        method.invoke(list, 12);
+                        method.invoke(list, OFFSCREEN_CARDS);
                         break;
                     }
                 }
