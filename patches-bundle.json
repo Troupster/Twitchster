@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T03:53:32",
-  "description": "## [1.12.0](https://github.com/Troupster/Twitchster/compare/v1.11.2...v1.12.0) (2026-12-21)\n\n### ✨ New Features\n\n* Add ad-free proxy tester to Twitchster's settings ([23ccb65](https://github.com/Troupster/Twitchster/commit/23ccb654ac5abde9908a51fead8c4c5e3d16888a))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.12.0/patches-1.12.0.mpp",
+  "created_at": "2026-12-21T04:08:04",
+  "description": "## [1.13.0](https://github.com/Troupster/Twitchster/compare/v1.12.0...v1.13.0) (2026-12-21)\n\n### ✨ New Features\n\n* Proxy tester also tries Twitch as several player types, with PurpleTV's user agent ([9857e25](https://github.com/Troupster/Twitchster/commit/9857e25d4a9ab7162f349f919c57d655255418f8))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.13.0/patches-1.13.0.mpp",
   "signature_download_url": "",
-  "version": "1.12.0"
+  "version": "1.13.0"
 }
