@@ -140,6 +140,19 @@ final class Diagnostics {
             }
         }
         out.append("immersive: ").append(Cutout.state).append('\n');
+        View decorView = activity.getWindow().getDecorView();
+        if (decorView instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) decorView;
+            out.append("window parts:");
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                String name = child.getId() != View.NO_ID ? child.getResources().getResourceEntryName(child.getId()) : child.getClass().getSimpleName();
+                out.append(" | ").append(name).append(' ').append(child.getLeft()).append(',').append(child.getTop())
+                        .append(' ').append(child.getWidth()).append('x').append(child.getHeight())
+                        .append(" vis=").append(child.getVisibility()).append(" alpha=").append(child.getAlpha());
+            }
+            out.append(" | decor pad ").append(decorView.getPaddingLeft()).append('/').append(decorView.getPaddingRight()).append('\n');
+        }
         out.append("last stream request: ").append(Ads.describeLastStream());
         out.append("feature errors: ").append(errors());
         out.append("last crash: ").append(lastCrash(activity)).append('\n');

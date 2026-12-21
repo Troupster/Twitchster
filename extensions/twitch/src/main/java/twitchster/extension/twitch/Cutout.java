@@ -58,8 +58,9 @@ final class Cutout {
         for (int id : new int[]{android.R.id.statusBarBackground, android.R.id.navigationBarBackground}) {
             View strip = decor.findViewById(id);
             if (strip == null) continue;
-            int wanted = hide ? View.INVISIBLE : View.VISIBLE;
-            if (strip.getVisibility() != wanted) strip.setVisibility(wanted);
+            // The window sets these strips' visibility again by itself, but not their alpha.
+            float alpha = hide ? 0f : 1f;
+            if (strip.getAlpha() != alpha) strip.setAlpha(alpha);
         }
     }
 
@@ -116,7 +117,7 @@ final class Cutout {
         Object saved = decor.getTag(MODE_KEY);
         // Older Twitch (PurpleTV) does not keep its screens clear of the camera by itself, so there
         // the window reaches into the strip only while the player fills the screen.
-        boolean reach = landscape && (!Tweaks.purpleHome || filling);
+        boolean reach = landscape;
         if (reach && params.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS) {
             if (saved == null) decor.setTag(MODE_KEY, params.layoutInDisplayCutoutMode);
             params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
@@ -180,7 +181,7 @@ final class Cutout {
                 Insets cutout = insets.getInsets(WindowInsets.Type.displayCutout());
                 // Current Twitch's home lays itself out around the camera; older Twitch (PurpleTV) is
                 // given the strip only while its player fills the screen.
-                boolean older = Tweaks.purpleHome;
+                boolean older = false;
                 if (Settings.on(Settings.FULL_WIDTH) && (!older || playerFilling) && (cutout.left != 0 || cutout.right != 0)) {
                     result = new WindowInsets.Builder(insets)
                             .setInsets(WindowInsets.Type.displayCutout(), Insets.of(0, cutout.top, 0, cutout.bottom))
