@@ -43,7 +43,9 @@ final class SideBars extends Drawable {
             int[] limit = insets();
             int id = Tweaks.id(activity, "draggable_container");
             View container = id != 0 ? decor.findViewById(id) : null;
-            if (container != null && container.isShown() && container.getWidth() > 0) {
+            if (container != null && container.isShown() && container.getWidth() > 0 && !playerFills()) {
+                // A mini player in the corner (PurpleTV) is not fullscreen video: no bars.
+            } else if (container != null && container.isShown() && container.getWidth() > 0) {
                 container.getLocationInWindow(location);
                 newLeft = Math.min(location[0] + container.getPaddingLeft(), limit[0]);
                 newRight = Math.min(width - location[0] - container.getWidth() + container.getPaddingRight(), limit[1]);
