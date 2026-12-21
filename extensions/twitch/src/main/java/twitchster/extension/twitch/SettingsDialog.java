@@ -67,6 +67,8 @@ final class SettingsDialog {
                 "In landscape, a swipe down from the top edge is not passed to the player's gestures.", dp);
 
         header(activity, list, "Ads", dp);
+        row(activity, list, Tweaks.exoBackend, Settings.EXO_BACKEND, "Ask for streams as PurpleTV's Exo player",
+                "The stream request names PurpleTV's Exo player instead of Twitch's. Turn off if streams stop loading.", dp);
         row(activity, list, Tweaks.declineAds, Settings.DECLINE_ADS, "Decline ad breaks like PurpleTV",
                 "When a stream wants an ad break, the app doesn't ask Twitch for one, as PurpleTV's ad blocker does.", dp);
         Button proxies = new Button(activity);

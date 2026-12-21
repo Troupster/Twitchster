@@ -35,6 +35,7 @@ public final class Tweaks {
     static volatile boolean compactHome;
     static volatile boolean sortViewers;
     static volatile boolean declineAds;
+    static volatile boolean exoBackend;
 
     /** The Twitch activity on screen, for code that is called without one. */
     static volatile java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
@@ -104,6 +105,11 @@ public final class Tweaks {
     /** Injection point. */
     public static void enableSortViewers() {
         sortViewers = true;
+    }
+
+    /** Injection point. */
+    public static void enableExoBackend() {
+        exoBackend = true;
     }
 
     /** Injection point. */

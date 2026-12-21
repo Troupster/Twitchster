@@ -54,6 +54,9 @@ final class ProxyTest {
             {"Twitch, web player (baseline)", "twitch:web:site:"},
             {"This app's own last stream request, replayed", "app:full"},
             {"This app's last request, token only", "app:plain"},
+            {"PurpleTV with its Exo player, signed in as you", "twitch:android:mobile_player:" + OKHTTP + ":18.2.0:me:Exo2"},
+            {"PurpleTV with its Exo player, signed out", "twitch:android:mobile_player:" + OKHTTP + ":18.2.0::Exo2"},
+            {"This app asking as the Exo player, signed in as you", "twitch:android:mobile_player::32.5.0:me:Exo2"},
             {"PurpleTV's app identity (Twitch 18.2.0), signed out", "twitch:android:mobile_player:" + OKHTTP + ":18.2.0:"},
             {"PurpleTV's app identity (Twitch 18.2.0), signed in as you", "twitch:android:mobile_player:" + OKHTTP + ":18.2.0:me"},
             {"This app's identity (Twitch 32.5.0), signed in as you", "twitch:android:mobile_player::32.5.0:me"},
@@ -191,7 +194,8 @@ final class ProxyTest {
                 masterUrl = replay(recorded, address.equals("app:plain"));
                 says = decision(android.net.Uri.parse(recorded).getQueryParameter("token"));
             } else if (address.startsWith(DIRECT)) {
-                String[] parts = (address + "::").split(":", -1);
+                String[] parts = (address + ":::").split(":", -1);
+                String backend = parts[6].isEmpty() ? null : parts[6];
                 String version = parts[4].isEmpty() ? null : parts[4];
                 String login = null;
                 if ("me".equals(parts[5])) {
@@ -199,7 +203,7 @@ final class ProxyTest {
                     if (login == null) return new Result("skipped: couldn't find your sign-in in this app", 0xFFADADB8);
                 }
                 String[] decision = new String[1];
-                masterUrl = usher(channel, parts[1], parts[2], version, login, decision);
+                masterUrl = usher(channel, parts[1], parts[2], version, login, backend, decision);
                 agent = parts[3].isEmpty() ? null : parts[3];
                 says = decision[0];
             } else {
@@ -245,10 +249,10 @@ final class ProxyTest {
 
     /** Twitch's own playlist address for an anonymous viewer of [platform] and [playerType]. */
     private static String usher(String channel, String platform, String playerType, String version, String login,
-                                String[] decision) throws Exception {
+                                String backend, String[] decision) throws Exception {
         String graph = "{ streamPlaybackAccessToken(channelName: " + org.json.JSONObject.quote(channel)
                 + ", params: {platform: " + org.json.JSONObject.quote(platform)
-                + ", playerBackend: \"mediaplayer\", playerType: " + org.json.JSONObject.quote(playerType)
+                + (backend != null ? "" : ", playerBackend: \"mediaplayer\"") + ", playerType: " + org.json.JSONObject.quote(playerType)
                 + "}) { value signature } }";
         String query = new org.json.JSONObject().put("query", graph).toString();
         boolean android = "android".equals(platform);
@@ -274,7 +278,7 @@ final class ProxyTest {
         if (token == null) throw new IllegalStateException("channel is not live or does not exist");
         decision[0] = decision(token.getString("value"));
         return "https://usher.ttvnw.net/api/channel/hls/" + channel + ".m3u8"
-                + "?allow_source=true&allow_audio_only=true&fast_bread=true&player_backend=mediaplayer"
+                + "?allow_source=true&allow_audio_only=true&fast_bread=true&player_backend=" + (backend != null ? backend : "mediaplayer")
                 + "&playlist_include_framerate=true&p=" + new Random().nextInt(9_999_999)
                 + "&sig=" + java.net.URLEncoder.encode(token.getString("signature"), "UTF-8")
                 + "&token=" + java.net.URLEncoder.encode(token.getString("value"), "UTF-8");

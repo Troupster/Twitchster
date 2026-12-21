@@ -54,6 +54,15 @@ public final class Ads {
         }
     }
 
+    /**
+     * Injection point: the player name the app puts in its stream request ("player_backend").
+     * PurpleTV with its Exo player sends "Exo2"; this sends the same while the setting is on.
+     */
+    public static String playerBackend(String original) {
+        if (!Settings.on(Settings.EXO_BACKEND)) return original;
+        return "Exo2";
+    }
+
     /** Injection point: before the app reads Twitch's ad context answer. True: treat it as no ad context. */
     public static boolean declineAdContext() {
         if (!Settings.on(Settings.DECLINE_ADS)) return false;
