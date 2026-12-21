@@ -52,6 +52,8 @@ final class ProxyTest {
     /** {name, address with {channel}}. */
     private static final String[][] SERVERS = {
             {"Twitch, web player (baseline)", "twitch:web:site:"},
+            {"This app's own last stream request, replayed", "app:full"},
+            {"This app's last request, token only", "app:plain"},
             {"PurpleTV's app identity (Twitch 18.2.0), signed out", "twitch:android:mobile_player:" + OKHTTP + ":18.2.0:"},
             {"PurpleTV's app identity (Twitch 18.2.0), signed in as you", "twitch:android:mobile_player:" + OKHTTP + ":18.2.0:me"},
             {"This app's identity (Twitch 32.5.0), signed in as you", "twitch:android:mobile_player::32.5.0:me"},
@@ -129,7 +131,7 @@ final class ProxyTest {
                 TextView row = text(activity, SERVERS[i][0] + "\n   waiting", 14, Color.WHITE);
                 row.setPadding(0, (int) (10 * dp), 0, 0);
                 String address = SERVERS[i][1];
-                if (address.startsWith(DIRECT)) {
+                if (address.startsWith(DIRECT) || address.startsWith("app:")) {
                     row.setOnClickListener(r -> Toast.makeText(activity,
                             "Not a proxy: a way of asking Twitch, which needs a patch", Toast.LENGTH_SHORT).show());
                 } else {
@@ -183,7 +185,12 @@ final class ProxyTest {
             String masterUrl;
             String agent = null;
             String says = "";
-            if (address.startsWith(DIRECT)) {
+            if (address.startsWith("app:")) {
+                String recorded = Ads.lastStream;
+                if (recorded == null) return new Result("skipped: open a stream in this app first", 0xFFADADB8);
+                masterUrl = replay(recorded, address.equals("app:plain"));
+                says = decision(android.net.Uri.parse(recorded).getQueryParameter("token"));
+            } else if (address.startsWith(DIRECT)) {
                 String[] parts = (address + "::").split(":", -1);
                 String version = parts[4].isEmpty() ? null : parts[4];
                 String login = null;
@@ -271,6 +278,25 @@ final class ProxyTest {
                 + "&playlist_include_framerate=true&p=" + new Random().nextInt(9_999_999)
                 + "&sig=" + java.net.URLEncoder.encode(token.getString("signature"), "UTF-8")
                 + "&token=" + java.net.URLEncoder.encode(token.getString("value"), "UTF-8");
+    }
+
+    /**
+     * The app's own recorded stream address, asked again as a new viewing session. With [plain],
+     * only the token and the basic settings are kept, without the app's extra ones.
+     */
+    private static String replay(String recorded, boolean plain) {
+        android.net.Uri uri = android.net.Uri.parse(recorded);
+        android.net.Uri.Builder builder = uri.buildUpon().clearQuery();
+        java.util.Set<String> basic = new java.util.HashSet<>(java.util.Arrays.asList(
+                "token", "sig", "allow_source", "allow_audio_only", "fast_bread", "player_backend"));
+        for (String name : uri.getQueryParameterNames()) {
+            if (name.equals("cache_buster") || name.equals("p") || name.equals("play_session_id")) continue;
+            if (plain && !basic.contains(name)) continue;
+            for (String value : uri.getQueryParameters(name)) builder.appendQueryParameter(name, value);
+        }
+        builder.appendQueryParameter("p", String.valueOf(new Random().nextInt(9_999_999)));
+        if (!plain) builder.appendQueryParameter("play_session_id", java.util.UUID.randomUUID().toString().replace("-", ""));
+        return builder.build().toString();
     }
 
     /** What Twitch's stream token says about ads for this viewer, such as ", token: show_ads, server_ads". */

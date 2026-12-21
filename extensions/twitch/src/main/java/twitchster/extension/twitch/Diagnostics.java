@@ -115,6 +115,7 @@ final class Diagnostics {
                 .append(openings).append(" (").append(lastOpening).append(") liveSpans=").append(liveSpans)
                 .append(" (last ").append(lastSpan).append(") largeCards=").append(largeCards)
                 .append(" sidebarAnswers=").append(sidebarAnswers).append(" adDeclines=").append(adDeclines).append('\n');
+        out.append("last stream request: ").append(Ads.describeLastStream());
         out.append("feature errors: ").append(errors());
         out.append("last crash: ").append(lastCrash(activity)).append('\n');
         int[] lines = {0};

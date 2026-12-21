@@ -39,7 +39,7 @@ val declineAdBreaksPatch = patch(
 ) {
     compatibleWith(TWITCH_CHECKED)
 
-    dependsOn(applicationHookPatch)
+    dependsOn(applicationHookPatch, recordStreamRequestPatch)
 
     execute {
         val owners = mutableListOf<String>()
