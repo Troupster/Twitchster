@@ -1,3 +1,9 @@
+## [1.26.5](https://github.com/Troupster/Twitchster/compare/v1.26.4...v1.26.5) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's Following list keeps enough spare cards for rows of 6, so drags start smoothly ([c148bab](https://github.com/Troupster/Twitchster/commit/c148bab964bdd86b7132681d6e0ab61217e0538c))
+
 ## [1.26.4](https://github.com/Troupster/Twitchster/compare/v1.26.3...v1.26.4) (2026-12-21)
 
 ### 🐛 Bug Fixes
