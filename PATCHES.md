@@ -1,6 +1,21 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.19.0** (`main`) · **16 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.20.0** (`main`) · **22 patches** across **2 apps** · back to [README](README.md)
+
+---
+
+## PurpleTV (tv.orange)
+
+**Supported versions:** `18.2.0`
+
+| Patch | Details |
+|---|---|
+| **Black fullscreen side bars** | Paints the strip beside the landscape player (next to the camera cutout) black instead of gray. |
+| **Hide chat mode popup** | Hides the "Changed to ... / Next Mode" popup shown when the landscape chat mode changes. |
+| **Hide content warnings** | Hides the "intended for certain audiences" label over the player and passes the warning screen shown before such a stream. Twitch's age verification is not affected. |
+| **Home screen in landscape** | Lets the home screen (browsing, following, mini player) turn to landscape with the system's auto-rotate instead of being locked to portrait. |
+| **Keep top edge swipes for the system** | In landscape, swiping down from the top edge to open the notifications no longer also changes the volume or brightness when a swipe gesture patch is in use. |
+| **Use full width in landscape** | Lets the landscape player and chat use the empty strip beside the camera cutout, so no space is wasted. The camera then sits over the edge of the picture. Android 11 and newer. |
 
 ---
 

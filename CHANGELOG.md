@@ -1,3 +1,9 @@
+## [1.20.0](https://github.com/Troupster/Twitchster/compare/v1.19.0...v1.20.0) (2026-12-21)
+
+### ✨ New Features
+
+* Player-screen patches can also patch PurpleTV 2.4_r2 ([6c7aa3a](https://github.com/Troupster/Twitchster/commit/6c7aa3abcb7d7152a3f0f64119f5bc79faac01c3))
+
 ## [1.19.0](https://github.com/Troupster/Twitchster/compare/v1.18.0...v1.19.0) (2026-12-21)
 
 ### ✨ New Features

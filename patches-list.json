@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "patches": [
     {
       "name": "Ask for streams as the Exo player",
@@ -85,6 +85,31 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "tv.orange",
+          "name": "PurpleTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.2.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "PurpleTV 2.4_r2. Not yet confirmed on a device."
             },
             {
               "version": null,
@@ -258,6 +283,31 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "tv.orange",
+          "name": "PurpleTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.2.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "PurpleTV 2.4_r2. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -311,6 +361,31 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "tv.orange",
+          "name": "PurpleTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.2.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "PurpleTV 2.4_r2. Not yet confirmed on a device."
             },
             {
               "version": null,
@@ -416,6 +491,31 @@
               "description": null
             }
           ]
+        },
+        {
+          "packageName": "tv.orange",
+          "name": "PurpleTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.2.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "PurpleTV 2.4_r2. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
         }
       ],
       "options": []
@@ -469,6 +569,31 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "tv.orange",
+          "name": "PurpleTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.2.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "PurpleTV 2.4_r2. Not yet confirmed on a device."
             },
             {
               "version": null,
@@ -667,6 +792,31 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "tv.orange",
+          "name": "PurpleTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.2.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "PurpleTV 2.4_r2. Not yet confirmed on a device."
             },
             {
               "version": null,
