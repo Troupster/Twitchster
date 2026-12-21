@@ -1,3 +1,9 @@
+## [1.23.0](https://github.com/Troupster/Twitchster/compare/v1.22.14...v1.23.0) (2026-12-21)
+
+### ✨ New Features
+
+* PurpleTV's landscape Following titles are compact and cards fit 6 across, so two rows show ([6e2cf5b](https://github.com/Troupster/Twitchster/commit/6e2cf5bf2eda8c1a4c22ae7dc2d6a5e00f474264))
+
 ## [1.22.14](https://github.com/Troupster/Twitchster/compare/v1.22.13...v1.22.14) (2026-12-21)
 
 ### 🐛 Bug Fixes
