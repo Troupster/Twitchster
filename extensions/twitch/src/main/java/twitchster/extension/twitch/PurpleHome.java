@@ -191,9 +191,12 @@ public final class PurpleHome {
      * current Twitch). Without an item animator the cards are simply redrawn.
      */
     private static void calm(View list) {
-        if (list == null || list.getTag(CALM_KEY) != null) return;
-        list.setTag(CALM_KEY, Boolean.TRUE);
+        if (list == null) return;
+        // Checked every pass, not once: PurpleTV gives the list its animator again when it sets
+        // the list up anew (on returning to the tab, or rotating), and the blink comes back.
         try {
+            java.lang.reflect.Method get = list.getClass().getMethod("getItemAnimator");
+            if (get.invoke(list) == null) return;
             for (java.lang.reflect.Method method : list.getClass().getMethods()) {
                 if (method.getName().equals("setItemAnimator") && method.getParameterTypes().length == 1) {
                     method.invoke(list, (Object) null);
