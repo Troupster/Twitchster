@@ -1,3 +1,9 @@
+## [1.22.5](https://github.com/Troupster/Twitchster/compare/v1.22.4...v1.22.5) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV menu's Profile finds the view that takes the tap; columns also for the tablet layout's cards ([0e8d505](https://github.com/Troupster/Twitchster/commit/0e8d505de902f59855919bf02a8419e257bf4854))
+
 ## [1.22.4](https://github.com/Troupster/Twitchster/compare/v1.22.3...v1.22.4) (2026-12-21)
 
 ### 🐛 Bug Fixes
