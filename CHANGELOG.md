@@ -1,3 +1,9 @@
+## [1.14.0](https://github.com/Troupster/Twitchster/compare/v1.13.0...v1.14.0) (2026-12-21)
+
+### ✨ New Features
+
+* Proxy tester asks Twitch with PurpleTV's app identity and as the signed-in user, and shows the stream token's ad flags ([d02f821](https://github.com/Troupster/Twitchster/commit/d02f8216a4ab735bca0c81436d48b5afd3ec913d))
+
 ## [1.13.0](https://github.com/Troupster/Twitchster/compare/v1.12.0...v1.13.0) (2026-12-21)
 
 ### ✨ New Features
