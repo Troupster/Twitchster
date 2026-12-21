@@ -1,3 +1,9 @@
+## [1.22.12](https://github.com/Troupster/Twitchster/compare/v1.22.11...v1.22.12) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's live channel list keeps clear of the black camera strip in landscape, so every card shows in full ([c5046ff](https://github.com/Troupster/Twitchster/commit/c5046ffbbb66946ca69a2b9d014fc5568ce9dff1))
+
 ## [1.22.11](https://github.com/Troupster/Twitchster/compare/v1.22.10...v1.22.11) (2026-12-21)
 
 ### 🐛 Bug Fixes
