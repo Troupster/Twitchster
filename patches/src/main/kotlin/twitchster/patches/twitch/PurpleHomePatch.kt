@@ -89,6 +89,28 @@ val purpleHomePatch = patch(
                 ExternalLabel("twitchster_previews", configure.getInstruction(take)),
             )
         }
+        // Scrolling near the end of the Following list asks for more (requestMoreContent) without
+        // checking whether there is more, and each answer fills the whole list again: every card
+        // flashes. With rows of 6 the list is short, so nearly every drag asked. It now asks only
+        // while its fetcher has more to fetch; the first load still fetches every page.
+        mutableClassDefByOrNull("Ltv/twitch/android/feature/followed/FollowedListPresenter;")?.let { presenter ->
+            val request = presenter.methods.firstOrNull { it.name == "requestMoreContent" && it.implementation != null }
+                ?: throw PatchException("The Following page no longer asks for more as expected")
+            val fetcherField = presenter.fields.firstOrNull { it.name == "followedContentFetcher" }
+                ?: throw PatchException("The Following page's fetcher is no longer found")
+            val self = request.implementation!!.registerCount - 1
+            request.addInstructionsWithLabels(
+                0,
+                """
+                    iget-object v0, v$self, ${presenter.type}->followedContentFetcher:${fetcherField.type}
+                    invoke-virtual {v0}, ${fetcherField.type}->hasMoreToFetch()Z
+                    move-result v0
+                    if-nez v0, :twitchster_more
+                    return-void
+                """,
+                ExternalLabel("twitchster_more", request.getInstruction(0)),
+            )
+        }
         // For the report: how often the Following page fills its list and asks for more.
         mutableClassDefByOrNull("Ltv/twitch/android/feature/followed/FollowedListPresenter;")?.let { presenter ->
             presenter.methods.firstOrNull { it.name == "bindContent" && it.implementation != null }
