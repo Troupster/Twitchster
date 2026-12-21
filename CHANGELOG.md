@@ -1,3 +1,9 @@
+## [1.26.0](https://github.com/Troupster/Twitchster/compare/v1.25.2...v1.26.0) (2026-12-21)
+
+### ✨ New Features
+
+* A saved quality the stream lacks plays the highest quality below it instead of Auto; only the top section title is made compact, so the list no longer jumps as sections arrive ([e4af1ab](https://github.com/Troupster/Twitchster/commit/e4af1ab2f7ca5d5df532cde4f57b6a41e8ce6b99))
+
 ## [1.25.2](https://github.com/Troupster/Twitchster/compare/v1.25.1...v1.25.2) (2026-12-21)
 
 ### 🐛 Bug Fixes

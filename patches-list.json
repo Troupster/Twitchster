@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.25.2",
+  "version": "1.26.0",
   "patches": [
     {
       "name": "Ask for streams as the Exo player",
@@ -745,7 +745,7 @@
     },
     {
       "name": "Separate quality for Wi-Fi and mobile data",
-      "description": "The stream quality you pick is remembered separately on Wi-Fi and on mobile data.",
+      "description": "The stream quality you pick is remembered separately on Wi-Fi and on mobile data. When a stream does not have it, the highest quality below it is used instead of Auto.",
       "default": true,
       "category": null,
       "compatiblePackages": [
