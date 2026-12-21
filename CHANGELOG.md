@@ -1,3 +1,9 @@
+## [1.12.0](https://github.com/Troupster/Twitchster/compare/v1.11.2...v1.12.0) (2026-12-21)
+
+### ✨ New Features
+
+* Add ad-free proxy tester to Twitchster's settings ([23ccb65](https://github.com/Troupster/Twitchster/commit/23ccb654ac5abde9908a51fead8c4c5e3d16888a))
+
 ## [1.11.2](https://github.com/Troupster/Twitchster/compare/v1.11.1...v1.11.2) (2026-12-20)
 
 ### 🐛 Bug Fixes
