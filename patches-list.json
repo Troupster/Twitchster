@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "patches": [
     {
       "name": "Ask for streams as the Exo player",
@@ -781,6 +781,93 @@
       "name": "Use full width in landscape",
       "description": "Lets the landscape player and chat use the empty strip beside the camera cutout, so no space is wasted. The camera then sits over the edge of the picture. Android 11 and newer.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "tv.twitch.android.app",
+          "name": "Twitch",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "32.5.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": "32.4.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": "32.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Confirmed on a Pixel with Android 17."
+            },
+            {
+              "version": "31.9.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": "30.7.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "The patches use no version-specific code. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        },
+        {
+          "packageName": "tv.orange",
+          "name": "PurpleTV",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#9146FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "18.2.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "PurpleTV 2.4_r2. Not yet confirmed on a device."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Volume and brightness swipes",
+      "description": "In landscape, drag up or down on the left third of the player for brightness and the right third for volume, as in ViolaTV. Leave it off where ViolaTV's swipes are already on.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

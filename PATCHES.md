@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.21.0** (`main`) · **23 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.22.0** (`main`) · **25 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -17,6 +17,7 @@
 | **Home screen in landscape** | Lets the home screen (browsing, following, mini player) turn to landscape with the system's auto-rotate instead of being locked to portrait. |
 | **Keep top edge swipes for the system** | In landscape, swiping down from the top edge to open the notifications no longer also changes the volume or brightness when a swipe gesture patch is in use. |
 | **Use full width in landscape** | Lets the landscape player and chat use the empty strip beside the camera cutout, so no space is wasted. The camera then sits over the edge of the picture. Android 11 and newer. |
+| **Volume and brightness swipes** | In landscape, drag up or down on the left third of the player for brightness and the right third for volume, as in ViolaTV. Leave it off where ViolaTV's swipes are already on. |
 
 ---
 
@@ -41,6 +42,7 @@
 | **Remove Live tab** | Removes the Live tab from the top of Home and opens Home on Following instead. If another patch bundle has its own Live tab option, use only one of the two. |
 | **Sort Following by viewers** | The Following tab lists live channels with the most viewers first every time Twitch starts, instead of Twitch's recommended order. |
 | **Use full width in landscape** | Lets the landscape player and chat use the empty strip beside the camera cutout, so no space is wasted. The camera then sits over the edge of the picture. Android 11 and newer. |
+| **Volume and brightness swipes** | In landscape, drag up or down on the left third of the player for brightness and the right third for volume, as in ViolaTV. Leave it off where ViolaTV's swipes are already on. |
 | **Watch streams signed out** | Asks Twitch for the stream itself without your login, as PurpleTV's old app does. Chat, follows and the rest of the app stay signed in. |
 
 ---

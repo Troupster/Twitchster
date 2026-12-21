@@ -1,3 +1,9 @@
+## [1.22.0](https://github.com/Troupster/Twitchster/compare/v1.21.0...v1.22.0) (2026-12-21)
+
+### ✨ New Features
+
+* Volume and brightness swipes on the landscape player, after ViolaTV's, for Twitch and PurpleTV ([8e0c305](https://github.com/Troupster/Twitchster/commit/8e0c305e9ee89eae2731e4f64c312b73e2b0324e))
+
 ## [1.21.0](https://github.com/Troupster/Twitchster/compare/v1.20.0...v1.21.0) (2026-12-21)
 
 ### ✨ New Features
