@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T07:40:27",
-  "description": "## [1.22.6](https://github.com/Troupster/Twitchster/compare/v1.22.5...v1.22.6) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* Bars kept hidden with a half-second check, also on PurpleTV's compact landscape home; report shows the bars' state and the home list's padding ([e1f90e0](https://github.com/Troupster/Twitchster/commit/e1f90e0d04904358cd6997c20c200a65df237ff7))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.6/patches-1.22.6.mpp",
+  "created_at": "2026-12-21T07:44:37",
+  "description": "## [1.22.7](https://github.com/Troupster/Twitchster/compare/v1.22.6...v1.22.7) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* No gray strip over chat where the hidden status bar was ([6d3f434](https://github.com/Troupster/Twitchster/commit/6d3f4347c37bb3c2d2d914e259207a1917bbc961))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.7/patches-1.22.7.mpp",
   "signature_download_url": "",
-  "version": "1.22.6"
+  "version": "1.22.7"
 }
