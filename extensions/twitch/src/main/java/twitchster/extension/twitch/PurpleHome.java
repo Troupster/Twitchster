@@ -58,6 +58,7 @@ public final class PurpleHome {
     static void pass(Activity activity, View decor) {
         boolean landscape = activity.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         stories(activity, decor, landscape && Settings.on(Settings.HIDE_HEADERS));
+        clearCamera(activity, decor, landscape);
         pinnedStrip(activity, decor);
         chrome(activity, decor, landscape && Settings.on(Settings.HIDE_NAV));
     }
@@ -82,6 +83,29 @@ public final class PurpleHome {
             }
             if (stories) flatten(child, hide);
         }
+    }
+
+    /**
+     * On the home screen in landscape, the strip beside the camera shows black over whatever the
+     * app draws there, so the live channel list keeps that much room on that side and every card
+     * shows in full. The strip's size comes from the window's cutout insets.
+     */
+    private static void clearCamera(Activity activity, View decor, boolean landscape) {
+        View grid = find(activity, decor, "live_channels_gridview");
+        if (grid == null) return;
+        int left = 0, right = 0;
+        if (landscape && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            android.view.WindowInsets insets = decor.getRootWindowInsets();
+            if (insets != null) {
+                android.graphics.Insets cutout = insets.getInsetsIgnoringVisibility(android.view.WindowInsets.Type.displayCutout());
+                left = cutout.left;
+                right = cutout.right;
+            }
+        }
+        if (grid.getPaddingLeft() != left || grid.getPaddingRight() != right) {
+            grid.setPadding(left, grid.getPaddingTop(), right, grid.getPaddingBottom());
+        }
+        if (grid instanceof ViewGroup && ((ViewGroup) grid).getClipToPadding()) ((ViewGroup) grid).setClipToPadding(false);
     }
 
     /**
