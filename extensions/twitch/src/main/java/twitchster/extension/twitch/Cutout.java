@@ -44,6 +44,29 @@ final class Cutout {
     }
 
     private static final int HIDDEN_KEY = 0x7e715c08;
+    static volatile String state = "never ran";
+    private static int hides;
+    private static final int WATCH_KEY = 0x7e715c0d;
+
+    /**
+     * While the bars should be hidden, a check every half second hides them again: showing the
+     * bars does not always lay the window out again, so the layout pass alone can miss it.
+     */
+    private static void watch(Activity activity, View decor) {
+        if (decor.getTag(WATCH_KEY) != null) return;
+        decor.setTag(WATCH_KEY, Boolean.TRUE);
+        decor.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                decor.setTag(WATCH_KEY, null);
+                try {
+                    if (activity.isFinishing() || !decor.isAttachedToWindow()) return;
+                    immersive(activity, decor);
+                } catch (Throwable ignored) {
+                }
+            }
+        }, 500);
+    }
     private static final int MODE_KEY = 0x7e715c0a;
     private static final int FLAG_KEY = 0x7e715c0c;
 
@@ -65,6 +88,9 @@ final class Cutout {
                 && view.getHeight() >= decor.getHeight() * 0.7f) {
             player = true;
         }
+        boolean filling = player;
+        // PurpleTV's compact landscape home uses the whole screen as well.
+        if (landscape && Tweaks.purpleHome && Settings.on(Settings.HIDE_NAV)) player = true;
         // The window itself must reach into the camera strip in landscape; portrait keeps the app's own setting.
         WindowManager.LayoutParams params = window.getAttributes();
         Object saved = decor.getTag(MODE_KEY);
@@ -82,7 +108,15 @@ final class Cutout {
         if (controller == null) return;
         // The app may show the bars again by itself; while the player fills the screen they go each time.
         WindowInsets now = decor.getRootWindowInsets();
-        if (player && hidden && now != null && now.isVisible(WindowInsets.Type.statusBars())) hidden = false;
+        boolean barShown = now != null && now.isVisible(WindowInsets.Type.statusBars());
+        if (player && hidden && barShown) hidden = false;
+        if (player && !hidden) hides++;
+        state = "landscape=" + landscape + " player=" + filling + " (" + (view == null ? "none" : view.getWidth() + "x" + view.getHeight())
+                + " of " + decor.getWidth() + "x" + decor.getHeight() + ") wantHidden=" + player + " statusShown=" + barShown
+                + " fullscreenFlag=" + ((window.getAttributes().flags & WindowManager.LayoutParams.FLAG_FULLSCREEN) != 0)
+                + " cutoutMode=" + params.layoutInDisplayCutoutMode + " hides=" + hides
+                + " insets=" + (now == null ? "-" : now.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()));
+        if (player) watch(activity, decor);
         // Older Twitch (PurpleTV) keeps the status bar with the window's own flags, which the
         // insets controller does not override: the legacy fullscreen flags are set as well.
         int legacy = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN

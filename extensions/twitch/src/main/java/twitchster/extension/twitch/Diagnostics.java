@@ -122,11 +122,24 @@ final class Diagnostics {
                 try {
                     Object manager = grid.getClass().getMethod("getLayoutManager").invoke(grid);
                     Object spans = manager != null ? manager.getClass().getMethod("getSpanCount").invoke(manager) : null;
-                    out.append("purple grid spans: ").append(spans).append('\n');
+                    out.append("purple grid spans: ").append(spans).append(" padding ").append(grid.getPaddingLeft())
+                            .append('/').append(grid.getPaddingRight());
+                    int[] at = new int[2];
+                    grid.getLocationOnScreen(at);
+                    out.append(" on screen at ").append(at[0]).append(',').append(at[1]);
+                    for (android.view.ViewParent p = grid.getParent(); p instanceof View; p = p.getParent()) {
+                        View v = (View) p;
+                        if (v.getPaddingLeft() != 0 || v.getPaddingRight() != 0) {
+                            out.append(" | ").append(v.getId() != 0 ? v.getResources().getResourceEntryName(v.getId()) : v.getClass().getSimpleName())
+                                    .append(" pad ").append(v.getPaddingLeft()).append('/').append(v.getPaddingRight());
+                        }
+                    }
+                    out.append('\n');
                 } catch (Throwable ignored) {
                 }
             }
         }
+        out.append("immersive: ").append(Cutout.state).append('\n');
         out.append("last stream request: ").append(Ads.describeLastStream());
         out.append("feature errors: ").append(errors());
         out.append("last crash: ").append(lastCrash(activity)).append('\n');
