@@ -1,3 +1,9 @@
+## [1.22.10](https://github.com/Troupster/Twitchster/compare/v1.22.9...v1.22.10) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's window reaches into the camera strip only while the player fills the screen ([624eea5](https://github.com/Troupster/Twitchster/commit/624eea5b46edde49d4ee210013848457382307a3))
+
 ## [1.22.9](https://github.com/Troupster/Twitchster/compare/v1.22.8...v1.22.9) (2026-12-21)
 
 ### 🐛 Bug Fixes
