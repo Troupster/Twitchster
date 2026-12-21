@@ -1,3 +1,9 @@
+## [1.22.3](https://github.com/Troupster/Twitchster/compare/v1.22.2...v1.22.3) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Landscape player and swipes find the stream player, not the clips row's small player that comes first in PurpleTV ([c6c6edb](https://github.com/Troupster/Twitchster/commit/c6c6edba29f54b5915428506f441541f0e07a482))
+
 ## [1.22.2](https://github.com/Troupster/Twitchster/compare/v1.22.1...v1.22.2) (2026-12-21)
 
 ### 🐛 Bug Fixes
