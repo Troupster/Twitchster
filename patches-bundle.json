@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T07:24:39",
-  "description": "## [1.22.3](https://github.com/Troupster/Twitchster/compare/v1.22.2...v1.22.3) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* Landscape player and swipes find the stream player, not the clips row's small player that comes first in PurpleTV ([c6c6edb](https://github.com/Troupster/Twitchster/commit/c6c6edba29f54b5915428506f441541f0e07a482))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.3/patches-1.22.3.mpp",
+  "created_at": "2026-12-21T07:28:25",
+  "description": "## [1.22.4](https://github.com/Troupster/Twitchster/compare/v1.22.3...v1.22.4) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV columns use the screen's new width right after a rotation ([6128912](https://github.com/Troupster/Twitchster/commit/61289125b30f07a9211f7909634e2dc5b8927bc1))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.4/patches-1.22.4.mpp",
   "signature_download_url": "",
-  "version": "1.22.3"
+  "version": "1.22.4"
 }
