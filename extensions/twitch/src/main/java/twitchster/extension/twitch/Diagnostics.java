@@ -110,11 +110,11 @@ final class Diagnostics {
                 .append(" classic=").append(Tweaks.classicHome).append(" liveTab=").append(Tweaks.removeLiveTab)
                 .append(" sidebar=").append(Tweaks.hideSidebar).append(" cards=").append(Tweaks.largeCards)
                 .append(" columns=").append(Tweaks.liveColumns).append('/').append(Settings.columns())
-                .append(" compact=").append(Tweaks.compactHome).append(" declineAds=").append(Tweaks.declineAds).append(" exo=").append(Tweaks.exoBackend).append('\n');
+                .append(" compact=").append(Tweaks.compactHome).append(" declineAds=").append(Tweaks.declineAds).append(" exo=").append(Tweaks.exoBackend).append(" anonymous=").append(Tweaks.anonymousStream).append('\n');
         out.append("calls: tabLists=").append(tabLists).append(" (").append(lastTabs).append(") openings=")
                 .append(openings).append(" (").append(lastOpening).append(") liveSpans=").append(liveSpans)
                 .append(" (last ").append(lastSpan).append(") largeCards=").append(largeCards)
-                .append(" sidebarAnswers=").append(sidebarAnswers).append(" adDeclines=").append(adDeclines).append('\n');
+                .append(" sidebarAnswers=").append(sidebarAnswers).append(" adDeclines=").append(adDeclines).append(" anonymousTokens=").append(Ads.swaps).append(" (").append(Ads.lastSwap).append(")").append('\n');
         out.append("last stream request: ").append(Ads.describeLastStream());
         out.append("feature errors: ").append(errors());
         out.append("last crash: ").append(lastCrash(activity)).append('\n');
