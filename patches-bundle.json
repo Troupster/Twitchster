@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T07:01:28",
-  "description": "## [1.22.1](https://github.com/Troupster/Twitchster/compare/v1.22.0...v1.22.1) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV columns after Twitch's own limit, Stories fully hidden, menu button for the top and bottom bars, bars and camera strip kept for the landscape player ([e41d9bc](https://github.com/Troupster/Twitchster/commit/e41d9bce71779bc11ece1d73b0876d68c242184d))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.1/patches-1.22.1.mpp",
+  "created_at": "2026-12-21T07:18:41",
+  "description": "## [1.22.2](https://github.com/Troupster/Twitchster/compare/v1.22.1...v1.22.2) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* Landscape player also sets the legacy fullscreen flags older Twitch keeps the status bar with; report shows PurpleTV column details ([bcdba3f](https://github.com/Troupster/Twitchster/commit/bcdba3f90d0b2c739a910efeebe66521d0663e32))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.22.2/patches-1.22.2.mpp",
   "signature_download_url": "",
-  "version": "1.22.1"
+  "version": "1.22.2"
 }
