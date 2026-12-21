@@ -1,3 +1,9 @@
+## [1.26.4](https://github.com/Troupster/Twitchster/compare/v1.26.3...v1.26.4) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Live previews no longer follow PurpleTV's Following list, so its own column count stops fighting Twitchster's columns while dragging ([7dda74f](https://github.com/Troupster/Twitchster/commit/7dda74f47ba0db3b80604848ca43a3ad05f359fc))
+
 ## [1.26.3](https://github.com/Troupster/Twitchster/compare/v1.26.2...v1.26.3) (2026-12-21)
 
 ### 🐛 Bug Fixes
