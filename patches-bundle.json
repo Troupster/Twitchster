@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-21T16:45:17",
-  "description": "## [1.26.2](https://github.com/Troupster/Twitchster/compare/v1.26.1...v1.26.2) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* PurpleTV's Following list keeps no change animation, even after it is set up again ([e5431fa](https://github.com/Troupster/Twitchster/commit/e5431fa0cdba76b3ec38241d6699197d3fc4f166))",
-  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.26.2/patches-1.26.2.mpp",
+  "created_at": "2026-12-21T16:58:34",
+  "description": "## [1.26.3](https://github.com/Troupster/Twitchster/compare/v1.26.2...v1.26.3) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* Report counts how often PurpleTV's Following page fills its list and asks for more ([b8f7c22](https://github.com/Troupster/Twitchster/commit/b8f7c221ca30dae6d5f3b56cd69617191414fbde))",
+  "download_url": "https://github.com/Troupster/Twitchster/releases/download/v1.26.3/patches-1.26.3.mpp",
   "signature_download_url": "",
-  "version": "1.26.2"
+  "version": "1.26.3"
 }
