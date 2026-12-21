@@ -1,3 +1,9 @@
+## [1.26.10](https://github.com/Troupster/Twitchster/compare/v1.26.9...v1.26.10) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* Cards already on screen are no longer redrawn each time PurpleTV adds more to a list, which made thumbnails, titles and tags flash ([442660f](https://github.com/Troupster/Twitchster/commit/442660fb94037c6b6b7969512adcc0bce1d33d07))
+
 ## [1.26.9](https://github.com/Troupster/Twitchster/compare/v1.26.8...v1.26.9) (2026-12-21)
 
 ### 🐛 Bug Fixes
