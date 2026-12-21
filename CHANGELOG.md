@@ -1,3 +1,9 @@
+## [1.26.2](https://github.com/Troupster/Twitchster/compare/v1.26.1...v1.26.2) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* PurpleTV's Following list keeps no change animation, even after it is set up again ([e5431fa](https://github.com/Troupster/Twitchster/commit/e5431fa0cdba76b3ec38241d6699197d3fc4f166))
+
 ## [1.26.1](https://github.com/Troupster/Twitchster/compare/v1.26.0...v1.26.1) (2026-12-21)
 
 ### 🐛 Bug Fixes
