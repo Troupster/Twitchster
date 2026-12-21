@@ -1,3 +1,9 @@
+## [1.22.7](https://github.com/Troupster/Twitchster/compare/v1.22.6...v1.22.7) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* No gray strip over chat where the hidden status bar was ([6d3f434](https://github.com/Troupster/Twitchster/commit/6d3f4347c37bb3c2d2d914e259207a1917bbc961))
+
 ## [1.22.6](https://github.com/Troupster/Twitchster/compare/v1.22.5...v1.22.6) (2026-12-21)
 
 ### 🐛 Bug Fixes
