@@ -73,3 +73,9 @@ The patch file is written to `patches/build/libs/patches-<version>.mpp`. Pushing
 ## License
 
 GPLv3, see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## PurpleTV
+
+The player-screen patches can also be applied to PurpleTV 2.4_r2 (package `tv.orange`, a modified Twitch 18.2.0):
+Black fullscreen side bars, Hide chat mode popup, Hide content warnings, Use full width in landscape,
+Keep top edge swipes for the system and Home screen in landscape. The home screen patches are for current Twitch only.

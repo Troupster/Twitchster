@@ -43,4 +43,19 @@ internal object Constants {
             AppTarget(version = null, isExperimental = true),
         ),
     )
+
+    /**
+     * PurpleTV, a modified Twitch 18.2.0 under its own package name. Only the patches that work on
+     * the player screen are offered for it: its home screen is built differently.
+     */
+    val PURPLETV = Compatibility(
+        name = "PurpleTV",
+        packageName = "tv.orange",
+        apkFileType = ApkFileType.APK,
+        appIconColor = 0x9146FF,
+        targets = listOf(
+            AppTarget(version = "18.2.0", description = "PurpleTV 2.4_r2. Not yet confirmed on a device."),
+            AppTarget(version = null, isExperimental = true),
+        ),
+    )
 }
