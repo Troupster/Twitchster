@@ -69,6 +69,9 @@ final class SettingsDialog {
                 "No \"Changed to ... / Next Mode\" popup.", dp);
         row(activity, list, Tweaks.hideContentWarnings, Settings.WARNINGS, "Hide content warnings",
                 "No \"intended for certain audiences\" label or warning screen.", dp);
+        row(activity, list, Tweaks.playerSwipes, Settings.PLAYER_SWIPES, "Volume and brightness swipes",
+                "In landscape, drag up or down on the left third of the player for brightness, the right third for volume. "
+                        + "Turn off another app's or patch's swipes to avoid both reacting.", dp);
         row(activity, list, Tweaks.topSwipeGuard, Settings.TOP_SWIPE, "Keep top edge swipes for the system",
                 "In landscape, a swipe down from the top edge is not passed to the player's gestures.", dp);
 

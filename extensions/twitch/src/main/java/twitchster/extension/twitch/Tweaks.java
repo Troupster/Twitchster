@@ -38,6 +38,7 @@ public final class Tweaks {
     static volatile boolean exoBackend;
     static volatile boolean anonymousStream;
     static volatile boolean purpleHome;
+    static volatile boolean playerSwipes;
 
     /** The Twitch activity on screen, for code that is called without one. */
     static volatile java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
@@ -110,6 +111,11 @@ public final class Tweaks {
     }
 
     /** Injection point. */
+    public static void enablePlayerSwipes() {
+        playerSwipes = true;
+    }
+
+    /** Injection point. */
     public static void enablePurpleHome() {
         purpleHome = true;
     }
@@ -166,7 +172,7 @@ public final class Tweaks {
             TopSwipeGuard.install(activity);
             if (drawUnderCutout) Cutout.apply(activity);
             if (!blackSideBars && !hideChatModePopup && !hideContentWarnings && !compactHome && !classicHome
-                    && !drawUnderCutout && !purpleHome) return;
+                    && !drawUnderCutout && !purpleHome && !playerSwipes) return;
             if (WATCHERS.containsKey(activity) || activity.getWindow() == null) return;
             View decor = activity.getWindow().getDecorView();
             Watcher watcher = new Watcher(activity, decor);
@@ -209,6 +215,14 @@ public final class Tweaks {
                 } catch (Throwable t) {
                     immersiveFailed = true;
                     Diagnostics.error("immersive player", t);
+                }
+            }
+            if (playerSwipes) {
+                try {
+                    PlayerSwipes swipes = TopSwipeGuard.swipesOf(activity);
+                    if (swipes != null) swipes.tick();
+                } catch (Throwable t) {
+                    Diagnostics.error("swipes", t);
                 }
             }
             if (purpleHome && !purpleFailed) {

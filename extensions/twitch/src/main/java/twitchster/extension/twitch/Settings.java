@@ -25,6 +25,7 @@ final class Settings {
     static final String DECLINE_ADS = "decline_ads";
     static final String EXO_BACKEND = "exo_backend";
     static final String ANONYMOUS_STREAM = "anonymous_stream";
+    static final String PLAYER_SWIPES = "player_swipes";
     static final String COLUMNS = "columns";
 
     /** Cards across the Following tab in landscape. The list is a grid of 6 units, hence these. */
