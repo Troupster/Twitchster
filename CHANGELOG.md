@@ -1,3 +1,9 @@
+## [1.13.0](https://github.com/Troupster/Twitchster/compare/v1.12.0...v1.13.0) (2026-12-21)
+
+### ✨ New Features
+
+* Proxy tester also tries Twitch as several player types, with PurpleTV's user agent ([9857e25](https://github.com/Troupster/Twitchster/commit/9857e25d4a9ab7162f349f919c57d655255418f8))
+
 ## [1.12.0](https://github.com/Troupster/Twitchster/compare/v1.11.2...v1.12.0) (2026-12-21)
 
 ### ✨ New Features
